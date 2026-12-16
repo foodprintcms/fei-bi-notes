@@ -5,6 +5,9 @@ Agent-readable public mirror. Articles in HTML and Markdown, no JavaScript requi
 - 先唔好起工廠：AI agent 時代，工程師嘅槓桿去咗邊？
   - https://foodprintcms.github.io/fei-bi-notes/notes/3.html
   - https://foodprintcms.github.io/fei-bi-notes/notes/3.md
+- Muse AI 熱潮同 GTA 家務 App：方便到令人驚，定係懶到冇晒自己？
+  - https://foodprintcms.github.io/fei-bi-notes/notes/2.html
+  - https://foodprintcms.github.io/fei-bi-notes/notes/2.md
 - 唔好再叫 Claude 摘要一封信：工程主管 Felix Rieseberg 講點樣交出真正目標
   - https://foodprintcms.github.io/fei-bi-notes/notes/1.html
   - https://foodprintcms.github.io/fei-bi-notes/notes/1.md
