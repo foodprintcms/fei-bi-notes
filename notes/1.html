@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>唔好再叫 Claude 摘要一封信：工程主管 Felix Rieseberg 講點樣交出真正目標 | 飛比 Notes</title><meta name="description" content="Anthropic 負責 Claude.ai、Cowork 同 Claude Code Desktop 工程嘅 Felix Rieseberg 喺訪談入面提出一個幾尖銳嘅診斷：好多人用緊最強嘅模型，做緊嘅卻係 2024 年嗰種細任務。佢嘅解法唔係學更多 prompt 花招，而係將目標交大啲、俾 AI">
+<style>body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang HK','Microsoft JhengHei',sans-serif;line-height:1.75;color:#1a2332;background:#f7f9fb;margin:0;padding:24px 16px 64px}main{max-width:760px;margin:0 auto}h1{font-size:1.7rem;line-height:1.35;color:#0b2a4a}h2{font-size:1.3rem;color:#0b2a4a;margin-top:2em;border-bottom:2px solid #0e7c86;padding-bottom:.25em}h3{font-size:1.1rem;color:#0e5a63;margin-top:1.6em}a{color:#0e7c86}img.cover{width:100%;height:auto;border-radius:12px;margin:16px 0}.meta{color:#5a6b7d;font-size:.92rem}.labels span{display:inline-block;background:#e3f2f3;color:#0e5a63;border-radius:999px;padding:2px 10px;margin:0 6px 6px 0;font-size:.85rem}.card{background:#fff;border-radius:14px;padding:20px 22px;margin:18px 0;box-shadow:0 1px 4px rgba(11,42,74,.08)}.card h2{border:none;margin:.2em 0}.lead{font-size:1.05rem}code{background:#eef2f5;padding:1px 5px;border-radius:4px}footer{margin-top:3em;color:#5a6b7d;font-size:.9rem}</style></head><body><main>
+<p><a href="../index.html">← 飛比 Notes</a> · <a href="1.md">Markdown 版本</a></p>
+<h1>唔好再叫 Claude 摘要一封信：工程主管 Felix Rieseberg 講點樣交出真正目標</h1>
+<p class="meta">2026-12-16</p><p class="labels"><span>Claude</span><span>AI 工作流程</span><span>Prompt 技巧</span><span>AI Agent</span></p>
+<img class="cover" src="https://i.ytimg.com/vi/YNmA-Och94E/hqdefault.jpg" alt="唔好再叫 Claude 摘要一封信：工程主管 Felix Rieseberg 講點樣交出真正目標">
+<p class="lead">Anthropic 負責 Claude.ai、Cowork 同 Claude Code Desktop 工程嘅 Felix Rieseberg 喺訪談入面提出一個幾尖銳嘅診斷：好多人用緊最強嘅模型，做緊嘅卻係 2024 年嗰種細任務。佢嘅解法唔係學更多 prompt 花招，而係將目標交大啲、俾 AI 接觸原始資料，再用對抗式審查捉住佢自信地講錯嘅地方。呢條片係原訪談嘅精選剪輯版，加咗雙語字幕同英文單字環節，適合想重新諗自己點用 AI 嘅人睇。</p>
+<h2>重點一覽</h2>
+<ul>
+<li><strong>問題唔係模型唔夠勁，係我哋要求太細。</strong> Felix 稱之為 <strong>capability overhang</strong>（能力過剩／能力落差）：模型能力升得快過用戶習慣，多出嚟嗰截智能根本冇被用上。</li>
+<li><strong>唔好做 AI 嘅輸送帶。</strong> 如果你嘅工作只係將資料由一處搬去另一處、逐件揀出嚟再交俾 AI 處理，你就係樽頸；應該俾 AI 接觸成批原始資料，等佢自己判斷邊啲要處理。</li>
+<li><strong>唔好俾同一個 session 自己改自己份功課。</strong> 捉自信錯誤嘅方法係 adversarial review（對抗式審查）：開新線程，任務唔係「檢查吓啱唔啱」，而係「證明佢係錯嘅」。</li>
+<li><strong>「你係一位出色嘅專家」呢類角色扮演 prompt 已經過時。</strong> 佢想要嘅唔係 AI 著起專家件衫講行話，而係真係用專家會用嘅工具同方法做嘢。</li>
+<li><strong>我哋仲喺 AI 嘅「iPhone 前時代」。</strong> 今日嘅產品形態同最佳做法都未定型，優勢屬於而家就肯重整工作流程去試嘅人。</li>
+</ul>
+<h2>呢條片係咩嚟</h2>
+<p>呢條片由頻道「一句英文 One Sentence English」發佈，係 Silicon Valley Girl（主持 Marina Mogilko）訪談 Felix Rieseberg 嘅精選剪輯，片長約 29 分半鐘，有中英雙語字幕，最後仲有單字複習環節。原訪談標題係 <em>Claude Engineering Lead: &quot;Stop Using Claude Like It&#x27;s 2024&quot;</em>，即係「唔好再用 2024 年嘅方法用 Claude」。以下時間戳係呢條剪輯版嘅章節時間。</p>
+<h2>內容講咩</h2>
+<h3>00:37 用戶飛得比想像中遠</h3>
+<p>Felix 話做 Claude 最神奇嘅地方，係見到用戶做到佢自己都冇諗過嘅事。佢舉咗一個例子：一位產品經理 Pavel 將 Claude 指向一大批 NASA 公開數據，叫佢搵一顆新行星，而 Claude 真係搵到一個疑似候選——不過 Felix 明確講咗，呢件事<strong>未經 NASA 確認</strong>，佢自己亦唔係天體物理學家。佢嘅重點唔係天文學，而係思維方式：將 AI 指向大量數據、叫佢搵出未被留意嘅嘢，呢種做法喺知識工作入面本來就好合理，只係好多人未諗過可以將個目標放到咁大。</p>
+<h3>09:46 點樣捉住 AI 自信地講錯</h3>
+<p>主持問咗一個好實際嘅問題：如果我叫 AI 扮專家去做我完全唔識嘅領域，點防止佢好有自信咁俾錯嘢我？Felix 嘅答案係對抗式審查，佢話呢個方法喺寫程式、數學等可以量度成效嘅領域已經證明有效。做法係：第一個 Claude 完成任務之後，再開多幾個線程（佢自己寫文章嗰陣會開五條），每條嘅任務都係攻擊份成品——證明佢錯、事實有誤、理解有偏差。</p>
+<p>跟住仲有一步好關鍵：批評意見太多，人會唔知聽邊個好。佢哋喺寫程式嘅場景會再加一個「judge」（裁判）角色，由另一個 Claude 判斷邊啲批評成立、邊啲唔成立，再將成立嘅意見交返俾原本做嘢嗰個 agent，由佢決定點改。當批評開始變得唔到肉、唔可執行嗰陣，通常就係份成品已經唔錯嘅訊號。</p>
+<h3>輸送帶：你喺邊度做緊搬運工</h3>
+<p>成條片最值得帶走嘅自我檢查，係片尾描述入面嗰條問題：<strong>你份工入面，邊度你只係一條輸送帶？</strong> Felix 用自己做例子：以前佢逐個 app crash 揀出嚟，搬去 Claude 面前叫佢修復，後來佢發現自己純粹係搬運工。改變之後，Claude 直接接觸全部 crash 數據，自己判斷邊啲要修、邊啲唔使。佢承認前期設置成本係高嘅——要俾工具、俾權限、寫清楚資料喺邊——但設置好之後打開嘅可能性完全唔同。佢仲提出一個思考角度：企喺模型嘅位置諗（佢叫 model experience），如果你係模型，你會想要原始資料、想要一部電腦、想要自己做決定，而唔係俾人餵已經消化好嘅結論。</p>
+<h3>20:42 唔好再叫佢「你係一位出色嘅……」</h3>
+<p>Felix 話佢從來唔會同 Claude 講「你係一位出色嘅某某」。2024 年嗰陣，呢種角色扮演 prompt 的確幫到弱啲嘅模型入戲；但而家模型本身已經有專家級能力，叫佢扮專家，好多時只係令佢進入角色扮演模式——用專家嘅詞彙講嘢，而唔係用專家嘅技術同工具做嘢。佢嘅替代做法係：問清楚呢個領域最頂尖嘅人會用咩工具，然後叫 Claude 用同一啲工具。佢舉例話，與其叫 AI 扮動畫師，不如叫佢直接用 Blender——專業動畫師真係用嗰套工具——出嚟嘅結果先至真係好。佢甚至話，佢唔介意 AI 用好淺白嘅方式同佢講嘢，最緊要係背後用緊頂尖嘅方法。</p>
+<h3>24:08 能力過剩：數據中心入面嘅天才</h3>
+<p>主持引用一位諾貝爾經濟學獎得主嘅講法：模型好強，但應用層好弱，問 Felix 同唔同意有呢個落差。佢完全同意，呢度就係 capability overhang 嘅出處。佢引述 Anthropic 創辦人兼 CEO Dario Amodei 嘅比喻：而家嘅模型好似一個「裝滿天才嘅數據中心」，而 Felix 嘅工作就係諗點樣令用戶真係用得上呢班天才。如果坐喺呢個數據中心面前，只係問法國首都係邊、或者叫佢摘要一封電郵、將封信改到冇咁嬲，就係完全冇享受到新智能帶來嘅好處。</p>
+<p>佢俾個人嘅建議係：將你真正想要嘅結果交俾模型，而唔係交一小步。一直將目標推高，直至撞到天花板——例如直接叫 Claude「去賺錢」就明顯超出而家嘅能力範圍。撞到天花板唔係失敗，而係證明你企喺最前線，下一代模型出嚟嗰陣你會係最先受益嗰批人。</p>
+<h3>26:24 我哋仲喺 iPhone 前時代</h3>
+<p>片尾 Felix 講到預測未來有幾難：就算佢好清楚 scaling laws，佢都冇估到 AI 會咁快解到以前認為無解嘅數學問題。佢比較有信心嘅判斷係：今日所有 AI 產品，好快都會變到面目全非——我哋而家用緊嘅嘢，大概相當於智能手機出現之前嗰啲功能手機。換句話說，而家冇一套定型嘅玩法可以等，肯而家就重整工作流程去實驗嘅人，先會佔先機。</p>
+<h3>28:38 單字複習</h3>
+<p>最後約一分鐘係頻道加嘅英文單字環節，將片中出現嘅詞彙（例如 adversarial、capability overhang、conveyor belt 等）逐版列出，附音標同中文解釋，設計俾觀眾暫停截圖慢慢溫。想順便學英文嘅話可以留意，純粹想睇訪談內容嘅話，跳過都冇損失。</p>
+<h2>可以即刻試嘅三個做法</h2>
+<ul>
+<li><strong>搵輸送帶位：</strong> 列出你每星期重複做嘅搬運動作——複製貼上、逐件轉交、摘要完再俾人睇——揀一處，諗點樣俾 AI 直接接觸源頭資料同成個流程。</li>
+<li><strong>加一輪對抗式審查：</strong> 下次 AI 交出一份重要文件，開新對話，唔好問「啱唔啱」，而係叫佢證明份嘢係錯嘅，逐點指出邊啲講法冇根據；意見太多嗰陣，再開一個對話做裁判篩選。</li>
+<li><strong>將目標推高一級：</strong> 將「幫我摘要」升級做「幫我處理到可以交貨為止」，一直推到失敗為止，記低失敗嘅位置——嗰度就係而家嘅天花板，過幾個月模型升級後值得再試。</li>
+</ul>
+<h2>值得留意</h2>
+<ul>
+<li>呢條係<strong>剪輯版</strong>，唔係原訪談全片；原訪談仲有講點入門（例如由桌面版 app 同瀏覽器開始）、skills 嘅半衰期好短、工程師點保持價值等內容，剪輯版未必齊全，想睇完整脈絡要搵原片。</li>
+<li>NASA 新行星嘅講法係 Felix 轉述，未經確認，唔好當事實引用。</li>
+<li>對抗式審查係<strong>減少</strong>錯誤，唔係消除錯誤；Felix 自己都講，同一個 session 判斷自己做得好唔好係好唔可靠嘅，重要決定仍然要有人把關同外部證據。</li>
+<li>佢嘅建議嚟自 Anthropic 內部嘅使用經驗，某啲做法（例如俾 AI 接觸全部原始數據）喺有合規、私隱要求嘅公司未必可以直接照搬，要按自己情況調整權限範圍。</li>
+<li>AI 工具變化極快，片入面嘅具體做法可能好快過時；比較耐用嘅係背後嘅思維——交目標、唔做輸送帶、用對抗方式驗證。</li>
+</ul>
+<h2>來源</h2>
+<ul>
+<li>用戶提供嘅影片（「一句英文 One Sentence English」發佈，Silicon Valley Girl 訪談 Felix Rieseberg 嘅雙語字幕精選版）：<a href="https://youtu.be/YNmA-Och94E?si=gd4ipwxRNwHJ1Rmt">https://youtu.be/YNmA-Och94E?si=gd4ipwxRNwHJ1Rmt</a></li>
+<li>原訪談標題：<em>Claude Engineering Lead: &quot;Stop Using Claude Like It&#x27;s 2024&quot;</em>（Silicon Valley Girl，主持 Marina Mogilko；Felix Rieseberg 負責 Anthropic 旗下 Claude.ai、Cowork 同 Claude Code Desktop 嘅工程）</li>
+<li>核對內容時參考咗原訪談嘅公開逐字稿：<a href="https://podscripts.co/podcasts/silicon-valley-girl-ai-tech-and-career-growth/claude-engineering-lead-stop-using-claude-like-its-2024">podscripts.co</a></li>
+</ul>
+<footer><p>來源：<a href="https://youtu.be/YNmA-Och94E?si=gd4ipwxRNwHJ1Rmt">https://youtu.be/YNmA-Och94E?si=gd4ipwxRNwHJ1Rmt</a></p>
+<p><a href="1.md">Markdown 版本</a> · <a href="../index.html">返回目錄</a></p></footer>
+</main></body></html>

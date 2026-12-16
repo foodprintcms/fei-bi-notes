@@ -1,0 +1,10 @@
+# 飛比 Notes
+
+Agent-readable public mirror. Articles in HTML and Markdown, no JavaScript required.
+
+- 先唔好起工廠：AI agent 時代，工程師嘅槓桿去咗邊？
+  - notes/3.html
+  - notes/3.md
+- 唔好再叫 Claude 摘要一封信：工程主管 Felix Rieseberg 講點樣交出真正目標
+  - notes/1.html
+  - notes/1.md
