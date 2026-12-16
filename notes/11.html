@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>信任唔係靠感覺：Anthropic 點樣逐步放手俾 Claude 做團隊 agent | 飛比 Notes</title><meta name="description" content="AI Engineer 一場英文對談入面，Anthropic 嘅 Cat Wu 同 Thariq Shihipar 講得最實在嘅，唔係新模型有幾勁，而係信任點樣一步步賺返嚟：先有 evals、red-teaming 同 sandbox 證據，先至逐個範圍收起人手 review。Claude Tag 就係呢套信任落到團隊層面嘅結果——一個住喺 Slack、會主動跟進嘅 proactive agent。片入面所有數字都係 Anthropic 自述，唔係第三方核實。">
+<style>body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang HK','Microsoft JhengHei',sans-serif;line-height:1.75;color:#1a2332;background:#f7f9fb;margin:0;padding:24px 16px 64px}main{max-width:760px;margin:0 auto}h1{font-size:1.7rem;line-height:1.35;color:#0b2a4a}h2{font-size:1.3rem;color:#0b2a4a;margin-top:2em;border-bottom:2px solid #0e7c86;padding-bottom:.25em}h3{font-size:1.1rem;color:#0e5a63;margin-top:1.6em}a{color:#0e7c86}img.cover{width:100%;height:auto;border-radius:12px;margin:16px 0}.meta{color:#5a6b7d;font-size:.92rem}.labels span{display:inline-block;background:#e3f2f3;color:#0e5a63;border-radius:999px;padding:2px 10px;margin:0 6px 6px 0;font-size:.85rem}.card{background:#fff;border-radius:14px;padding:20px 22px;margin:18px 0;box-shadow:0 1px 4px rgba(11,42,74,.08)}.card h2{border:none;margin:.2em 0}.lead{font-size:1.05rem}code{background:#eef2f5;padding:1px 5px;border-radius:4px}footer{margin-top:3em;color:#5a6b7d;font-size:.9rem}</style></head><body><main>
+<p><a href="../index.html">← 飛比 Notes</a> · <a href="11.md">Markdown 版本</a></p>
+<h1>信任唔係靠感覺：Anthropic 點樣逐步放手俾 Claude 做團隊 agent</h1>
+<p class="meta">2026-12-16</p><p class="labels"><span>Anthropic</span><span>Claude Code</span><span>信任機制</span><span>evals</span><span>AI agent 信任</span><span>Claude Tag</span></p>
+<img class="cover" src="https://i.ytimg.com/vi/uU5Gv2h8-9g/hqdefault.jpg" alt="信任唔係靠感覺：Anthropic 點樣逐步放手俾 Claude 做團隊 agent">
+<p class="lead">AI Engineer 一場英文對談入面，Anthropic 嘅 Cat Wu 同 Thariq Shihipar 講得最實在嘅，唔係新模型有幾勁，而係信任點樣一步步賺返嚟：先有 evals、red-teaming 同 sandbox 證據，先至逐個範圍收起人手 review。Claude Tag 就係呢套信任落到團隊層面嘅結果——一個住喺 Slack、會主動跟進嘅 proactive agent。片入面所有數字都係 Anthropic 自述，唔係第三方核實。</p>
+<h2>重點一覽</h2>
+<ul>
+<li><strong>信任係逐個範圍賺返嚟，唔係一次過放手</strong>：Anthropic 先俾人 review 晒所有嘢，觀察到自動 review 喺某啲檔案範圍穩定捉到問題，先至喺嗰啲範圍收起人手要求；核心改動仍然要 code owner 人手批。</li>
+<li><strong>Evals 係新模型換入嘅門檻</strong>：換模型之前跑晒成套 eval，確認新模型整體好過舊模型，先至放心 drop-in 替換；行為問題亦會變成 behavioral evals。</li>
+<li><strong>Auto Mode 唔係 YOLO</strong>：有一個 Sonnet classifier 連同對話上下文一齊判斷每個 tool action，又同 sandbox 互動；Anthropic 話做咗 thousands of evals 同外部 red-teaming，但亦明言唔係捉到 100%。</li>
+<li><strong>Claude Tag 係團隊版 proactive agent</strong>：住喺 Slack channel，多人一齊 steer、可以俾長期指令主動監察 bug 同開 PR 修復、又有 channel 層面嘅 team memory。</li>
+<li><strong>數字要睇清楚範圍</strong>：Claude Tag land 65% PRs 只係 Anthropic 內部版本、只計 Cat Wu 嘅 product engineering team，唔係成間 Anthropic，更加唔係外部客戶數據——呢啲都係 Anthropic 自述。</li>
+</ul>
+<h2>呢場對談係咩嚟</h2>
+<p>呢條片係 AI Engineer 嘅一場 fireside chat，主持係 Simon Willison，嘉賓係 Anthropic 嘅 Cat Wu（Claude Code Head of Product）同 Thariq Shihipar（Claude Code engineer）。開場嗰陣 Claude Fable 啱啱恢復可用（00:30 左右 Willison 話分半鐘前先攞返 access），所以成場對談好自然咁圍繞一個問題：模型每勁一代，你應該幾快將更多工作交俾佢？</p>
+<p>Cat Wu 回憶 Claude Code 啱出嗰陣（同 Claude 3.7 Sonnet 一齊推出），佢要逐個 permission prompt 讀、成日 reject、追問 Claude 有冇睇過某啲檔案；去到而家，佢嘅時間多咗用喺諗產品體驗應該係點，而唔係盯住 implementation。Thariq 就話 Auto Mode 用到好似一直都存在咁，已經唔記得以前逐下撳 yes, allow 嘅日子，取而代之係要推高品質門檻。</p>
+<h2>信任點建立（一）：逐步收起人手 review（14:17 起）</h2>
+<p>Willison 直接問：係咪仲有人逐行 review 入 production 嘅 code？答案係睇範圍：</p>
+<ul>
+<li><strong>核心範圍有人守</strong>：重要區域例如 system prompt 有 code owner，改動要佢哋批准；核心產品改動仍然人手 review。</li>
+<li><strong>外圍範圍逐步交俾自動 review</strong>：GitHub 上嘅 code review bot 會睇每一個 PR，好多時做咗大部分 review；複雜 PR 仲會附一個解釋設計嘅 artifact 俾人睇。</li>
+<li><strong>收起人手之前有六個幾月鋪墊</strong>：Cat Wu 話，某些外圍改動去到自動 review 全權負責，係經過 six plus month 嘅過程。做法係 baby steps：起初人 review 晒所有嘢，跟住發現改呢啲檔案嗰陣自動 review 捉到 100% 嘅問題，先至喺嗰啲檔案範圍唔再要求人手 review，再逐步擴大。</li>
+<li><strong>出事就閉環</strong>：有 incident 嗰陣，團隊會搵返肇事 PR、改 reviewer 等佢下次捉到同類問題、再將嗰個 PR 加入 eval set，確保之後改 reviewer 唔會 regress。</li>
+<li><strong>底層仲有驗證基建</strong>：CI/CD、失敗後加 regression test、仲有一個 Claude 可以控制同測試 Claude Code 嘅環境。</li>
+</ul>
+<p>佢嘅講法好值得記低：將人移出 code review loop 係一大步，聽落好驚，唔係一夜之間做到嘅事，而係幾個月投資喺 infrastructure，先至有信心自動 review 捉到你關心嘅嘢。換句話講，<strong>放手嘅前提係先證明到唔使你睇都捉到問題，而唔係因為新模型睇落好勁就放手</strong>。</p>
+<h2>信任點建立（二）：evals 點樣令新模型可以換入（17:16 起）</h2>
+<p>Willison 提出一個好實際嘅校準問題：佢已經信任 Opus 4.8 寫一個 JSON endpoint 唔使點睇，但新模型嚟到，點知佢唔會喺舊模型冇出事嘅地方出事？</p>
+<p>Cat Wu 嘅答案係累積落嚟嘅 eval base：有新模型就跑晒成套 eval，確認例如 Fable 整體嚴格好過 Opus 4.8，先至有信心 drop-in。呢啲 eval 包括：</p>
+<ul>
+<li>團隊自己嘅 evals，同埋覆蓋 Anthropic 各 repo 嘅 code review evals；</li>
+<li>Auto Mode 專屬 evals，仲有外部測試人員做 red-teaming——刻意整有 prompt injection 同惡意輸入嘅環境，睇 Auto Mode 會唔會放行；</li>
+<li>一套佢哋信任嘅外部 eval suite，加一套更大嘅內部 suite。</li>
+</ul>
+<p>佢亦好坦白：改 system prompt 嗰陣，佢哋<strong>冇完全信心</strong>每一次改動都係改善，只能盡量確保唔 regress。能力 eval 之外，佢哋仲將用戶投訴嘅行為問題變成 behavioral evals——例如 Claude Code 叫人去瞓覺、或者做完五份之二就停低問要唔要繼續。佢明言 coverage 唔係 100%，做法係按用戶 feedback 排優先次序，逐個問題起 eval。</p>
+<p>觀眾問答環節（49:03 起）有人問會唔會出 eval 工具俾用戶，Cat Wu 話瓶頸唔係工具，而係起高質 eval 所需嘅時間同技巧；佢哋想投資內部能力，亦希望分享 best practices，但冇承諾推出咩 observability 產品。</p>
+<h2>信任點建立（三）：Auto Mode、sandbox 同 red-teaming（30:57 起）</h2>
+<p>Willison 自認明知 prompt injection 風險，之前都慣咗用跳過 permission 檢查嘅 YOLO mode，近三星期先轉做 default Auto Mode，但唔太理解佢點保護自己。兩位嘉賓嘅回應係成場最需要小心閱讀嘅部分，因為入面有唔少 Anthropic 自述嘅安全聲稱：</p>
+<ul>
+<li>Cat Wu 話 Anthropic 內部幾乎所有人都用 Auto Mode，係做 long-running work 又保持安全嘅最佳方式；佢哋做咗 <strong>thousands of evals</strong>、委託好多 red teamers 整 adversarial environments 試圖呃 Claude Code 做壞事，並聲稱 mitigated 晒佢哋搵到嘅每一個問題，當時話會喺之後幾星期 publish 部分 evals。</li>
+<li>Willison 即刻話 that is a big claim，Cat Wu 隨即收窄講法：<strong>Auto Mode 唔係捉到 100%</strong>，咁講太強；但喺 prompt injection、data exfiltration 呢啲主要風險類別，佢聲稱風險遠低過一般人手 reviewer。呢個比較係 Anthropic 自述，片入面冇俾出數據俾觀眾核實。</li>
+<li>機制上，Thariq 解釋每次 Claude 做 tool call（例如 bash），會有一個 <strong>Sonnet classifier</strong> 連同對話上下文同用戶指令一齊判斷。同一個 git push 動作，用戶講 push 呢個上 GitHub 就應該放行，講唔好 push 就應該拒絕——所以唔可以俾一個永久 blanket permission 就算。</li>
+<li>Auto Mode 仲同 <strong>sandbox</strong> 互動：當操作要跨出 sandbox 邊界（例如發 network request），Auto Mode 會判斷個 request 喺上下文入面合唔合理；佢處理嘅係用戶原本會見到嘅所有 permission prompt。</li>
+<li>時間線上，Auto Mode 喺 Anthropic 內部由一月開始用，聯同 alignment 同 safeguards 團隊打磨咗一段時間先至向外推出。Willison 嘅保留意見都好中肯：負責你安全嘅系統，你有權知道佢保護咩、唔保護咩，先決定信幾多。</li>
+</ul>
+<h2>Claude Tag：由個人 session 變成團隊 proactive agent（06:37 起）</h2>
+<p>Claude Tag 喺對談前一星期喺 Slack 推出，Cat Wu 用三個特性定義佢：</p>
+<ul>
+<li><strong>Multiplayer</strong>：加咗入 Slack channel 之後，成隊人可以一齊加入同一個對話、共同 steer 一個 PR，唔再係一人一個 session。</li>
+<li><strong>Proactive</strong>：你可以俾一個長期指令，例如監察呢個 channel 每一個 bug report、開 PR 修復、tag 最後掂過嗰部分 code 嘅 engineer，佢會喺 channel 嘅成個生命週期持續執行，唔使你逐次 tag 佢。</li>
+<li><strong>Team memory</strong>：喺 channel 講低嘅偏好會記住，之後所有 post 都適用。例如 outage 要 debug，warning 就唔使，講一次，成隊人都受惠。</li>
+</ul>
+<p>數字方面要睇清楚：Cat Wu 話內部版本嘅 Claude Tag 而家 <strong>land 咗佢 product engineering team 65% 嘅 product PRs</strong>。Willison 追問係咪成間 Anthropic，佢澄清只係佢嗰隊、只係內部版本。呢個數字係 Anthropic 自述，片入面冇交代統計方法，唔好拎去同其他公司直接比較。</p>
+<p>分工上佢哋咁分：Claude Code 仍然最適合複雜、需要緊密互動迭代嘅任務；Claude Tag 就適合 proactive 工作同跟進，唔使每個 bug report 都人手開一個新 session。非工程用途都唔少：對談前佢哋問 Tag 搵 Slack 入面 Fable 幾時 release；接咗 event store 可以答 product metrics 問題；marketing 同事可以叫佢 clone repo、解釋一個 feature，仲錄低自己用嗰個 feature 嘅畫面——問嘅人唔使識 clone 同行 codebase。</p>
+<p>點解 Tag 嘅安全特別重要？因為佢讀嘅係成隊人、甚至客戶 feedback channel 入面嘅內容，任何可以同佢講嘢嘅人都可以影響佢，攻擊面大好多。Thariq 警告唔好以為自己砌個 AI Slack bot 好簡單；Claude Tag 用 Auto Mode，背後係多層防禦（佢形容為 Swiss cheese defense，包括針對攻擊做 RL），唔係靠單一 permission check。Tag 仲可以有自己嘅 credentials、以獨立 Claude identity 做嘢，方便 audit，唔使冒充某個用戶。</p>
+<p>記憶點儲存，觀眾問答有講明：現時係<strong>每個 channel 一個 Markdown file</strong> 做共享記憶，每個 instance 有自己 session，session 可以寫返入共享記憶；佢哋做緊 memory experiments，但冇宣佈轉去 datastore。Cat Wu 仲俾咗個實用貼士：Tag 喺公開 channel 先發揮得最好，因為佢可以搜尋所有佢有權睇嘅公開 channel 攞 context，答案準確度取決於你公司將 context 放喺邊。</p>
+<h2>其他值得記低嘅觀點</h2>
+<ul>
+<li><strong>Rewrite 變得合理，但要有 test suite</strong>（05:09 起）：Thariq 話有好嘅測試，佢越嚟越願意 rewrite 一個系統；現有 codebase 本身就係一份 specification，有時係唯一完整記錄所有分支行為嘅規格。佢舉 Bun 用 Rust rewrite 做例子，話已經喺 Claude Code 底層內部運行。</li>
+<li><strong>System prompt 大幅縮減</strong>（21:23 起）：對最 frontier 嘅模型，Claude Code 嘅 system prompt tokens 減咗約 <strong>80%</strong>（Anthropic 自述），舊模型保留完整版。原因係幫舊模型嘅例子反而限制咗新模型；佢哋亦將部分硬性禁止改成俾 context，等模型自己判斷。呢個 80% 只係 system prompt，唔係成個 session 嘅 token 或成本。</li>
+<li><strong>工具設計</strong>（28:05 起）：方向係少啲、通用啲嘅工具，例如拎走專用 grep／glob 工具改用原生 Bash；但專用 file-edit tool 保留，因為 tool call 本身係俾用戶睇同批准嘅介面事件。</li>
+<li><strong>Credential injection</strong>（36:00 左右）：remote environment 入面，agent 可以用 Datadog 呢類服務而唔使真係持有 credential——proxy 喺 request 發出嗰陣先注入真 secret，agent 本身攞唔到。</li>
+<li><strong>文化口號</strong>（45:09 起）：We don&#x27;t negotiate against ourselves——唔好因為想像中嘅 trade-off 就自己放棄大膽諗法，要試咗、攞到證據先知 trade-off 係咪真。</li>
+</ul>
+<h2>值得留意</h2>
+<ul>
+<li><strong>所有關鍵數字都係 Anthropic 自述</strong>：65% PRs、80% system prompt 縮減、thousands of evals、Auto Mode 風險遠低過一般人手 reviewer，片入面都冇第三方核實，唔少聲稱當時仲未 publish 數據。Willison 喺場上追問同收窄講法，係呢條片可信度嘅一部分，但唔等於已經驗證。</li>
+<li><strong>65% 嘅範圍好窄</strong>：只係內部版本、只係一個 product engineering team；唔好解讀做 Anthropic 65% 嘅 PR 都係 AI land 嘅。</li>
+<li><strong>信任唔係全有或全無</strong>：核心改動仍然要人批、eval coverage 唔係 100%、Auto Mode 唔係捉晒所有攻擊。佢哋描述嘅係一套逐步擴大範圍、保留閉環嘅做法，唔係放手就得。</li>
+<li><strong>設計品味仍然係弱點</strong>：Cat Wu 話俾足 behavioral specification 通常做到要求嘅行為，但 padding 可以錯、介面欠 delight；佢希望未來模型做 interaction design 嘅 thought partner。</li>
+<li>本篇根據影片英文字幕同官方講座頁整理，自動字幕有人名同術語誤認（例如將 Claude Tag 誤聽），已按上下文同官方頁校正；引述以意譯為主，唔係逐字翻譯。</li>
+</ul>
+<h2>來源</h2>
+<ul>
+<li>原片（AI Engineer 發佈，英文對談）：<a href="https://www.youtube.com/watch?v=uU5Gv2h8-9g">Claude Fable, Claude Tag, and Anthropic&#x27;s Culture — Cat Wu and Thariq Shihipar ft Simon Willison</a></li>
+<li>官方講座頁（校正逐字稿、摘要同時間戳）：https://ai.engineer/talks/uU5Gv2h8-9g</li>
+<li>講者：Cat Wu（Head of Product, Claude Code, Anthropic）、Thariq Shihipar（Claude Code, Anthropic），主持 Simon Willison。</li>
+</ul>
+<footer><p>來源：<a href="https://www.youtube.com/watch?v=uU5Gv2h8-9g">https://www.youtube.com/watch?v=uU5Gv2h8-9g</a></p>
+<p><a href="11.md">Markdown 版本</a> · <a href="../index.html">返回目錄</a></p></footer>
+</main></body></html>

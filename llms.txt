@@ -2,6 +2,21 @@
 
 Agent-readable public mirror. Articles in HTML and Markdown, no JavaScript required.
 
+- Google Antigravity 90 分鐘完整教學：由 Rules、Agent Manager 到 MCP 同 Skills 嘅深入跟做教材
+  - https://foodprintcms.github.io/fei-bi-notes/notes/14.html
+  - https://foodprintcms.github.io/fei-bi-notes/notes/14.md
+- 由 micromanage 一個 agent 到瞓覺都 merge：Lauren Tan（poteto）嘅 trust ladder、verification skill 同 full autopilot 深入教學
+  - https://foodprintcms.github.io/fei-bi-notes/notes/13.html
+  - https://foodprintcms.github.io/fei-bi-notes/notes/13.md
+- Agent 可以改自己嘅工具，但唔可以自己擴大權力：第三方拆解 Meta Muse 權限架構
+  - https://foodprintcms.github.io/fei-bi-notes/notes/12.html
+  - https://foodprintcms.github.io/fei-bi-notes/notes/12.md
+- 信任唔係靠感覺：Anthropic 點樣逐步放手俾 Claude 做團隊 agent
+  - https://foodprintcms.github.io/fei-bi-notes/notes/11.html
+  - https://foodprintcms.github.io/fei-bi-notes/notes/11.md
+- Bot 有自己 login、入 Slack、慢慢賺權限：Grok Bot 團隊講 AI coworker 點入公司
+  - https://foodprintcms.github.io/fei-bi-notes/notes/10.html
+  - https://foodprintcms.github.io/fei-bi-notes/notes/10.md
 - Lauren Tan 用 GrokBot 起 pop-up 店：34 分鐘直播實作，同標題講嘅「24/7 Agent Graph」唔同
   - https://foodprintcms.github.io/fei-bi-notes/notes/9.html
   - https://foodprintcms.github.io/fei-bi-notes/notes/9.md
