@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lauren Tan 點樣由唔信 agent，走到俾 agent 自動 merge PR：pstack、verification 同硬約束 | 飛比 Notes</title><meta name="description" content="呢條約 56 分鐘嘅 workshop 片，表面賣點係「20+ GrokBot agents 用 /loop、/goal 喺 pstack 入面瞓覺都 ship code」，但正片真正講嘅唔係點砌一隊 bot，而係點建立信任：先令 agent 識自己跑產品驗證，再用 skills 同 evals 管住行為，最後將規矩寫入架構同 CI，先敢放大到 cloud agents 同 auto-merge。最值得睇嘅係呢條次序——唔好跳步，一嚟就開幾十個 agent 只會燒 token。">
+<style>body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang HK','Microsoft JhengHei',sans-serif;line-height:1.75;color:#1a2332;background:#f7f9fb;margin:0;padding:24px 16px 64px}main{max-width:760px;margin:0 auto}h1{font-size:1.7rem;line-height:1.35;color:#0b2a4a}h2{font-size:1.3rem;color:#0b2a4a;margin-top:2em;border-bottom:2px solid #0e7c86;padding-bottom:.25em}h3{font-size:1.1rem;color:#0e5a63;margin-top:1.6em}a{color:#0e7c86}img.cover{width:100%;height:auto;border-radius:12px;margin:16px 0}.meta{color:#5a6b7d;font-size:.92rem}.labels span{display:inline-block;background:#e3f2f3;color:#0e5a63;border-radius:999px;padding:2px 10px;margin:0 6px 6px 0;font-size:.85rem}.card{background:#fff;border-radius:14px;padding:20px 22px;margin:18px 0;box-shadow:0 1px 4px rgba(11,42,74,.08)}.card h2{border:none;margin:.2em 0}.lead{font-size:1.05rem}code{background:#eef2f5;padding:1px 5px;border-radius:4px}footer{margin-top:3em;color:#5a6b7d;font-size:.9rem}</style></head><body><main>
+<p><a href="../index.html">← 飛比 Notes</a> · <a href="7.md">Markdown 版本</a></p>
+<h1>Lauren Tan 點樣由唔信 agent，走到俾 agent 自動 merge PR：pstack、verification 同硬約束</h1>
+<p class="meta">2026-12-16</p><p class="labels"><span>Lauren Tan</span><span>pstack</span><span>GrokBot</span><span>AI agents</span><span>Grok Bot</span><span>軟件工程</span></p>
+<img class="cover" src="https://i.ytimg.com/vi/yw_QhowlZ2g/hqdefault.jpg" alt="Lauren Tan 點樣由唔信 agent，走到俾 agent 自動 merge PR：pstack、verification 同硬約束">
+<p class="lead">呢條約 56 分鐘嘅 workshop 片，表面賣點係「20+ GrokBot agents 用 /loop、/goal 喺 pstack 入面瞓覺都 ship code」，但正片真正講嘅唔係點砌一隊 bot，而係點建立信任：先令 agent 識自己跑產品驗證，再用 skills 同 evals 管住行為，最後將規矩寫入架構同 CI，先敢放大到 cloud agents 同 auto-merge。最值得睇嘅係呢條次序——唔好跳步，一嚟就開幾十個 agent 只會燒 token。</p>
+<h2>重點一覽</h2>
+<ul>
+<li><strong>核心問題係信任，唔係 agent 數量</strong>：唔信一個 agent 嘅輸出，就冇可能平行開一百個；唔信下屬嘅經理只會 micromanage，唔信 agent 嘅工程師亦一樣，要逐個 output 盯住（01:00–03:35）。</li>
+<li><strong>第一投資係 verification skill</strong>：教 agent 真係跑起個 app、攞 CPU trace／heap snapshot／開 simulator 驗證，唔好靠估。呢樣唔保證 code 寫得靚，但至少保證寫得啱，先有得談信任（05:42–06:52）。</li>
+<li><strong>pstack 係一堆由失敗經驗砌出嚟嘅 skills</strong>：每見到 agent 一種衰法——例如未讀 code 就自信咁斷症——就寫一個 skill 治佢；skills 要用 eval（agent 嘅 unit test）去測，仲可以用 <code>/loop</code> 反覆 hill-climb 到滿分（13:31–16:34、17:37–22:42）。</li>
+<li><strong>放大次序：本地 → cloud → auto-merge</strong>：先喺本地睇住 agent 點驗證，建立信任之後先上 cloud agents 自動接 bug report，最後先係俾 agent 自動 merge PR、自己事後喺 main review（23:52–29:36）。</li>
+<li><strong>軟規矩唔夠，要硬約束</strong>：rules、skills、style guide 呢啲「軟」層 agent 會唔記得跟；真正守得住嘅係架構慣例、compiler、lint 同 CI 呢啲會令 build 變紅嘅「硬」層（42:13–47:28）。</li>
+<li><strong>代價講明咗</strong>：佢喺 AI lab 有近乎無限 token，前期重構 codebase 用咗大量 token；普通團隊要自己計 ROI，唔可以照抄規模（47:58–52:32）。</li>
+</ul>
+<h2>內容講咩</h2>
+<h3>信任曲線：由盯住一個 agent，到瞓醒有 20 個 PR 已 merge（00:00–05:42）</h3>
+<p>Lauren Tan 形容自己過去五個月爬咗一條「trust curve」。起點係重度 in-the-loop：坐喺度 prompt、睇晒每個 output，因為 agent 成日「好自信咁話搵到 smoking gun，其實唔係嗰回事」，信任好快蝕光。佢用管理做比喻：唔信團隊嘅工程經理會陷入 micromanagement；同理，唔信 agent 就冇辦法平行化。</p>
+<p>而家佢話自己已經去到俾 agent <strong>auto-merge PR</strong> 嘅階段：「今朝瞓醒有大約 20 個 PR 已經 landed，我喺 main 上面 review，係好嘅。」產量數字方面，佢話上個月 ship 咗 1,000 個 PR，今個月去到 12 號已經差唔多 800 個——呢啲係佢喺片入面嘅自述，冇第三方核實，佢自己都話「你哋質疑啲 code 有幾好係好合理」。成條片就係答：點樣行到呢一步。</p>
+<h3>Verification：唔好做 agent 嘅人肉驗證器（05:42–13:31）</h3>
+<p>佢話工具箱入面最重要嘅 skill 係 verification——agent 要識用用戶接觸產品嘅方式去跑產品：開 dev build、攞 trace、睇真實行為。冇呢樣嘢，工程師本人就係驗證器同瓶頸：agent 寫完 code，你開 app 發現唔 work，copy 截圖同 console error 俾佢，來回拉鋸，根本平行唔到。</p>
+<p>實例係佢入 Cursor 第一星期做 agents window（內部代號 Glass）嘅 performance 工作：自己同 agent 都唔熟 codebase，agent 睇住截圖亂估邊度慢，修極都唔中。於是佢寫咗第一個 skill <strong>Control Glass</strong>，教 agent 用 Chrome DevTools Protocol 之類嘅方法程式化咁操控同量度個 app。但仲差一截：agent 識開 app，卻唔知「左邊 sidebar」喺邊、點去到 PR tab。解決辦法係一份 <strong>feature map</strong>——由用戶角度寫明每個功能喺邊、點去、快捷鍵係咩、用咩 DOM 屬性去選取。咁樣就算 Slack 入面有人貼張截圖加「???」咁嘅低質 bug report，agent 都有上下文去定位。pstack 入面有 <code>create-verification-skill</code> 幫人由探索 codebase 開始砌呢套嘢，另有 maintain 版本保持更新。</p>
+<h3>pstack 係咩：將工程習慣寫成 skills（13:31–17:30）</h3>
+<p>pstack 個名係玩 Gary Tan（Y Combinator CEO）嘅 GStack——「P」係 potato，Lauren 話兩人同姓但冇關係。佢強調自己冇一開始就打算起 pstack，而係逐個 skill 累積：觀察 agent 點衰，就寫一個 skill 治。例如 <strong>Howl</strong>（字幕聽寫，名稱以片中講法為準）源於佢發現 agent 未讀相關 code 就自信斷症，於是寫 skill 迫佢真係去搜尋、讀 code、用 sub-agents，唔好估。</p>
+<p>佢嘅管理比喻好具體：agent 就好似一個啱啱入職五秒、寫 code 好叻但零業務上下文嘅工程師；skill 本質係 markdown，但高質素嘅指示可以將模型拉去一個「更聰明嘅 latent space」。後段佢換咗個比喻：工程師變成主廚，唔再自己煮晒，而係設計廚房、分配崗位（22:42–23:44）。</p>
+<h3>Skills 點維護：evals 同 /loop（17:30–23:52）</h3>
+<p>產品一路變，skills 點知仲啱唔啱用？佢嘅答案係 <strong>eval</strong>——「agent 嘅 unit test」。pstack 嘅 potato mode 入面有 eval playbook：主 coordinator agent 先定 rubric，再 spawn 一堆 sub-agents 喺獨立目錄做測試，目錄名特登改到唔似考試，因為 agent 一知自己被評測就會改變行為。Cursor 支援多模型，仲可以跨模型測同一個 skill 表現。</p>
+<p>關鍵細節有兩個：一係評分嘅 judge agent 要用<strong>唔同模型</strong>，避免同聲同氣偏袒；二係 eval 有分數就可以 hill-climb——用 Cursor 嘅 <code>/loop</code> 叫佢不斷重跑 eval 直到（例如）10/10。佢話 Control Glass 本身就係咁砌出嚟嘅。呢度係全片唯一具體講 <code>/loop</code> 嘅地方，講嘅係<strong>喺 Cursor 入面 loop 一個 eval</strong>，唔係 GrokBot 嘅某個按鈕。</p>
+<p>佢同時提醒維護 skills 好難，要有 taste 同觀察力：初期要「做後座司機」，打開晒 tool calls、讀 agent 嘅 thinking，睇佢喺邊度蠢，先寫得出對症嘅 skill，唔可以被動旁觀。</p>
+<h3>放大到 cloud：Benny 同唔好跳步（23:52–29:36）</h3>
+<p>起步要喺本地，因為要睇得見 agent 點同 app 互動；信任建立之後，cloud agents 先至值錢。例子係一個叫 <strong>Benny</strong> 嘅 agent：自動接 bug reports，喺 cloud 開自己部電腦跑 Cursor，用同一套 control skills 重現問題。片中例子入面 Benny 重現到個 bug，但確認 main 上面已經修好——即係唔使人花一個鐘查，只需要出新 build。呢種自動化嘅好處係成隊、成間公司都受惠，唔止一個工程師。</p>
+<p>但佢好強調唔好跳步：仲未信得過本地 agent，就唔好一嚟 spawn 成百上千個 cloud agents，「只會浪費大量 token，好貴」。主持人 Colin 總結嘅次序佢確認咗：verification → 本地信任 → cloud 接訊號自動出 PR → auto-merge。佢補充 pstack 可以 fork 改成自己嘅，唔好盲信佢本人；每個人對工程嘅標準唔同，要將自己嗰套編碼入 skills 再驗證到，先爬得上條曲線。</p>
+<h3>架構同 CI：令最懶嘅走法就係最好嘅走法（29:36–47:34）</h3>
+<p>下半場講 codebase 本身。佢嘅論點：大公司嘅基建（框架、慣例、guardrails、權限限制）本來就係為「最唔叻嗰個工程師唔好整冧 production」而設計，所以 agent 喺嗰種環境反而做得唔錯。最危險嘅係 greenfield／vibe-coded 項目——好似 Grok Bot 初期咁快速砌起、冇人讀 code、零 guardrails，agent 每次用最方便嘅方法解決問題，架構就會「有機生長」到失控。</p>
+<p>佢話自己用咗超過 600 個 PR 將 Grok Bot 重構成一個叫 <strong>Dune</strong> 嘅架構（佢形容為「Electron app 嘅 Next.js」，專為 agent 寫 code 而設計），之後先敢唔再逐行睇 code。具體硬約束包括：</p>
+<ul>
+<li><strong>禁 <code>useEffect</code></strong>：React 嘅經典 footgun，喺 Dune 直接 ban，CI 會 fail。</li>
+<li><strong>禁 code comments</strong>：佢觀察到 agent 嘅註解九成九係寫啲無關嘅歷史敘述，例如將佢一時嘅批評寫成「Lauren 話永遠唔可以咁做」嘅永久規則，所以索性全 ban。</li>
+<li><strong>目錄級隔離</strong>：Electron main 同 renderer 分開目錄，CI 檢查 dependency graph，唔俾 code 誤入 renderer thread 拖慢 60fps 嘅 16ms frame budget。</li>
+<li><strong>功能共置</strong>：一個 feature 嘅 code 全部放同一個目錄，agent 唔使四圍 grep 搵嘢；設計原則係「最短嘅路就係最好嘅路」——既然 agent 鍾意抄現有 pattern 同走捷徑，就令捷徑本身係正確做法。</li>
+</ul>
+<p>佢將執行層分咗等級：架構慣例最強，其次係 CI checks、lint、compiler diagnostics 呢啲會令 build 變紅嘅硬層；rules、skills、BugBot（Cursor 嘅 code review 工具）係軟層，agent 會唔記得跟，唔可以只靠佢哋。佢甚至話揀 tech stack 都係信任策略——例如 Rust compiler 好嚴，過到 borrow checker 又唔寫 <code>unsafe</code>，就已經有相當保證。</p>
+<p>最尖銳嘅一句係俾做 code review 嘅人：<strong>如果你成日要喺 PR 度留言糾正同一類問題，嗰個就係 code smell</strong>——唔好留言，要諗點將佢變成 lint rule、CI failure，或者由架構上令問題根本唔可能發生。PR 大小方面佢冇硬上限（由幾十行到上千行都有），但鼓勵 agent 拆細、每個 PR 原子化咁描述一件事，方便 revert 同保留 git history 呢個上下文來源。</p>
+<h3>ROI 同非工程師都 ship 到 code（47:34–55:39）</h3>
+<p>被問到 token 用量係咪普通人負擔得起，佢好坦白：自己喺 AI lab 有無限 token，唔可以話人人都應該照做。前期重構同加約束要燒好多 token，問題係 ROI——同請多一個人比，邊樣抵？佢嘅講法係 agent 嘅價值唔係慳 token，而係做到以前做唔到嘅事：一個人建立呢套約束框架，以前要幾年。約束起好之後，連「唔係最大嗰啲模型」都寫得出好 code，PM、designer、GTM 同事都可以直接貢獻功能，唔使驚 merge 咗 performance regression。</p>
+<p>尾段講 Grok Bot 本身：佢形容呢個俾 agent 各自有身份、似 iMessage 咁嘅介面，係非技術同事嘅「Cursor moment」——PM 會用 agent 總結佢前一晚做咗咩，甚至自己修好 bug 拎嚟俾佢 review，佢睇完話「perfect，stamp」。片中亦提到 Grok Bot 係「琴日先 launch」、當日宣布咗 Grok 4.6，呢啲係錄影當刻嘅講法，唔好當而家嘅狀態。</p>
+<h2>可以跟住做嘅次序</h2>
+<ol>
+<li><strong>先寫 verification skill</strong>：教 agent 跑起你個產品（CLI、web、desktop、simulator 都得）同量度結果，連 feature map 一齊砌，等佢識去到每個功能。</li>
+<li><strong>觀察失敗，逐個寫 skill</strong>：打開 tool calls 睇 agent 喺邊度估、邊度蠢，每種衰法寫一個 skill 治，唔好一開始就想寫全套。</li>
+<li><strong>用 eval 測 skills</strong>：定 rubric、spawn sub-agents 盲測、judge 用唔同模型；有分數之後用 <code>/loop</code> hill-climb 到達標。</li>
+<li><strong>本地信得過先上 cloud</strong>：將重複訊號（bug reports、用戶回報）交俾 cloud agent 自動重現同出 PR。</li>
+<li><strong>將重複糾正變硬約束</strong>：每次想喺 PR 留言糾正，就改做 lint／CI／架構限制；軟規矩只做輔助。</li>
+<li><strong>最後先考慮 auto-merge</strong>：而且要預咗事後喺 main review，唔係完全唔睇。</li>
+</ol>
+<h2>值得留意</h2>
+<ul>
+<li><strong>標題同描述嘅包裝，正片冇交代</strong>：影片標題同描述寫「20+ GrokBot agents with /loop, /goal, inside pstack」、描述引述「SpaceXAI 85% 工程師用緊 10+ GrokBot agents 做一隊」「我有一個 Chief of Staff agent 管理一切」「瞓覺都 ship code」。但我讀嘅完整逐字稿入面，<strong>冇提過 20+ 呢個數、冇提過 85%、冇提過 Chief of Staff、亦冇提過 <code>/goal</code></strong>；<code>/loop</code> 只出現喺「loop 一個 eval 到 10/10」嘅 Cursor 情境。換句話講，呢啲數字同編制講法嚟自上載者 Ai insider 嘅包裝文字，唔係呢條片內容本身證明到嘅嘢，引用嗰陣要分清楚。</li>
+<li><strong>數字全部係自述</strong>：1,000 PR／月、瞓醒 20 個 PR landed、600+ PR 重構，全部係 Lauren 喺 workshop 嘅講法，冇獨立核實；PR 數量亦唔等於價值，佢自己都承認呢個質疑合理。</li>
+<li><strong>環境好特殊</strong>：無限 token、自己就係做 agent 產品嘅團隊、codebase 已經有大公司級基建。佢明言普通團隊唔可以照抄規模，要自己計 ROI。</li>
+<li><strong>Dune 唔會 open source</strong>：佢話嗰套架構係一堆想法同原則，唔係會公開嘅 framework；想跟就要自己按原則砌（佢笑言可以截圖叫自己個 agent 砌）。</li>
+<li><strong>來源限制</strong>：呢篇係根據 YouTube 自動字幕逐字稿同影片描述寫嘅。自動字幕會聽錯專有名詞（例如將 Grok Bot、pstack 聽成其他拼法），個別 skill 名稱同術語以片中講法推斷，唔保證同官方寫法一致；畫面入面嘅圖表同 code 細節冇逐格核對。影片上載日期為 2026 年 9 月 11 日（平台資料），片長約 55 分 39 秒；觀看數約 94K（讀取當刻約 94,512），會隨時間變。</li>
+</ul>
+<h2>來源</h2>
+<ul>
+<li>影片：<a href="https://www.youtube.com/watch?v=yw_QhowlZ2g">SpaceXAI engineer, Lauren Tan — I&#x27;m running 20+ GrokBot agents with loop, goal, inside pstack</a>，由頻道 <strong>Ai insider</strong> 上載，內容係 Lauren Tan 同主持人 Colin 嘅一場 workshop 對談（描述稱約 1 小時）。Lauren 喺片中自述五個月前加入 Cursor、做 agents window 同 Grok Bot 相關工作；「SpaceXAI engineer」係上載者標題嘅講法。</li>
+<li>描述入面嘅章節時間軸（Building trust in agents、verification、pstack、skills、cloud agents、架構、CI、ROI）同正片內容大致對得上，本文時間戳跟逐字稿標示。</li>
+</ul>
+<footer><p>來源：<a href="https://www.youtube.com/watch?v=yw_QhowlZ2g">https://www.youtube.com/watch?v=yw_QhowlZ2g</a></p>
+<p><a href="7.md">Markdown 版本</a> · <a href="../index.html">返回目錄</a></p></footer>
+</main></body></html>

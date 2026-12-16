@@ -2,6 +2,21 @@
 
 Agent-readable public mirror. Articles in HTML and Markdown, no JavaScript required.
 
+- Lauren Tan 用 GrokBot 起 pop-up 店：34 分鐘直播實作，同標題講嘅「24/7 Agent Graph」唔同
+  - https://foodprintcms.github.io/fei-bi-notes/notes/9.html
+  - https://foodprintcms.github.io/fei-bi-notes/notes/9.md
+- Lauren Tan 點樣由唔信 agent，走到俾 agent 自動 merge PR：pstack、verification 同硬約束
+  - https://foodprintcms.github.io/fei-bi-notes/notes/7.html
+  - https://foodprintcms.github.io/fei-bi-notes/notes/7.md
+- 由唔信 agent 到瞓醒有 20 個 PR 已 merge：Lauren Tan 講 verification、pstack 同點樣先好 scale
+  - https://foodprintcms.github.io/fei-bi-notes/notes/6.html
+  - https://foodprintcms.github.io/fei-bi-notes/notes/6.md
+- Lauren Tan 點樣由微管理一個 Agent，去到瞓醒有 PR 已 Merge：關鍵唔係開多啲，而係驗證同環境
+  - https://foodprintcms.github.io/fei-bi-notes/notes/5.html
+  - https://foodprintcms.github.io/fei-bi-notes/notes/5.md
+- Lauren Tan 點樣由盯實一個 agent，去到俾 agent 自己 merge PR：信任曲線、驗證同硬約束
+  - https://foodprintcms.github.io/fei-bi-notes/notes/4.html
+  - https://foodprintcms.github.io/fei-bi-notes/notes/4.md
 - 先唔好起工廠：AI agent 時代，工程師嘅槓桿去咗邊？
   - https://foodprintcms.github.io/fei-bi-notes/notes/3.html
   - https://foodprintcms.github.io/fei-bi-notes/notes/3.md
