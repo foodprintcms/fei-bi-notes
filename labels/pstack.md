@@ -1,0 +1,58 @@
+# 飛比 Notes Label：pstack
+
+呢個 Label 有 5 篇。主索引：https://foodprintcms.github.io/fei-bi-notes/index.md
+
+## 由 micromanage 一個 agent 到瞓覺都 merge：Lauren Tan（poteto）嘅 trust ladder、verification skill 同 full autopilot 深入教學
+
+- 編號: #13
+- 日期: 2026-12-16
+- Labels: pstack, Lauren Tan, 深入教學, trust ladder, AI agent workflow, verification, 軟件工程
+- HTML: https://foodprintcms.github.io/fei-bi-notes/notes/13.html
+- Markdown: https://foodprintcms.github.io/fei-bi-notes/notes/13.md
+- 來源: https://www.youtube.com/watch?v=MN9dGgmLyso
+
+Matt Pocock 訪問 pstack 作者 Lauren Tan（poteto）約 65 分鐘，核心唔係「開多啲 agent」，而係先起好俾 agent 自己睇到結果、自己修正嘅環境，先至有資格逐步放手。呢篇按訪問逐段拆 trust ladder 點爬、verification skill 點起、full autopilot 實際行咩 loop、幾時唔好用，並附可直接套落自己 workflow 嘅練習同檢查清單。文入面嘅 PR 數量等數字係受訪者／主持自述，未經獨立核實，會逐處標明。
+
+## Lauren Tan 點樣由唔信 agent，走到俾 agent 自動 merge PR：pstack、verification 同硬約束
+
+- 編號: #7
+- 日期: 2026-12-16
+- Labels: Lauren Tan, pstack, GrokBot, AI Agent, 軟件工程
+- HTML: https://foodprintcms.github.io/fei-bi-notes/notes/7.html
+- Markdown: https://foodprintcms.github.io/fei-bi-notes/notes/7.md
+- 來源: https://www.youtube.com/watch?v=yw_QhowlZ2g
+
+呢條約 56 分鐘嘅 workshop 片，表面賣點係「20+ GrokBot agents 用 /loop、/goal 喺 pstack 入面瞓覺都 ship code」，但正片真正講嘅唔係點砌一隊 bot，而係點建立信任：先令 agent 識自己跑產品驗證，再用 skills 同 evals 管住行為，最後將規矩寫入架構同 CI，先敢放大到 cloud agents 同 auto-merge。最值得睇嘅係呢條次序——唔好跳步，一嚟就開幾十個 agent 只會燒 token。
+
+## 由唔信 agent 到瞓醒有 20 個 PR 已 merge：Lauren Tan 講 verification、pstack 同點樣先好 scale
+
+- 編號: #6
+- 日期: 2026-12-16
+- Labels: Lauren Tan, AI Agent, GrokBot, verification, pstack, 軟件工程
+- HTML: https://foodprintcms.github.io/fei-bi-notes/notes/6.html
+- Markdown: https://foodprintcms.github.io/fei-bi-notes/notes/6.md
+- 來源: https://www.youtube.com/watch?v=PcO998TSzIs
+
+呢條約 57 分鐘嘅 workshop，核心唔係點樣一次開 21 個 agent，而係點樣建立信任：先令 agent 證明自己做啱，再將成功做法寫成 skills、用 evals 守住，最後先上 cloud 並行同 auto-merge。Lauren Tan 話自己而家瞓醒會見到約 20 個 PR 已 land、上個月 land 咗約 1,000 個 PR；但佢同時強調，冇 verification 就跳去開一百個 agent，只係燒 token。標題同描述入面嘅「21+」「/goal」「Chief of Staff」喺逐字稿入面冇實質交代，唔好當成片中教學內容。
+
+## Lauren Tan 點樣由微管理一個 Agent，去到瞓醒有 PR 已 Merge：關鍵唔係開多啲，而係驗證同環境
+
+- 編號: #5
+- 日期: 2026-12-16
+- Labels: Lauren Tan, AI Agent, GrokBot, pstack, 軟件工程, 驗證
+- HTML: https://foodprintcms.github.io/fei-bi-notes/notes/5.html
+- Markdown: https://foodprintcms.github.io/fei-bi-notes/notes/5.md
+- 來源: https://www.youtube.com/watch?v=6hxp0SpGxz8
+
+呢條約 65 分鐘嘅訪談，係主持 Matt 就 Lauren Tan 之前一篇講「一個月 ship 2,500 個 PR」嘅 talk 做 Q&A。佢嘅答案唔係秘訣式 prompt，而係一條 trust ladder：先令一個 agent 識自己驗證工作，再用 skills、lint、type 同 codebase 結構將正確做法變成預設，最後先接通外在訊號同 coordinator agents，等佢哋通宵自己 merge。數字好誇張，但佢同時講明大部分唔係新功能、過程好燒 token，而且要花好多時間先去到嗰個信任程度。
+
+## Lauren Tan 點樣由盯實一個 agent，去到俾 agent 自己 merge PR：信任曲線、驗證同硬約束
+
+- 編號: #4
+- 日期: 2026-12-16
+- Labels: Lauren Tan, AI Agent, GrokBot, AI coding agent, pstack, 軟件工程
+- HTML: https://foodprintcms.github.io/fei-bi-notes/notes/4.html
+- Markdown: https://foodprintcms.github.io/fei-bi-notes/notes/4.md
+- 來源: https://www.youtube.com/watch?v=I_oMJk6barY
+
+呢條約 55 分鐘嘅講座唔係教 prompt 技巧，而係講點樣一步步建立對 coding agent 嘅信任：先俾 agent 自己跑起個 app 驗證、再用 feature map 教佢去邊度搵功能、將失敗變成 skills 同 evals，最後用架構同 CI 硬約束兜底，先至放大到 cloud agents 同 auto-merge。Lauren Tan 自述上個月 land 咗約 1,000 個 PR，但佢同時講明自己喺 token 近乎無限嘅環境工作，數字同做法唔可以照抄。
