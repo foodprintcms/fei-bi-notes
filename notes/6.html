@@ -59,13 +59,13 @@
 <section class="card">
 <h2>可以照做嘅次序</h2>
 <ol>
-<li>1. <strong>揀一個 app，寫 verification skill</strong>：教 agent 真係啟動 app、用 CDP／simulator 等方法操作同攞證據（trace、截圖、console），唔准齋估。</li>
-<li>2. <strong>補 feature map</strong>：寫明每個功能點入、快捷鍵、selector；pstack 有 create／maintain verification skill 可以參考。</li>
-<li>3. <strong>觀察失敗模式，逐個寫 skill</strong>：開 tool calls 睇 agent 喺邊度估、邊度唔讀 code，針對性寫 markdown 指令。</li>
-<li>4. <strong>俾每個重要 skill 配 eval</strong>：定 rubric、spawn sub-agent 盲測、跨 model 比較，用 <code>/loop</code> 迭代到達標。</li>
-<li>5. <strong>本地信任建立後先上 cloud</strong>：先接低風險 signal，例如自動 reproduce bug report，再逐步去到自動交 PR。</li>
-<li>6. <strong>將 review 意見變硬約束</strong>：重複出現嘅留言要變 lint／CI／架構邊界；設計到最短路徑就係最好路徑。</li>
-<li>7. <strong>最後先考慮 auto-merge</strong>，而且要計 token ROI，唔好照抄有 unlimited tokens 嘅做法。</li>
+<li><strong>揀一個 app，寫 verification skill</strong>：教 agent 真係啟動 app、用 CDP／simulator 等方法操作同攞證據（trace、截圖、console），唔准齋估。</li>
+<li><strong>補 feature map</strong>：寫明每個功能點入、快捷鍵、selector；pstack 有 create／maintain verification skill 可以參考。</li>
+<li><strong>觀察失敗模式，逐個寫 skill</strong>：開 tool calls 睇 agent 喺邊度估、邊度唔讀 code，針對性寫 markdown 指令。</li>
+<li><strong>俾每個重要 skill 配 eval</strong>：定 rubric、spawn sub-agent 盲測、跨 model 比較，用 <code>/loop</code> 迭代到達標。</li>
+<li><strong>本地信任建立後先上 cloud</strong>：先接低風險 signal，例如自動 reproduce bug report，再逐步去到自動交 PR。</li>
+<li><strong>將 review 意見變硬約束</strong>：重複出現嘅留言要變 lint／CI／架構邊界；設計到最短路徑就係最好路徑。</li>
+<li><strong>最後先考慮 auto-merge</strong>，而且要計 token ROI，唔好照抄有 unlimited tokens 嘅做法。</li>
 </ol>
 </section>
 <section class="card">
