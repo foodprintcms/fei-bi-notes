@@ -1,16 +1,16 @@
 # 飛比 Notes
 
-將影片同連結內容整理成文章，共 13 篇。俾 agent 用：先揀分類或者 Label，再入文章。所有連結都係完整 URL。
+將影片同連結內容整理成文章，共 14 篇。俾 agent 用：先揀分類或者 Label，再入文章。所有連結都係完整 URL。
 
 網站主頁（可搜尋、篩選）：https://foodprintcms.github.io/fei-bi-notes/
 
 ## 分類索引（先揀分類）
 
-- 信任、驗證與權限（6 篇）: https://foodprintcms.github.io/fei-bi-notes/categories/trust-verification.md
-- 方法論與工作流（8 篇）: https://foodprintcms.github.io/fei-bi-notes/categories/methodology-workflow.md
-- 平台與工具（11 篇）: https://foodprintcms.github.io/fei-bi-notes/categories/platforms-tools.md
+- 信任、驗證與權限（7 篇）: https://foodprintcms.github.io/fei-bi-notes/categories/trust-verification.md
+- 方法論與工作流（9 篇）: https://foodprintcms.github.io/fei-bi-notes/categories/methodology-workflow.md
+- 平台與工具（12 篇）: https://foodprintcms.github.io/fei-bi-notes/categories/platforms-tools.md
 - 深入教學與實作（4 篇）: https://foodprintcms.github.io/fei-bi-notes/categories/deep-teaching.md
-- 人物與案例（8 篇）: https://foodprintcms.github.io/fei-bi-notes/categories/people-cases.md
+- 人物與案例（9 篇）: https://foodprintcms.github.io/fei-bi-notes/categories/people-cases.md
 
 ## Label 索引
 
@@ -23,20 +23,25 @@
 - verification（2 篇）: https://foodprintcms.github.io/fei-bi-notes/labels/verification.md
 - 深入教學（2 篇）: https://foodprintcms.github.io/fei-bi-notes/labels/deep-teaching-label.md
 - agent workflow（1 篇）: https://foodprintcms.github.io/fei-bi-notes/labels/agent-workflow.md
+- Agent 信任、身份、evals（1 篇）: https://foodprintcms.github.io/fei-bi-notes/labels/agent-trust-identity-evals.md
 - agent 權限（1 篇）: https://foodprintcms.github.io/fei-bi-notes/labels/agent-permissions.md
+- Agent自主權（1 篇）: https://foodprintcms.github.io/fei-bi-notes/labels/agent-autonomy.md
 - AI agent workflow（1 篇）: https://foodprintcms.github.io/fei-bi-notes/labels/ai-agent-workflow.md
 - AI agent 信任（1 篇）: https://foodprintcms.github.io/fei-bi-notes/labels/ai-agent-trust.md
 - AI agent 安全（1 篇）: https://foodprintcms.github.io/fei-bi-notes/labels/ai-agent-security.md
 - AI coding agent（1 篇）: https://foodprintcms.github.io/fei-bi-notes/labels/ai-coding-agent.md
 - AI coworker（1 篇）: https://foodprintcms.github.io/fei-bi-notes/labels/ai-coworker.md
+- AI Engineer（1 篇）: https://foodprintcms.github.io/fei-bi-notes/labels/ai-engineer.md
 - AI 工作流程（1 篇）: https://foodprintcms.github.io/fei-bi-notes/labels/ai-workflow.md
 - AI 編程（1 篇）: https://foodprintcms.github.io/fei-bi-notes/labels/ai-coding.md
 - Anthropic（1 篇）: https://foodprintcms.github.io/fei-bi-notes/labels/anthropic.md
 - Antigravity（1 篇）: https://foodprintcms.github.io/fei-bi-notes/labels/antigravity.md
+- Checkpoint與驗證（1 篇）: https://foodprintcms.github.io/fei-bi-notes/labels/checkpoint-verification.md
 - Claude（1 篇）: https://foodprintcms.github.io/fei-bi-notes/labels/claude.md
 - Claude Code（1 篇）: https://foodprintcms.github.io/fei-bi-notes/labels/claude-code.md
 - Claude Tag（1 篇）: https://foodprintcms.github.io/fei-bi-notes/labels/claude-tag.md
 - evals（1 篇）: https://foodprintcms.github.io/fei-bi-notes/labels/evals.md
+- Factory Workstreams（1 篇）: https://foodprintcms.github.io/fei-bi-notes/labels/factory-workstreams.md
 - Google Antigravity（1 篇）: https://foodprintcms.github.io/fei-bi-notes/labels/google-antigravity.md
 - GTA（1 篇）: https://foodprintcms.github.io/fei-bi-notes/labels/gta.md
 - least privilege（1 篇）: https://foodprintcms.github.io/fei-bi-notes/labels/least-privilege.md
@@ -48,15 +53,28 @@
 - Software Factory（1 篇）: https://foodprintcms.github.io/fei-bi-notes/labels/software-factory.md
 - trust ladder（1 篇）: https://foodprintcms.github.io/fei-bi-notes/labels/trust-ladder.md
 - 信任機制（1 篇）: https://foodprintcms.github.io/fei-bi-notes/labels/trust-mechanism.md
+- 學習資源倉庫（1 篇）: https://foodprintcms.github.io/fei-bi-notes/labels/learning-resource-library.md
 - 安全架構（1 篇）: https://foodprintcms.github.io/fei-bi-notes/labels/security-architecture.md
 - 權限架構（1 篇）: https://foodprintcms.github.io/fei-bi-notes/labels/permissions-architecture.md
 - 權限與信任（1 篇）: https://foodprintcms.github.io/fei-bi-notes/labels/permissions-trust.md
 - 直播實作（1 篇）: https://foodprintcms.github.io/fei-bi-notes/labels/live-build.md
 - 研發團隊（1 篇）: https://foodprintcms.github.io/fei-bi-notes/labels/engineering-teams.md
+- 質素量度（1 篇）: https://foodprintcms.github.io/fei-bi-notes/labels/quality-measurement.md
 - 香港花生（1 篇）: https://foodprintcms.github.io/fei-bi-notes/labels/hong-kong-buzz.md
 - 驗證（1 篇）: https://foodprintcms.github.io/fei-bi-notes/labels/verification-zh.md
 
 ## 全部文章（最新優先）
+
+## 自主權要逐級賺：Factory 點用 checkpoint 同可量度質素放手俾 agent
+
+- 編號: #15
+- 日期: 2026-12-18
+- Labels: Agent 信任、身份、evals, AI Engineer, 學習資源倉庫, Agent自主權, Checkpoint與驗證, Factory Workstreams, 質素量度
+- HTML: https://foodprintcms.github.io/fei-bi-notes/notes/15.html
+- Markdown: https://foodprintcms.github.io/fei-bi-notes/notes/15.md
+- 來源: https://www.youtube.com/watch?v=PEkRWqhBbl4
+
+Factory 核心 agent 團隊主管 Luke Alvoeiro 講佢哋點由一次性嘅 Missions，演進到長期運作嘅 Workstreams。核心主張好簡單：唔好第一日就決定信唔信 agent，而係用一個個 checkpoint 逐級放權——每一級都用可量度嘅質素證據（尤其係「regret-free merge rate」）嚟換。想學點管理 agent 權限、幾時先好放手，呢條 15 分幾鐘嘅片係第一手實戰講法，值得睇。
 
 ## Google Antigravity 90 分鐘完整教學：由 Rules、Agent Manager 到 MCP 同 Skills 嘅深入跟做教材
 
@@ -200,4 +218,3 @@ AI Engineer 一場英文對談入面，Anthropic 嘅 Cat Wu 同 Thariq Shihipar 
 - 來源: https://youtu.be/YNmA-Och94E?si=gd4ipwxRNwHJ1Rmt
 
 Anthropic 負責 Claude.ai、Cowork 同 Claude Code Desktop 工程嘅 Felix Rieseberg 喺訪談入面提出一個幾尖銳嘅診斷：好多人用緊最強嘅模型，做緊嘅卻係 2024 年嗰種細任務。佢嘅解法唔係學更多 prompt 花招，而係將目標交大啲、俾 AI 接觸原始資料，再用對抗式審查捉住佢自信地講錯嘅地方。呢條片係原訪談嘅精選剪輯版，加咗雙語字幕同英文單字環節，適合想重新諗自己點用 AI 嘅人睇。
-

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>自主權要逐級賺：Factory 點用 checkpoint 同可量度質素放手俾 agent | 飛比 Notes</title><meta name="description" content="Factory 核心 agent 團隊主管 Luke Alvoeiro 講佢哋點由一次性嘅 Missions，演進到長期運作嘅 Workstreams。核心主張好簡單：唔好第一日就決定信唔信 agent，而係用一個個 checkpoint 逐級放權——每一級都用可量度嘅質素證據（尤其係「regret-free merge rate」）嚟換。想學點管理 agent 權限、幾時先好放手，呢條 15 分幾鐘嘅片係第一手實戰講法，值得睇。">
+<style>body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang HK','Microsoft JhengHei',sans-serif;line-height:1.75;color:#1a2332;background:#f7f9fb;margin:0;padding:24px 16px 64px}main{max-width:760px;margin:0 auto}h1{font-size:1.7rem;line-height:1.35;color:#0b2a4a}h2{font-size:1.3rem;color:#0b2a4a;margin-top:2em;border-bottom:2px solid #0e7c86;padding-bottom:.25em}h3{font-size:1.1rem;color:#0e5a63;margin-top:1.6em}a{color:#0e7c86}img.cover{width:100%;height:auto;border-radius:12px;margin:16px 0}.meta{color:#5a6b7d;font-size:.92rem}.labels span{display:inline-block;background:#e3f2f3;color:#0e5a63;border-radius:999px;padding:2px 10px;margin:0 6px 6px 0;font-size:.85rem}.card{background:#fff;border-radius:14px;padding:20px 22px;margin:18px 0;box-shadow:0 1px 4px rgba(11,42,74,.08)}.card h2{border:none;margin:.2em 0}.lead{font-size:1.05rem}code{background:#eef2f5;padding:1px 5px;border-radius:4px}footer{margin-top:3em;color:#5a6b7d;font-size:.9rem}</style></head><body><main>
+<!-- note-tools --><style>.note-tools{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}.note-tools a,.note-tools button{font:inherit;font-size:14px;font-weight:700;border:0;cursor:pointer;border-radius:999px;padding:8px 16px;background:#fff;color:#203744;box-shadow:inset 0 0 0 1px #d5e0e4;text-decoration:none}.note-tools .primary{background:#087c73;color:#fff;box-shadow:none}#note-toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(20px);background:#102d40;color:#fff;padding:10px 20px;border-radius:999px;font-size:14px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:50;max-width:90vw;text-align:center}#note-toast.show{opacity:1;transform:translateX(-50%) translateY(0)}</style><div class="note-tools"><a href="../index.html">← 返回目錄</a><button type="button" data-copy-link>複製連結</button><button type="button" data-copy-md>複製 Markdown（全文）</button><a href="15.md" download>下載 .md</a></div>
+<h1>自主權要逐級賺：Factory 點用 checkpoint 同可量度質素放手俾 agent</h1>
+<p class="meta">2026-12-18</p><p class="labels"><span>Agent 信任、身份、evals</span><span>AI Engineer</span><span>學習資源倉庫</span><span>Agent自主權</span><span>Checkpoint與驗證</span><span>Factory Workstreams</span><span>質素量度</span></p>
+<img class="cover" src="https://i.ytimg.com/vi/PEkRWqhBbl4/hqdefault.jpg" alt="自主權要逐級賺：Factory 點用 checkpoint 同可量度質素放手俾 agent">
+<p class="lead">Factory 核心 agent 團隊主管 Luke Alvoeiro 講佢哋點由一次性嘅 Missions，演進到長期運作嘅 Workstreams。核心主張好簡單：唔好第一日就決定信唔信 agent，而係用一個個 checkpoint 逐級放權——每一級都用可量度嘅質素證據（尤其係「regret-free merge rate」）嚟換。想學點管理 agent 權限、幾時先好放手，呢條 15 分幾鐘嘅片係第一手實戰講法，值得睇。</p>
+<h2>重點一覽</h2>
+<ul>
+<li><strong>用得最盡嘅團隊，唔係第一日就交最多嘢出去嗰啲</strong>，而係逐個 checkpoint 慢慢加自主權，加到成個系統似一間「software factory」為止（00:13）。</li>
+<li>Factory 賣嘅唔係一間現成工廠，而係俾你自己砌工廠嘅工具同 building blocks；工廠要圍繞人嚟建，唔係熄燈無人嗰種（01:36–02:09）。</li>
+<li>舊產品 <strong>Missions</strong> 三個教訓：假設你一開始就 plan 得晒、唔俾你中途插手；adversarial review 令 scope 由約 60 個 feature 膨脹到 200 幾，token 單同時間一齊爆；context 只留喺一個人度，團隊接唔到力（02:43–03:52）。</li>
+<li>新答案係 <strong>Workstreams</strong>：一個長期目標（standing goal）+ 一隊 agent + 身份（identity）+ 執行環境 + 共享記憶（06:54–07:33）。</li>
+<li>自主權分級：<strong>L1</strong> 喺 spec、PR、merge 前三個位都要人批；<strong>L4</strong> 預設自動 merge。幾時升一級，唔靠感覺，靠睇住啲工嘅質素證據（09:28–10:12）。</li>
+<li>放手去到 L4 嘅門檻係一條數：<strong>regret-free merge rate</strong>——merge 咗之後唔使 revert、唔使跟手修補嘅改動比例；當 AI 寫嘅改動出事率低過人寫、而且量度得到，先好俾佢自動 merge（12:32–13:03）。</li>
+<li>佢哋自己 production 數字（講者提供）：舊年 10 月某一個星期 dev branch 出咗約 800 個 PR，99% 由 Droid 寫、全部由 Droid review；而家 52% PR 嚟自 Workstreams 本身（13:31–14:07）。</li>
+</ul>
+<h2>內容講咩</h2>
+<h3>軟件工廠係一個 loop，唔係一間熄燈廠房（00:35–02:09）</h3>
+<p>Luke 先定義 Factory 係咩：佢哋做 coding agent <strong>Droid</strong>，再喺上面起成個軟件工程平台，聲稱全球有數以十萬計開發者用緊，客戶包括 Nvidia、T-Mobile、Adobe。所謂 software factory，係一個 24/7 運作、喺公司控制之下寫軟件嘅系統，個 loop 係：<strong>收 signal → 變成改動 → 驗證 → 由 production 表現學習</strong>。Signal 即係任何話你知軟件應該點進化嘅嘢——一個 Sentry alert 又得，Slack 上面一個想法又得。重點係每個 signal 都行同一套階段：<strong>標準化嘅係流程，唔係產出</strong>。</p>
+<p>平台建基於五個 foundation：transparent、modular、governable、efficient、frontier。佢特別澄清，好多人想像工廠係「一邊入 requirements、另一邊出 merged PR、中間無人」，但佢哋喺現場見到嘅恰恰相反：最好嘅工廠係圍繞人嚟建——<strong>人決定咩重要、同埋隨時間俾幾多信任 agent；agent 就用更高質素嘅產出嚟證明自己值得</strong>。每間公司嘅工廠都唔同，所以 Factory 賣工具，唔賣工廠本身。</p>
+<h3>Missions 教識佢哋嘅三件事（02:11–03:52）</h3>
+<p>四月嗰陣，Factory 嘅旗艦產品係 <strong>Missions</strong>，係最早一批認真處理「人類注意力瓶頸」嘅 multi-agent 產品之一：你描述目標、同 orchestrator 拗到對齊、批咗個 plan，佢就自己做幾日甚至幾星期。目標清晰又可驗證嗰陣，返嚟通常真係見到完成咗嘅工。</p>
+<p>但用戶回饋好一致，有三個問題：</p>
+<ul>
+<li><strong>工作方式唔啱</strong>：產品假設你一開始就 plan 得晒，UX 仲暗示你唔好打擾佢；開工之後 agent 唔會問你問題，亦冇互動介面俾你同佢溝通。啱做 migration 同大型 feature 項目，但唔啱大部分日常工作。</li>
+<li><strong>成本同時間失控</strong>：模型嘅 adversarial review 變得好勁、好識搵問題，於是佢哋喺每個 milestone 邊界都加咗 adversarial review，結果一個 mission 嘅 scope 由約 60 個 feature 漲到 200 幾——token 單同 timeline 跟住一齊漲。</li>
+<li><strong>Context 困喺一個人度</strong>：一個 mission 學到嘅嘢，成隊人用唔返、接唔到力。</li>
+</ul>
+<h3>當 agent 多到要當 operating system 咁管（03:55–06:53）</h3>
+<p>返去畫板嗰陣，一個心智模型不斷浮現：當一個組織同時行幾十甚至幾百個 agent，你遇到嘅問題，其實同當年 operating system 解決過嘅一樣——<strong>點排程、幾多嘢可以同時安全咁行、點共享 state</strong>。</p>
+<p>第一層係 agent 本身。Long-horizon agent 行幾千個 turn，任何低效率都會被放大：一次多餘嘅 inference、一個臃腫嘅 tool result、一次 prompt cache miss，全部會複利咁累積成浪費。佢哋最大嘅 harness 改動係 <strong>programmatic tool calling（code mode）</strong>：唔再逐個 tool call、等模型、再 call 下一個，而係叫模型寫一小段程式一次過執行晒啲 tool，只 print 出相關嘅結果。佢俾嘅例子：搬 150 張 Linear ticket 去另一個 project，傳統做法要約 30 次 inference、過百萬 token；寫成一個程式就只需約 60k token，快好多，模型亦只睇到成功定失敗呢個真正相關嘅訊息。呢一層講求 frontier 同 efficient：新模型幾星期出一代、每代衰法唔同，harness 要熨平呢種 jaggedness。佢聲稱結果係 Droid 質素更高、成本低過市面其他 coding agent——呢句係廠商自己講，片入面冇俾第三方數據。</p>
+<p>第二層係執行環境。Agent 快咗唔等於產出有 step-function 增長；要好多 agent 同時行，就要有地方俾佢哋行。舊嘅 remote missions 受制於「一部電腦做晒所有嘢」。所以佢哋起咗 <strong>environments</strong>：可重用嘅 sandbox 定義，包齊 repo、工具、dependencies；由一個 control plane 統一編排，可以行喺你自己 VPC 入面嘅 EC2、Kubernetes 等你已經營運緊嘅 compute 上面——code、data、network 都喺你控制之下。Compute 變成可插拔，同模型層嘅 BYOK／auto model 選擇一樣。</p>
+<h3>Workstreams：長期目標 + agent 團隊 + 身份 + 記憶（06:54–09:28）</h3>
+<p>有咗平到可以長開嘅 agent 同夠多 compute，下一個問題係點編排。佢哋首先試過整一個好複雜嘅 DAG、用強規則砌 agent，結果同 Missions 一樣衰：太僵硬、太貴、generalize 唔到。</p>
+<p>最後落實嘅係 <strong>Workstream</strong>：一個 standing goal，加一隊支援佢嘅 agent；佢有目標、有 identity、有運行環境、有 memory。身份呢點好實際：新 Workstream 一開始以「你」嘅身份行、用你嘅權限；當佢大過一個人，就可以搬去一個 service account，用自己嘅 credentials——你留低做 member，但工作喺組織控制嘅身份底下繼續。</p>
+<p>每個 Workstream 中心有一個 orchestrator，角色似 OS 嘅 scheduler。佢唔跟死圖行，而係用對模型最自然嘅方式組隊，指令好短，大意係：<strong>delegate first、俾每個 agent 一個 ownership 範圍、之後啲 task 跌入邊個範圍就 delegate 俾邊個</strong>。你一開始就係同佢傾偈，諗到咩就交低咩，佢 fan out 啲工，你攞返控制權；agent 做完、卡住、或者有嘢改變成個 plan，先至回報。</p>
+<p>Workstream 唔會停喺「等你派工」：佢會自己攬多啲嘢、學你嘅習慣。去到某個位，orchestrator 可能會問你點決定做邊樣先，學到原來啲 bug 係嚟自兩個 Slack channel，於是自己 set up intake 同 triage listener：每 30 分鐘去嗰啲 channel 拉報告，同現有 Linear issue、Sentry alert 去重，再逐個用 Workstream 嘅目標嚟秤——一個 Slack 投訴加一個客戶 error report，變成一個改動。Triage 嘅產出係一份 <strong>spec</strong>，寫 code 之前俾你 review、俾意見；你批咗 spec，同一位 worker 就開 PR、睇住佢到 merge-ready、確保 review comment 同 CI 都過。</p>
+<h3>逐級賺自主權：checkpoint 就係個 dial（09:28–10:12）</h3>
+<p>上面每個階段，都對應一個自主權等級。<strong>L1</strong> 嗰陣，Workstream 喺三個位停低等人 review：spec 形成嗰陣、PR 嗰陣、撳 merge 之前。升到 <strong>L4</strong>，就預設全部自動 merge。等級由 owner 設定，但「有冇信心升一級」嚟自睇住啲工：當提出嘅改動準確、PR 一貫以你預期嘅質素 merge 到，嗰個就係去下一個 checkpoint 嘅訊號。</p>
+<blockquote><p>你唔使喺第一日就決定信唔信一個 coding agent 完全擁有你條 CI health Workstream。你只需要信到佢可以解鎖下一個 checkpoint。（09:49–10:12，大意）</p></blockquote>
+<p>呢個就係成條片嘅題眼：信任唔係一個一次過嘅決定，而係一個 dial，每擰一格都要有證據。</p>
+<h3>共享記憶：唔好個個 agent 由零開始（10:18–11:31）</h3>
+<p>工廠入面如果 agent 由零開始，就會重犯上一個 agent 犯過嘅錯。所以 Workstream 有共享檔案系統，agent 被鼓勵保留 memory 同 versioned skills，令 PR 隨時間越嚟越好；佢哋仲會主動去搵自己缺嘅 context。例如 Workstream 發現其他人出緊相關改動，就會 set up automation 拉佢哋嘅 PR、分析佢哋做緊咩同收到咩 comment，再併入自己嘅 memory 同 skills——<strong>一個 agent 學到嘅，其他都用得，冇嘢係冷啟動</strong>。</p>
+<p>同一個共享資料夾亦係協作方式：orchestrator spawn agent 嗰陣，會話俾每個 agent 知佢嘅結果應該放喺共享資料夾邊度，於是人人讀寫同一處。你問一條 Workstream「點解 checkout 慢咗」，佢可以派幾十個 agent 出去追唔同線索，各自寫低發現，orchestrator 再合併。</p>
+<h3>驗證同由 production 學習：regret-free merge rate（11:30–13:03）</h3>
+<p>Implementation 同 merge 之間仍然需要一道屏障，佢哋嘅屏障係 platform-level validation：每個 PR 都經 code review、security review、專門 QA 同 live preview；所有 review thread 解決晒之後，一個 <strong>risk judge</strong> 再決定安唔安全批。Judge 攞到確切嘅 diff 同一份 repo checkout，可以自己 build 同 test；最關鍵係佢<strong>由 mainline branch 讀自己嘅 policy</strong>，所以個改動冇辦法改寫用嚟judge自己嘅規則。</p>
+<p>個 loop 仲會自我改進：每星期有 droid 挖掘 review comments，分辨邊啲 comment 作者真係有跟進處理，再將嗰啲提煉成 review guidelines；每日又有 droid 分析 reverts、hot fixes、新 Sentry errors，追溯返去造成問題嘅 PR，變成同一 loop 嘅 signal。</p>
+<p>佢哋 hill-climb 緊嘅指標叫 <strong>regret-free merge rate</strong>：merge 咗之後永遠唔使 revert、唔使跟手 fix 嘅改動比例，Droid 寫同人寫嘅 PR 並排量度。Luke 用自動駕駛做比喻：我哋唔係一開始就俾自駕車綠燈，而係等到佢哋撞少過人手揸，先至放行。同理，<strong>當 AI 寫嘅改動出事少過人寫、而且你量度得到，你先可以俾佢 merge——嗰個就係將 Workstream 擰去 L4 嘅門檻</strong>。</p>
+<h3>Production 現況同最後嘅呼籲（13:07–15:27）</h3>
+<p>Workstream 而家係佢哋起新功能嘅平台：<strong>Migrate</strong> 承接返 Missions 以前嗰個一次性 migration 定位；<strong>continuous remediation</strong> 就係嗰種永遠做唔完、循環形狀嘅工作。</p>
+<p>佢哋自己用 Workstreams 行 Factory。講者俾嘅數字：舊年 10 月某星期，dev branch 出咗約 800 個 PR，Droid 寫咗 99%、review 咗全部。工作入嚟有兩條路：人手執 signal，或者越嚟越多係 Workstream 自動執、對住目標 triage、寫 spec 然後 merge——而家 <strong>52% 嘅 PR 嚟自 Workstreams 本身</strong>，有啲已經全自主運作：專修某個 Slack channel bug report 嗰條，每星期 merge 53 個 PR；flaky test 嗰條約 40 個。</p>
+<p>但佢話全自主 PR 數量唔係最值得追蹤嘅嘢，<strong>progression 先係</strong>：你幾多工作經 Workstreams 流動、每條仲需要幾多個 checkpoint。當越嚟越多工作無限制咁流，工程師就變成系統嘅 regulator：決定睇邊啲 signal、目標同 owner 係邊個、要咩 skills 同 review guidelines 先保到質素、同埋每條 Workstream 攞幾多自主權。</p>
+<p>最後佢俾咗一條判別問題：<strong>你講唔講得出、追唔追蹤到你嘅 signals？</strong> 每隊人其實已經有齊——Slack 入面嘅 bug report、failing CI、error spike、冇人執嘅 ticket——只係大部分都喺度等一個人留意到。佢嘅建議：寫低佢哋，揀嗰個最浪費你時間嘅，交俾一條 L1 Workstream，set up 好 validation，咁你就喺通往「用你揀嘅 signals 自我改進嘅軟件」路上。</p>
+<h2>自主權分級一覽（片中講到嘅部分）</h2>
+<ul>
+<li><strong>L1</strong>：spec 形成、PR、merge 前，三個 checkpoint 都要人 review 先過到。</li>
+<li><strong>L2／L3</strong>：片中冇逐級講明點分，只講咗「逐級升、checkpoint 越嚟越少」嘅原則，唔好自己腦補每一級嘅定義。</li>
+<li><strong>L4</strong>：預設自動 merge。升到呢級嘅門檻係 regret-free merge rate 證明 AI 改動出事率低過人寫。</li>
+<li>等級由 owner 設定；升唔升，睇改動準唔準、PR 質素穩唔穩定，唔係睇用咗幾耐。</li>
+</ul>
+<h2>點套用到自己管理 agent 權限</h2>
+<p>對住用戶備註嗰個方向——點用 checkpoint 同可量度質素俾 agent 逐級賺自主權——呢條片可以抽出幾條可操作原則：</p>
+<ul>
+<li><strong>先寫低 signals，再揀最痛嗰個開波</strong>：唔好一嚟就想全自動。揀一個成日食你時間、又重複出現嘅 signal（bug report、failing CI、冇人執嘅 ticket），用最低自主權（L1 式：spec、產出、執行前都要批）交俾 agent。</li>
+<li><strong>Checkpoint 要設喺「未寫 code 之前」</strong>：Workstream 嘅 triage 產出係 spec，批咗先寫 code。將人嘅審批點放喺方向同範圍，唔係等成堆 code 出咗先嚟挑錯，成本低好多。</li>
+<li><strong>升一級要有數，唔好靠感覺</strong>：定一個類似 regret-free merge rate 嘅指標——做完之後唔使返工、唔使 revert、唔使跟手修補嘅比例——同人手做嘅基準並排比較。證據夠，先拆走一個 checkpoint。</li>
+<li><strong>Validation 規則唔可以俾被驗證者改</strong>：risk judge 由 mainline 讀 policy，改動改唔到 judge 自己嘅規則。自己設計 agent 流程嗰陣，驗收標準同權限邊界要放喺 agent 改唔到嘅地方。</li>
+<li><strong>身份要跟住自主權一齊升級</strong>：一開始 agent 以你身份行；變成長期運作，就搬去組織控制嘅 service account。權限唔好永遠綁喺個人帳戶度。</li>
+<li><strong>記憶要共享，唔好困喺單一 session／單一人</strong>：Missions 衰喺 context 困死；Workstream 用共享檔案系統 + versioned skills 令學到嘅嘢沉澱落嚟。自己用 agent 嗰陣，skills 同 memory 檔案就係呢個角色。</li>
+<li><strong>追蹤 progression，唔係追蹤全自動數量</strong>：幾多工作經 agent 流動、每條流程仲剩幾多個 checkpoint，先係健康指標；一味谷全自動 PR 數只會谷出 Missions 式嘅 scope 膨脹。</li>
+</ul>
+<h2>值得留意</h2>
+<ul>
+<li>呢條係 Factory 核心團隊成員喺 AI Engineer 頻道嘅第一手分享，立場自然係賣自己平台；「Droid 質素更高、成本低過市面其他 coding agent」、「數以十萬計開發者」等講法片中冇附第三方證據，當廠商聲稱睇。</li>
+<li>Production 數字（約 800 PR／星期、99% 由 Droid 寫、52% 嚟自 Workstreams、53 同約 40 個全自主 PR／星期）全部係講者口述，冇交代量度口徑，例如 dev branch 同正式 release 嘅分別、PR 大小分佈；引用嗰陣要註明係 Factory 自報。</li>
+<li>自主權只講咗 L1 同 L4 兩端，L2／L3 點分、每級拆邊個 checkpoint，片中冇講；要落實分級設計要再查佢哋文件（描述欄有 Workstreams 文件連結）。</li>
+<li>「AI 出事少過人先俾自動 merge」個門檻講得好聽，但 regret-free 點定義、觀察期幾長、邊啲改動唔入數，片中冇交代；自己套用嗰陣要自己定清楚，唔好照抄個名就算。</li>
+<li>本文根據 YouTube 自動字幕同影片描述撰寫，專有名詞（Droid、Workstreams、Sentry 等）按上下文校正；個別字眼可能同原講法有出入，重要引述請返去睇原片對應時間戳。</li>
+</ul>
+<h2>來源</h2>
+<ul>
+<li>影片：<a href="https://www.youtube.com/watch?v=PEkRWqhBbl4">Earning Autonomy: From Missions to Workstreams — Luke Alvoeiro, Factory</a>，AI Engineer 頻道，片長約 15:47，2026-12-12 上載。</li>
+<li>講者：Luke Alvoeiro，Factory 核心 agent 團隊主管；描述欄附講者 GitHub（https://github.com/lukealvoeiro）同 Factory Workstreams 文件連結。</li>
+<li>錄入備註：由飛比學習資源倉庫錄入——Factory 核心 agent 團隊第一手講點用 checkpoint 同可量度質素俾 agent 逐級賺取自主權，正中學管理 agent 權限嘅方向；上文「點套用到自己管理 agent 權限」一節係針對呢點嘅整理。</li>
+</ul>
+<footer><p>來源：<a href="https://www.youtube.com/watch?v=PEkRWqhBbl4">https://www.youtube.com/watch?v=PEkRWqhBbl4</a></p>
+<p><a href="15.md">Markdown 版本</a> · <a href="../index.html">返回目錄</a></p></footer>
+</main><div id="note-toast" role="status"></div><script>function toast(m){var t=document.getElementById("note-toast");t.textContent=m;t.classList.add("show");clearTimeout(t._h);t._h=setTimeout(function(){t.classList.remove("show")},2600)}function copyText(txt,ok){function done(){toast(ok)}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(done,function(){fallback()})}else fallback();function fallback(){var ta=document.createElement("textarea");ta.value=txt;ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();try{document.execCommand("copy");done()}catch(e){toast("複製唔到，請長按手動複製")}ta.remove()}}document.querySelector("[data-copy-link]").addEventListener("click",function(){copyText("https://foodprintcms.github.io/fei-bi-notes/notes/15.html","已複製文章連結")});document.querySelector("[data-copy-md]").addEventListener("click",function(){fetch("15.md").then(function(r){return r.text()}).then(function(t){copyText(t,"已複製 Markdown 全文（"+t.length+" 字）")}).catch(function(){toast("攞唔到 Markdown，請用下載 .md")})});</script></body></html>
