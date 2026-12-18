@@ -1,12 +1,13 @@
 <!DOCTYPE html>
 <html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>先唔好起工廠：AI agent 時代，工程師嘅槓桿去咗邊？ | 飛比 Notes</title><meta name="description" content="「Software factory」聽落好勁，但 React Compiler 核心團隊嘅 Lauren Tan 認為呢個詞太空泛，講咗等於冇講。呢條 11 分鐘嘅片將佢同 Matt Palmer 喺 2026 年 12 月 9 日直播嘅討論整理成五個想法，核心一句：唔好急住自動化，先令 agent">
-<style>body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang HK','Microsoft JhengHei',sans-serif;line-height:1.75;color:#1a2332;background:#f7f9fb;margin:0;padding:24px 16px 64px}main{max-width:760px;margin:0 auto}h1{font-size:1.7rem;line-height:1.35;color:#0b2a4a}h2{font-size:1.3rem;color:#0b2a4a;margin-top:2em;border-bottom:2px solid #0e7c86;padding-bottom:.25em}h3{font-size:1.1rem;color:#0e5a63;margin-top:1.6em}a{color:#0e7c86}img.cover{width:100%;height:auto;border-radius:12px;margin:16px 0}.meta{color:#5a6b7d;font-size:.92rem}.labels span{display:inline-block;background:#e3f2f3;color:#0e5a63;border-radius:999px;padding:2px 10px;margin:0 6px 6px 0;font-size:.85rem}.card{background:#fff;border-radius:14px;padding:20px 22px;margin:18px 0;box-shadow:0 1px 4px rgba(11,42,74,.08)}.card h2{border:none;margin:.2em 0}.lead{font-size:1.05rem}code{background:#eef2f5;padding:1px 5px;border-radius:4px}footer{margin-top:3em;color:#5a6b7d;font-size:.9rem}</style></head><body><main>
+<title>先唔好起工廠：AI agent 時代，工程師嘅槓桿去咗邊？ | 飛比 Notes</title><meta name="description" content="「Software factory」聽落好勁，但 React Compiler 核心團隊嘅 Lauren Tan 認為呢個詞太空泛，講咗等於冇講。呢條 11 分鐘嘅片將佢同 Matt Palmer 喺 2026 年 12 月 9 日直播嘅討論整理成五個想法，核心一句：唔好急住自動化，先令 agent 寫出嚟嘅嘢值得信任。對緊用 AI agent 寫 code、又諗緊點樣放大產能嘅團隊，呢篇值得睇。">
+<style>body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang HK','Microsoft JhengHei',sans-serif;line-height:1.75;color:#1a2332;background:#f2f5f6;margin:0;padding:24px 16px 64px}main{max-width:760px;margin:0 auto}h1{font-size:1.7rem;line-height:1.35;color:#102d40;margin:.2em 0}h2{font-size:1.3rem;color:#102d40;margin:.2em 0 .6em}h3{font-size:1.1rem;color:#0e5a63;margin-top:1.6em}a{color:#087c73}img.cover{width:100%;height:auto;border-radius:12px;margin:16px 0}.meta{color:#5d7482;font-size:.92rem}.labels span{display:inline-block;background:#e3f2f3;color:#0e5a63;border-radius:999px;padding:2px 10px;margin:0 6px 6px 0;font-size:.85rem}.card{background:#fff;border-radius:14px;padding:20px 22px;margin:18px 0;box-shadow:0 1px 4px rgba(16,45,64,.08)}.hero{background:#102d40;color:#f6fbfc;border-radius:16px;padding:22px;margin:18px 0}.hero h1{color:#fff}.hero .meta{color:#bcd2de}.hero .lead{font-size:1.05rem;color:#e6f0f3}.lead{font-size:1.05rem}code{background:#eef2f5;padding:1px 5px;border-radius:4px}blockquote{border-left:4px solid #087c73;margin:1em 0;padding:.2em 1em;color:#33505f}footer{margin-top:3em;color:#5d7482;font-size:.9rem}</style></head><body><main>
 <!-- note-tools --><style>.note-tools{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}.note-tools a,.note-tools button{font:inherit;font-size:14px;font-weight:700;border:0;cursor:pointer;border-radius:999px;padding:8px 16px;background:#fff;color:#203744;box-shadow:inset 0 0 0 1px #d5e0e4;text-decoration:none}.note-tools .primary{background:#087c73;color:#fff;box-shadow:none}#note-toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(20px);background:#102d40;color:#fff;padding:10px 20px;border-radius:999px;font-size:14px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:50;max-width:90vw;text-align:center}#note-toast.show{opacity:1;transform:translateX(-50%) translateY(0)}</style><div class="note-tools"><a href="../index.html">← 返回目錄</a><button type="button" data-copy-link>複製連結</button><button type="button" data-copy-md>複製 Markdown（全文）</button><a href="3.md" download>下載 .md</a></div>
-<h1>先唔好起工廠：AI agent 時代，工程師嘅槓桿去咗邊？</h1>
+<div class="hero"><h1>先唔好起工廠：AI agent 時代，工程師嘅槓桿去咗邊？</h1>
 <p class="meta">2026-12-16</p><p class="labels"><span>AI agent</span><span>Software Factory</span><span>軟件工程</span><span>研發團隊</span></p>
 <img class="cover" src="https://i.ytimg.com/vi/1eIWOiI2JzY/hqdefault.jpg" alt="先唔好起工廠：AI agent 時代，工程師嘅槓桿去咗邊？">
-<p class="lead">「Software factory」聽落好勁，但 React Compiler 核心團隊嘅 Lauren Tan 認為呢個詞太空泛，講咗等於冇講。呢條 11 分鐘嘅片將佢同 Matt Palmer 喺 2026 年 12 月 9 日直播嘅討論整理成五個想法，核心一句：唔好急住自動化，先令 agent 寫出嚟嘅嘢值得信任。對緊用 AI agent 寫 code、又諗緊點樣放大產能嘅團隊，呢篇值得睇。</p>
+<p class="lead">「Software factory」聽落好勁，但 React Compiler 核心團隊嘅 Lauren Tan 認為呢個詞太空泛，講咗等於冇講。呢條 11 分鐘嘅片將佢同 Matt Palmer 喺 2026 年 12 月 9 日直播嘅討論整理成五個想法，核心一句：唔好急住自動化，先令 agent 寫出嚟嘅嘢值得信任。對緊用 AI agent 寫 code、又諗緊點樣放大產能嘅團隊，呢篇值得睇。</p></div>
+<section class="card">
 <h2>重點一覽</h2>
 <ul>
 <li><strong>工程師嘅槓桿上移</strong>：由親手寫功能，轉去寫 framework、library 同語言，將團隊嘅品味寫入工具入面。</li>
@@ -15,6 +16,8 @@
 <li><strong>縮短回饋迴圈，先累積到品味</strong>：品味唔係唔犯錯，而係犯錯同修正嘅次數夠多。</li>
 <li><strong>先有產品，先好起工廠</strong>：未有嘢俾人用嘅時候，你本人就係嗰間工廠。</li>
 </ul>
+</section>
+<section class="card">
 <h2>內容講咩</h2>
 <h3>開場：先搞好品質，唔好先諗產量（00:00）</h3>
 <p>片頭用一個好直白嘅比喻：如果一間真工廠出緊低質 T 恤，問題唔係產量唔夠，而係品質本身。Lauren Tan（片中介紹佢係 React Compiler 核心團隊成員，現時參與 GrokBot 相關工作）指出，「software factory」係一個含糊嘅講法——闊到可以解作任何嘢，於是製造咗一種神秘感，令人以為要去起一間、甚至買一間返嚟。成條片要答嘅問題係：當 agent 寫越嚟越多 code，工程團隊嘅工作會點變？以下五點係由一場 90 分鐘以上嘅直播濃縮出嚟。</p>
@@ -53,6 +56,8 @@
 <p>Matt 嘅講法係：software factory 係改善產品嘅過程中自然長出嚟嘅副產品，產品本身先係主角；如果你乜都未起，間工廠根本冇嘢好生產。早期你本人就係工廠：親自去搵客戶、收集意見、返到電腦前話俾 agent 知、等 agent 修。等到產品真係有人用、手動工作變得重複又煩，先至問邊啲值得自動化。Lauren 嘅建議更直接：將「工廠」呢個詞靜音，專注喺客戶身上。</p>
 <h3>總結（10:48）</h3>
 <p>五點收返埋一齊：槓桿往框架移動，所以去起 framework；工廠只係觸發器加迴圈，所以先修迴圈；將檢查交俾 code，沿金字塔往上推；縮短回饋迴圈去累積品味；先有產品，先好起工廠。片尾留低一條俾所有引入緊 AI agent 嘅團隊嘅問題：<strong>你而家嗰個迴圈，值得信任嗎？</strong></p>
+</section>
+<section class="card">
 <h2>值得留意</h2>
 <ul>
 <li>呢條片本身係二次整理：由頻道以旁白加原直播片段，將一場 90 分鐘以上嘅直播濃縮成約 11 分鐘，唔係 Lauren 本人嘅完整論述。想睇原汁原味，要去返 Matt Palmer 頻道 2026 年 12 月 9 日嘅直播原片。</li>
@@ -60,12 +65,15 @@
 <li>「poteto 金字塔」嘅層次同成本講法係經驗框架，唔係量度出嚟嘅定律；實際邊層最抵，視乎團隊規模、codebase 同模型能力，片中冇俾量化比較。</li>
 <li>片中觀點偏向「先品質、後自動化」，對於已經有成熟測試文化嘅團隊，結論可能唔同；呢度冇交代反方例子。</li>
 </ul>
+</section>
+<section class="card">
 <h2>來源</h2>
 <ul>
 <li>影片：<a href="https://youtu.be/1eIWOiI2JzY?is=rlAL7FpYekq-X4mE">先別蓋工廠：AI agent 研發團隊該懂的 Software Factory｜Lauren Tan × Matt Palmer</a>，頻道 Semi AI Radar，片長約 11 分 19 秒，描述顯示發佈日期為 2026 年 12 月 12 日。</li>
 <li>原始直播：Software factories, the future of engineering, and mindset with Lauren Tan（Matt Palmer 頻道，2026 年 12 月 9 日），按影片描述所列。</li>
 <li>片中引述嘅開源格言出處：Eric S. Raymond，《The Cathedral and the Bazaar》（1999），按影片描述所列。</li>
 </ul>
+</section>
 <footer><p>來源：<a href="https://youtu.be/1eIWOiI2JzY?is=rlAL7FpYekq-X4mE">https://youtu.be/1eIWOiI2JzY?is=rlAL7FpYekq-X4mE</a></p>
 <p><a href="3.md">Markdown 版本</a> · <a href="../index.html">返回目錄</a></p></footer>
 </main><div id="note-toast" role="status"></div><script>function toast(m){var t=document.getElementById("note-toast");t.textContent=m;t.classList.add("show");clearTimeout(t._h);t._h=setTimeout(function(){t.classList.remove("show")},2600)}function copyText(txt,ok){function done(){toast(ok)}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(done,function(){fallback()})}else fallback();function fallback(){var ta=document.createElement("textarea");ta.value=txt;ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();try{document.execCommand("copy");done()}catch(e){toast("複製唔到，請長按手動複製")}ta.remove()}}document.querySelector("[data-copy-link]").addEventListener("click",function(){copyText("https://foodprintcms.github.io/fei-bi-notes/notes/3.html","已複製文章連結")});document.querySelector("[data-copy-md]").addEventListener("click",function(){fetch("3.md").then(function(r){return r.text()}).then(function(t){copyText(t,"已複製 Markdown 全文（"+t.length+" 字）")}).catch(function(){toast("攞唔到 Markdown，請用下載 .md")})});</script></body></html>

@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>生產級 Agent Evals 點做：先 vibe、再睇 trace，唔好齋睇分數 | 飛比 Notes</title><meta name="description" content="Google／YouTube Ads 團隊分享佢哋做 agent evals 嘅實戰次序：先打好工具同 critique loop 嘅地基，早期容許靠直覺快速迭代，到要放大先至嚴格化 rubric、校準 LLM judge 同持續用生產數據刷新測試集。最值得記住嘅一句係：pass／fail 分數話唔到你知 agent 點解錯，要睇 trace 先捉到嗰啲「明知故犯」式失敗。">
+<style>body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang HK','Microsoft JhengHei',sans-serif;line-height:1.75;color:#1a2332;background:#f2f5f6;margin:0;padding:24px 16px 64px}main{max-width:760px;margin:0 auto}h1{font-size:1.7rem;line-height:1.35;color:#102d40;margin:.2em 0}h2{font-size:1.3rem;color:#102d40;margin:.2em 0 .6em}h3{font-size:1.1rem;color:#0e5a63;margin-top:1.6em}a{color:#087c73}img.cover{width:100%;height:auto;border-radius:12px;margin:16px 0}.meta{color:#5d7482;font-size:.92rem}.labels span{display:inline-block;background:#e3f2f3;color:#0e5a63;border-radius:999px;padding:2px 10px;margin:0 6px 6px 0;font-size:.85rem}.card{background:#fff;border-radius:14px;padding:20px 22px;margin:18px 0;box-shadow:0 1px 4px rgba(16,45,64,.08)}.hero{background:#102d40;color:#f6fbfc;border-radius:16px;padding:22px;margin:18px 0}.hero h1{color:#fff}.hero .meta{color:#bcd2de}.hero .lead{font-size:1.05rem;color:#e6f0f3}.lead{font-size:1.05rem}code{background:#eef2f5;padding:1px 5px;border-radius:4px}blockquote{border-left:4px solid #087c73;margin:1em 0;padding:.2em 1em;color:#33505f}footer{margin-top:3em;color:#5d7482;font-size:.9rem}</style></head><body><main>
+<!-- note-tools --><style>.note-tools{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}.note-tools a,.note-tools button{font:inherit;font-size:14px;font-weight:700;border:0;cursor:pointer;border-radius:999px;padding:8px 16px;background:#fff;color:#203744;box-shadow:inset 0 0 0 1px #d5e0e4;text-decoration:none}.note-tools .primary{background:#087c73;color:#fff;box-shadow:none}#note-toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(20px);background:#102d40;color:#fff;padding:10px 20px;border-radius:999px;font-size:14px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:50;max-width:90vw;text-align:center}#note-toast.show{opacity:1;transform:translateX(-50%) translateY(0)}</style><div class="note-tools"><a href="../index.html">← 返回目錄</a><button type="button" data-copy-link>複製連結</button><button type="button" data-copy-md>複製 Markdown（全文）</button><a href="16.md" download>下載 .md</a></div>
+<div class="hero"><h1>生產級 Agent Evals 點做：先 vibe、再睇 trace，唔好齋睇分數</h1>
+<p class="meta">2026-12-18</p><p class="labels"><span>Agent 信任、身份、evals</span><span>AI Engineer</span><span>學習資源倉庫</span><span>Agent Evals</span><span>LLM Judge</span><span>Trace 分析</span><span>生產級 Agent</span></p>
+<img class="cover" src="https://i.ytimg.com/vi/xyL2Ltkh-SA/hqdefault.jpg" alt="生產級 Agent Evals 點做：先 vibe、再睇 trace，唔好齋睇分數">
+<p class="lead">Google／YouTube Ads 團隊分享佢哋做 agent evals 嘅實戰次序：先打好工具同 critique loop 嘅地基，早期容許靠直覺快速迭代，到要放大先至嚴格化 rubric、校準 LLM judge 同持續用生產數據刷新測試集。最值得記住嘅一句係：pass／fail 分數話唔到你知 agent 點解錯，要睇 trace 先捉到嗰啲「明知故犯」式失敗。</p></div>
+<section class="card">
+<h2>重點一覽</h2>
+<ul>
+<li><strong>地基先行</strong>：先有一套集中、對 LLM 友善嘅工具，再加一個獨立 critique agent 連 remediation loop 做自我修正，之後先至放大 evals。</li>
+<li><strong>早期 vibing 唔係罪</strong>：一開始靠直覺睇輸出、快速改 prompt 同架構，反而學得最快；太早起一套全面 eval 會拖慢迭代。</li>
+<li><strong>由細做起，兼測 negatives</strong>：唔使第一日就有龐大 golden set，先揀幾個核心任務；檢查 agent「冇做壞事」同檢查佢「做到嘢」一樣重要。</li>
+<li><strong>評分要講理由</strong>：無論人類 rater 定 LLM judge，淨係 pass／fail 冇用，要解釋點解，團隊內部亦要先有高嘅 human-human agreement。</li>
+<li><strong>睇 trace，唔好齋睇分</strong>：有啲失敗喺通過率入面完全睇唔出，要翻 agent 嘅思考同工具軌跡先知發生咩事。</li>
+<li><strong>睇模式，唔好追單一案例</strong>：系統係 non-deterministic，為一次失敗就改 prompt 係陷阱；要睇成個 golden set 入面嗰個模式出現幾密。</li>
+</ul>
+</section>
+<section class="card">
+<h2>內容講咩</h2>
+<h3>背景：YouTube Ads 嘅 seed-asset agent（約 00:30、影片描述）</h3>
+<p>講者 Preetika Bhateja（Google／YouTube 產品經理，做 ads、evaluations、agents 同 LLM-as-judge 系統）同 Daniel Bump（Google 工程師，做圖像／影片生成同 computer vision），嚟自 YouTube Ads 團隊，負責廣告嘅圖像同影片模型。按影片描述，佢哋嘅 agent 要將雜亂嘅廣告素材——低質圖片、雜亂畫面、大量文字覆蓋——清理成下游生成式 AI 工具可以再用嘅乾淨資產。核心訊息係：<strong>agent 行為唔係齋靠寫好啲 prompt 就出嚟，而係 prompt、evals、迭代、反饋成個 loop 共同塑造</strong>，任何一環嘅小改動都可以完全改變結果。</p>
+<h3>第一步唔係 eval，係地基（約 01:15–02:45）</h3>
+<p>Daniel 強調次序：先有一套<strong>集中而強、LLM-friendly 嘅工具</strong>，將工具本身優化到最好，先好跳去大型 agent evals。之後可以加一個<strong>獨立嘅 critique agent 連 remediation loop</strong>，即係由另一個 agent 批評輸出、再觸發修正，補返基礎工具集嘅限制，做自我修正機制。地基定好之後，強 eval 先有價值：佢俾你證明每次改動係咪真係有進步，同埋做 ablation experiments（逐樣嘢抽走嚟睇影響），係「爬品質樓梯」嘅必要工具。佢用一條式總結：<strong>agent 嘅可靠性 ≈ agent 能力 × guardrails × evals</strong>。</p>
+<h3>點解一定要 eval：non-determinism（約 02:45–03:45）</h3>
+<p>生成式 AI 輸出唔係 deterministic：同一個 agent 今次成功、下次可以失敗，冇辦法保證佢喺真實世界點行。所以要有一套方法喺規模上量度，定義「咩叫好」。要 scale 得到，eval 就必須<strong>嚴格而且可量度（strict and measurable）</strong>——但唔係一開始就要咁。</p>
+<h3>反直覺嘅一課：早期 vibing 先啱（約 03:45–06:00）</h3>
+<p>講者話早期「vibing」——即係用唔可擴展、靠直覺嘅方法睇輸出——其實對你有好處。原因有三：</p>
+<ul>
+<li>早期問題通常一眼就睇得出，唔使正式 eval 都知邊度衰；</li>
+<li>呢個階段 prompt 小改都可以帶嚟大進步，甚至可以大改架構，eval 唔會成為阻礙；</li>
+<li>你會熟習自己起緊嘅嘢同佢嘅失敗模式，之後起全面 eval 嗰陣先知要測咩。</li>
+</ul>
+<p>相反，如果太早跳去 scale raters（大規模評分員），你會一邊大改模型、一邊校準 eval，結果大上大落，邊樣嘢造成邊個變化都分唔清。</p>
+<h3>由細做起，同埋要測 negatives（約 06:00–07:00）</h3>
+<p>唔需要第一日就有 massive golden set。先睇清楚 agent 最主要要做嘅幾樣嘢，由核心任務開始，慢慢先細化。仲有一個成日俾人忽略嘅位：<strong>test the negatives</strong>——檢查模型冇做唔應該做嘅嘢，同檢查佢做到任務一樣關鍵。講者仲笑言，寫 eval 本身係細工程，人類為咗 rubric 應該點定而爭論，先係大工程。</p>
+<h3>放大到人類評分：rubric、例子、解釋（約 07:00–09:30）</h3>
+<p>當核心團隊以外嘅人開始參與、golden set 變大，就要諗 scale raters。佢哋學到嘅做法：</p>
+<ul>
+<li><strong>俾清晰 rubric 連大量例子</strong>：早期 edge cases 好多，rater 會返嚟問「呢個情況點算」，有時團隊自己都未有共識。所以要盡早講清楚，團隊內部對「咩叫 pass」要有強 human-human agreement。</li>
+<li><strong>要求 rater 解釋評分理由</strong>：淨係 pass／fail 話唔到你知 agent 邊度要改。無論 single-side 定 side-by-side（兩個模型對比）評測，解釋都好有用。</li>
+<li><strong>多維度輸出要分開睇</strong>：佢哋嘅廣告評測同時問準確度、brand safety 等等，唔係單一 pass／fail；一個輸出可以 brand safety 好好但準確度差，解釋先幫你定位到缺口，仲可以用嚟訓練 agent。</li>
+</ul>
+<h3>LLM judge 點校準（約 09:30–11:00、18:20 Q&amp;A）</h3>
+<p>佢哋亦行咗 LLM raters／auto raters／LLM-as-judge 呢條路，校準方法講得幾具體：</p>
+<ul>
+<li><strong>監察 disagreement／agreement</strong>：起一條 sampling pipeline，持續抽樣比較人類（或專家）評分同 LLM 評分，睇 agreement rate 係咪喺預期範圍、趨勢點行。</li>
+<li><strong>超越 pass／fail，spot-check 理由</strong>：抽查 judge 點解俾嗰個結論，睇佢嘅推理係咪成立。</li>
+<li><strong>高質 ground truth</strong>：golden set 要覆蓋廣泛 use cases，同時團隊內部 human-human agreement 要高，judge 先有得對齊。</li>
+</ul>
+<p>Q&amp;A 有觀眾追問係咪全部判斷都由人類做、LLM judge 點校準。Preetika 答唔係全部，視乎 use case；benchmarking 系統細節唔可以講，但 disagreement rates 同 sampling pipelines 呢套監察方法普遍適用。</p>
+<h3>Trace 分析嘅經典案例：明知故犯刪 disclaimer（約 11:00–12:30）</h3>
+<p>呢段係成條片最值得記嘅例子。佢哋喺 prompt 入面多次明文規定：<strong>基於法律原因，disclaimer 永遠唔可以刪</strong>，仲訓練過 agent，一切正常。但之後開始出現 edge cases，agent 見到廣告入面有 disclaimer，照樣刪走。淨係睇 categorical pass rate，根本搵唔到問題；要<strong>翻 trace</strong> 先睇到：agent 喺思考入面先偵測到「我搵到一個 disclaimer」，跟住就決定「而家我去刪走佢」——完全同指令相反。講者示範咗一張自製嘅公園公益廣告圖，右下角寫住「paid by the community of parks…」，agent 就咁刪走咗。教訓：<strong>想知 agent 做緊咩，要睇佢嘅 thinking／trace，唔係淨係睇最終分數。</strong></p>
+<h3>傳統 ML 嘅老智慧照樣適用（約 12:30–13:00）</h3>
+<ul>
+<li>Agent 唔會自動 generalize 得好，要有數據集專測 edge cases 同更廣嘅能力；</li>
+<li>要有 test set，<strong>慳住用</strong>（唔好成日攞嚟調參），而且<strong>用生產數據定期刷新</strong>，免得同真實分佈脫節。</li>
+</ul>
+<h3>Hill climbing 同 launch readiness（約 13:00–15:45）</h3>
+<p>Daniel 講迭代 loop：human eval 未達標，就翻查 eval set，睇 precision／recall 等數字，然後可以改 eval、改 rating guide、改模型／agent 本身、或者改工具——<strong>eval 同 agent 係一齊迭代嘅</strong>。Eval 定得好，呢個 loop 就係做 quality hill climbing 同 ablation 嘅引擎。</p>
+<p>去到 launch readiness，要識分<strong>可接受嘅 trade-off 同關鍵失敗（critical failures）</strong>：搞清楚 regression 喺邊、點解退步。仲有一個陷阱警告：唔好 hyperfixate 喺單一次 run 嘅失敗，見一次衰就改 prompt。因為系統 non-deterministic，要喺 golden set 入面用多個例子覆蓋同一個模式，睇嗰個模式<strong>整體出現幾頻密</strong>，而唔係追住個別案例。同時要投資 online evals，確保數據反映真實世界。</p>
+<h3>總結：好 eval 系統嘅特徵（約 15:45–18:00）</h3>
+<ul>
+<li><strong>代表性</strong>：反映你想產品叻嘅地方；MVP 階段同 production rollout 嘅 eval 會唔同，但都要圍繞「產品要叻咩」。</li>
+<li><strong>持續演化</strong>：online evals、用生產數據刷新嘅 test sets、sampling pipelines、隨 use case 演化嘅 curated golden sets。</li>
+<li><strong>訓練評分者</strong>：無論 scale raters 定 cross-functional 團隊，要教佢哋點評、期望係咩；講者話大約六個月前佢哋團隊仲喺度摸索，投資培訓好值得。</li>
+<li><strong>Rubric 連例子</strong>：免得 rater 唔知點評，大量嘢俾人標做 unknown。</li>
+<li><strong>揀啱 launch metrics 同 gatekeeping rule</strong>：早啲定清楚上線門檻係邊個數字（precision／recall 定其他指標），咩 regression 可接受、咩唔得。</li>
+</ul>
+</section>
+<section class="card">
+<h2>一個可以直接套用嘅次序</h2>
+<ol>
+<li>1. 先優化工具集（集中、LLM-friendly），加獨立 critique agent＋remediation loop。</li>
+<li>2. 早期靠直覺睇輸出，快速改 prompt／架構，記錄失敗模式。</li>
+<li>3. 由幾個核心任務起細 golden set，正反兩面都測（做到嘢＋冇做壞事）。</li>
+<li>4. 放大前先定 rubric 連例子，團隊內部達成 human-human agreement，要求評分附解釋。</li>
+<li>5. 上 LLM judge 嗰陣，起 sampling pipeline 持續監察人機 agreement，並 spot-check judge 嘅推理。</li>
+<li>6. 定期翻 trace 查失敗成因，唔好淨係睇通過率。</li>
+<li>7. 用生產數據刷新 test set，投資 online evals；launch 前定明 gatekeeping 指標，分清可接受 trade-off 同 critical failure。</li>
+</ol>
+</section>
+<section class="card">
+<h2>值得留意</h2>
+<ul>
+<li>講者明言「your mileage may vary」：呢套係 YouTube Ads 圖像／影片 agent 嘅經驗，唔同應用嘅失敗成本同數據分佈可以好唔同，次序可以參考，門檻數字要自己定。</li>
+<li>關於 LLM judge 嘅 benchmarking 細節，講者喺 Q&amp;A 明確話唔可以透露，只確認 disagreement 監察同 sampling pipeline 普遍適用；片入面冇俾出 agreement rate 嘅具體數字或門檻。</li>
+<li>影片描述另外列咗 Chris Souza（Google，負責 seed-asset agent 同其 eval workflow），但標題同實際演講主要係 Preetika 同 Daniel 兩位；逐字稿係 YouTube 自動字幕，個別字眼（例如 rater 被聽成 raider）已按上下文理解。</li>
+<li>片入面冇公開佢哋用邊個 judge 模型、golden set 規模或者 precision／recall 嘅實際數值，唔好當係可直接照抄嘅參數。</li>
+</ul>
+</section>
+<section class="card">
+<h2>來源</h2>
+<ul>
+<li>頻道：AI Engineer（YouTube），原標題《How Evals and Prompts Shape Agent Behavior — Preetika Bhateja &amp; Daniel Bump, YouTube Ads》，片長約 19 分 29 秒。</li>
+<li>講者：Preetika Bhateja（Product Manager, Google/YouTube）同 Daniel Bump（Engineer, Google），影片描述另列 Chris Souza（Google）。</li>
+<li>原片：<a href="https://www.youtube.com/watch?v=xyL2Ltkh-SA">https://www.youtube.com/watch?v=xyL2Ltkh-SA</a></li>
+<li>本文按影片自動字幕逐字稿同影片描述整理，時間戳為約數。</li>
+</ul>
+</section>
+<footer><p>來源：<a href="https://www.youtube.com/watch?v=xyL2Ltkh-SA">https://www.youtube.com/watch?v=xyL2Ltkh-SA</a></p>
+<p><a href="16.md">Markdown 版本</a> · <a href="../index.html">返回目錄</a></p></footer>
+</main><div id="note-toast" role="status"></div><script>function toast(m){var t=document.getElementById("note-toast");t.textContent=m;t.classList.add("show");clearTimeout(t._h);t._h=setTimeout(function(){t.classList.remove("show")},2600)}function copyText(txt,ok){function done(){toast(ok)}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(done,function(){fallback()})}else fallback();function fallback(){var ta=document.createElement("textarea");ta.value=txt;ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();try{document.execCommand("copy");done()}catch(e){toast("複製唔到，請長按手動複製")}ta.remove()}}document.querySelector("[data-copy-link]").addEventListener("click",function(){copyText("https://foodprintcms.github.io/fei-bi-notes/notes/16.html","已複製文章連結")});document.querySelector("[data-copy-md]").addEventListener("click",function(){fetch("16.md").then(function(r){return r.text()}).then(function(t){copyText(t,"已複製 Markdown 全文（"+t.length+" 字）")}).catch(function(){toast("攞唔到 Markdown，請用下載 .md")})});</script></body></html>

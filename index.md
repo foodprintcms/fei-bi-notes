@@ -1,16 +1,16 @@
 # 飛比 Notes
 
-將影片同連結內容整理成文章，共 14 篇。俾 agent 用：先揀分類或者 Label，再入文章。所有連結都係完整 URL。
+將影片同連結內容整理成文章，共 16 篇。俾 agent 用：先揀分類或者 Label，再入文章。所有連結都係完整 URL。
 
 網站主頁（可搜尋、篩選）：https://foodprintcms.github.io/fei-bi-notes/
 
 ## 分類索引（先揀分類）
 
-- 信任、驗證與權限（7 篇）: https://foodprintcms.github.io/fei-bi-notes/categories/trust-verification.md
-- 方法論與工作流（9 篇）: https://foodprintcms.github.io/fei-bi-notes/categories/methodology-workflow.md
-- 平台與工具（12 篇）: https://foodprintcms.github.io/fei-bi-notes/categories/platforms-tools.md
+- 信任、驗證與權限（8 篇）: https://foodprintcms.github.io/fei-bi-notes/categories/trust-verification.md
+- 方法論與工作流（11 篇）: https://foodprintcms.github.io/fei-bi-notes/categories/methodology-workflow.md
+- 平台與工具（14 篇）: https://foodprintcms.github.io/fei-bi-notes/categories/platforms-tools.md
 - 深入教學與實作（4 篇）: https://foodprintcms.github.io/fei-bi-notes/categories/deep-teaching.md
-- 人物與案例（9 篇）: https://foodprintcms.github.io/fei-bi-notes/categories/people-cases.md
+- 人物與案例（10 篇）: https://foodprintcms.github.io/fei-bi-notes/categories/people-cases.md
 
 ## Label 索引
 
@@ -19,19 +19,23 @@
 - GrokBot（6 篇）: https://foodprintcms.github.io/fei-bi-notes/labels/grokbot.md
 - 軟件工程（6 篇）: https://foodprintcms.github.io/fei-bi-notes/labels/software-engineering.md
 - pstack（5 篇）: https://foodprintcms.github.io/fei-bi-notes/labels/pstack.md
+- 學習資源倉庫（3 篇）: https://foodprintcms.github.io/fei-bi-notes/labels/learning-resource-library.md
+- Agent 信任、身份、evals（2 篇）: https://foodprintcms.github.io/fei-bi-notes/labels/agent-trust-identity-evals.md
+- AI Engineer（2 篇）: https://foodprintcms.github.io/fei-bi-notes/labels/ai-engineer.md
 - bot 身份（2 篇）: https://foodprintcms.github.io/fei-bi-notes/labels/bot-identity.md
 - verification（2 篇）: https://foodprintcms.github.io/fei-bi-notes/labels/verification.md
 - 深入教學（2 篇）: https://foodprintcms.github.io/fei-bi-notes/labels/deep-teaching-label.md
+- Agent Evals（1 篇）: https://foodprintcms.github.io/fei-bi-notes/labels/agent-evals.md
 - agent workflow（1 篇）: https://foodprintcms.github.io/fei-bi-notes/labels/agent-workflow.md
-- Agent 信任、身份、evals（1 篇）: https://foodprintcms.github.io/fei-bi-notes/labels/agent-trust-identity-evals.md
 - agent 權限（1 篇）: https://foodprintcms.github.io/fei-bi-notes/labels/agent-permissions.md
+- Agentic coding（1 篇）: https://foodprintcms.github.io/fei-bi-notes/labels/agentic-coding.md
 - Agent自主權（1 篇）: https://foodprintcms.github.io/fei-bi-notes/labels/agent-autonomy.md
 - AI agent workflow（1 篇）: https://foodprintcms.github.io/fei-bi-notes/labels/ai-agent-workflow.md
 - AI agent 信任（1 篇）: https://foodprintcms.github.io/fei-bi-notes/labels/ai-agent-trust.md
 - AI agent 安全（1 篇）: https://foodprintcms.github.io/fei-bi-notes/labels/ai-agent-security.md
+- AI coding（1 篇）: https://foodprintcms.github.io/fei-bi-notes/labels/ai-coding-en.md
 - AI coding agent（1 篇）: https://foodprintcms.github.io/fei-bi-notes/labels/ai-coding-agent.md
 - AI coworker（1 篇）: https://foodprintcms.github.io/fei-bi-notes/labels/ai-coworker.md
-- AI Engineer（1 篇）: https://foodprintcms.github.io/fei-bi-notes/labels/ai-engineer.md
 - AI 工作流程（1 篇）: https://foodprintcms.github.io/fei-bi-notes/labels/ai-workflow.md
 - AI 編程（1 篇）: https://foodprintcms.github.io/fei-bi-notes/labels/ai-coding.md
 - Anthropic（1 篇）: https://foodprintcms.github.io/fei-bi-notes/labels/anthropic.md
@@ -45,18 +49,23 @@
 - Google Antigravity（1 篇）: https://foodprintcms.github.io/fei-bi-notes/labels/google-antigravity.md
 - GTA（1 篇）: https://foodprintcms.github.io/fei-bi-notes/labels/gta.md
 - least privilege（1 篇）: https://foodprintcms.github.io/fei-bi-notes/labels/least-privilege.md
+- LLM Judge（1 篇）: https://foodprintcms.github.io/fei-bi-notes/labels/llm-judge.md
+- Matt Pocock（1 篇）: https://foodprintcms.github.io/fei-bi-notes/labels/matt-pocock.md
 - MCP（1 篇）: https://foodprintcms.github.io/fei-bi-notes/labels/mcp.md
 - Meta Muse（1 篇）: https://foodprintcms.github.io/fei-bi-notes/labels/meta-muse.md
 - Muse（1 篇）: https://foodprintcms.github.io/fei-bi-notes/labels/muse.md
 - Muse AI（1 篇）: https://foodprintcms.github.io/fei-bi-notes/labels/muse-ai.md
 - Prompt 技巧（1 篇）: https://foodprintcms.github.io/fei-bi-notes/labels/prompt-tips.md
+- prototyping（1 篇）: https://foodprintcms.github.io/fei-bi-notes/labels/prototyping.md
 - Software Factory（1 篇）: https://foodprintcms.github.io/fei-bi-notes/labels/software-factory.md
+- spec-driven（1 篇）: https://foodprintcms.github.io/fei-bi-notes/labels/spec-driven.md
+- Trace 分析（1 篇）: https://foodprintcms.github.io/fei-bi-notes/labels/trace-analysis.md
 - trust ladder（1 篇）: https://foodprintcms.github.io/fei-bi-notes/labels/trust-ladder.md
 - 信任機制（1 篇）: https://foodprintcms.github.io/fei-bi-notes/labels/trust-mechanism.md
-- 學習資源倉庫（1 篇）: https://foodprintcms.github.io/fei-bi-notes/labels/learning-resource-library.md
 - 安全架構（1 篇）: https://foodprintcms.github.io/fei-bi-notes/labels/security-architecture.md
 - 權限架構（1 篇）: https://foodprintcms.github.io/fei-bi-notes/labels/permissions-architecture.md
 - 權限與信任（1 篇）: https://foodprintcms.github.io/fei-bi-notes/labels/permissions-trust.md
+- 生產級 Agent（1 篇）: https://foodprintcms.github.io/fei-bi-notes/labels/production-agent.md
 - 直播實作（1 篇）: https://foodprintcms.github.io/fei-bi-notes/labels/live-build.md
 - 研發團隊（1 篇）: https://foodprintcms.github.io/fei-bi-notes/labels/engineering-teams.md
 - 質素量度（1 篇）: https://foodprintcms.github.io/fei-bi-notes/labels/quality-measurement.md
@@ -64,6 +73,28 @@
 - 驗證（1 篇）: https://foodprintcms.github.io/fei-bi-notes/labels/verification-zh.md
 
 ## 全部文章（最新優先）
+
+## 唔好浪費時間寫 spec：問唔清嘅問題，用 throwaway prototype 答
+
+- 編號: #17
+- 日期: 2026-12-18
+- Labels: Agentic coding, Matt Pocock, 學習資源倉庫, spec-driven, prototyping, AI coding
+- HTML: https://foodprintcms.github.io/fei-bi-notes/notes/17.html
+- Markdown: https://foodprintcms.github.io/fei-bi-notes/notes/17.md
+- 來源: https://www.youtube.com/watch?v=n0VhIVtviC0
+
+Matt Pocock 對 spec-driven development 提出反方觀點：好多人將力氣放晒喺寫一份極詳細嘅 spec，以為寫得夠盡 AI 就會一次過做啱；但寫 code 嘅成本已經跌到好低，唔少問題根本唔應該用文字討論，而應該即刻整一個用完即棄嘅 prototype 出嚟睇。呢篇講清楚咩問題值得用 prototype 答、點校準 spec 要寫到邊個程度，同佢點由 prototype 行到 production。
+
+## 生產級 Agent Evals 點做：先 vibe、再睇 trace，唔好齋睇分數
+
+- 編號: #16
+- 日期: 2026-12-18
+- Labels: Agent 信任、身份、evals, AI Engineer, 學習資源倉庫, Agent Evals, LLM Judge, Trace 分析, 生產級 Agent
+- HTML: https://foodprintcms.github.io/fei-bi-notes/notes/16.html
+- Markdown: https://foodprintcms.github.io/fei-bi-notes/notes/16.md
+- 來源: https://www.youtube.com/watch?v=xyL2Ltkh-SA
+
+Google／YouTube Ads 團隊分享佢哋做 agent evals 嘅實戰次序：先打好工具同 critique loop 嘅地基，早期容許靠直覺快速迭代，到要放大先至嚴格化 rubric、校準 LLM judge 同持續用生產數據刷新測試集。最值得記住嘅一句係：pass／fail 分數話唔到你知 agent 點解錯，要睇 trace 先捉到嗰啲「明知故犯」式失敗。
 
 ## 自主權要逐級賺：Factory 點用 checkpoint 同可量度質素放手俾 agent
 

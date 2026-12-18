@@ -1,12 +1,13 @@
 <!DOCTYPE html>
 <html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lauren Tan 點樣由盯實一個 agent，去到俾 agent 自己 merge PR：信任曲線、驗證同硬約束 | 飛比 Notes</title><meta name="description" content="呢條約 55 分鐘嘅講座唔係教 prompt 技巧，而係講點樣一步步建立對 coding agent 嘅信任：先俾 agent 自己跑起個 app 驗證、再用 feature map 教佢去邊度搵功能、將失敗變成 skills 同 evals，最後用架構同 CI 硬約束兜底，先至放大到 cloud agents 同 auto-merge。Lauren Tan 自述上個月 land 咗約 1,000 個 PR，但佢同時講明自己喺 token 近乎無限嘅環境工作，數字同做法唔可以照抄。">
-<style>body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang HK','Microsoft JhengHei',sans-serif;line-height:1.75;color:#1a2332;background:#f7f9fb;margin:0;padding:24px 16px 64px}main{max-width:760px;margin:0 auto}h1{font-size:1.7rem;line-height:1.35;color:#0b2a4a}h2{font-size:1.3rem;color:#0b2a4a;margin-top:2em;border-bottom:2px solid #0e7c86;padding-bottom:.25em}h3{font-size:1.1rem;color:#0e5a63;margin-top:1.6em}a{color:#0e7c86}img.cover{width:100%;height:auto;border-radius:12px;margin:16px 0}.meta{color:#5a6b7d;font-size:.92rem}.labels span{display:inline-block;background:#e3f2f3;color:#0e5a63;border-radius:999px;padding:2px 10px;margin:0 6px 6px 0;font-size:.85rem}.card{background:#fff;border-radius:14px;padding:20px 22px;margin:18px 0;box-shadow:0 1px 4px rgba(11,42,74,.08)}.card h2{border:none;margin:.2em 0}.lead{font-size:1.05rem}code{background:#eef2f5;padding:1px 5px;border-radius:4px}footer{margin-top:3em;color:#5a6b7d;font-size:.9rem}</style></head><body><main>
+<style>body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang HK','Microsoft JhengHei',sans-serif;line-height:1.75;color:#1a2332;background:#f2f5f6;margin:0;padding:24px 16px 64px}main{max-width:760px;margin:0 auto}h1{font-size:1.7rem;line-height:1.35;color:#102d40;margin:.2em 0}h2{font-size:1.3rem;color:#102d40;margin:.2em 0 .6em}h3{font-size:1.1rem;color:#0e5a63;margin-top:1.6em}a{color:#087c73}img.cover{width:100%;height:auto;border-radius:12px;margin:16px 0}.meta{color:#5d7482;font-size:.92rem}.labels span{display:inline-block;background:#e3f2f3;color:#0e5a63;border-radius:999px;padding:2px 10px;margin:0 6px 6px 0;font-size:.85rem}.card{background:#fff;border-radius:14px;padding:20px 22px;margin:18px 0;box-shadow:0 1px 4px rgba(16,45,64,.08)}.hero{background:#102d40;color:#f6fbfc;border-radius:16px;padding:22px;margin:18px 0}.hero h1{color:#fff}.hero .meta{color:#bcd2de}.hero .lead{font-size:1.05rem;color:#e6f0f3}.lead{font-size:1.05rem}code{background:#eef2f5;padding:1px 5px;border-radius:4px}blockquote{border-left:4px solid #087c73;margin:1em 0;padding:.2em 1em;color:#33505f}footer{margin-top:3em;color:#5d7482;font-size:.9rem}</style></head><body><main>
 <!-- note-tools --><style>.note-tools{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}.note-tools a,.note-tools button{font:inherit;font-size:14px;font-weight:700;border:0;cursor:pointer;border-radius:999px;padding:8px 16px;background:#fff;color:#203744;box-shadow:inset 0 0 0 1px #d5e0e4;text-decoration:none}.note-tools .primary{background:#087c73;color:#fff;box-shadow:none}#note-toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(20px);background:#102d40;color:#fff;padding:10px 20px;border-radius:999px;font-size:14px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:50;max-width:90vw;text-align:center}#note-toast.show{opacity:1;transform:translateX(-50%) translateY(0)}</style><div class="note-tools"><a href="../index.html">← 返回目錄</a><button type="button" data-copy-link>複製連結</button><button type="button" data-copy-md>複製 Markdown（全文）</button><a href="4.md" download>下載 .md</a></div>
-<h1>Lauren Tan 點樣由盯實一個 agent，去到俾 agent 自己 merge PR：信任曲線、驗證同硬約束</h1>
+<div class="hero"><h1>Lauren Tan 點樣由盯實一個 agent，去到俾 agent 自己 merge PR：信任曲線、驗證同硬約束</h1>
 <p class="meta">2026-12-16</p><p class="labels"><span>Lauren Tan</span><span>AI agent</span><span>GrokBot</span><span>AI coding agent</span><span>PStack</span><span>軟件工程</span></p>
 <img class="cover" src="https://i.ytimg.com/vi/I_oMJk6barY/hqdefault.jpg" alt="Lauren Tan 點樣由盯實一個 agent，去到俾 agent 自己 merge PR：信任曲線、驗證同硬約束">
-<p class="lead">呢條約 55 分鐘嘅講座唔係教 prompt 技巧，而係講點樣一步步建立對 coding agent 嘅信任：先俾 agent 自己跑起個 app 驗證、再用 feature map 教佢去邊度搵功能、將失敗變成 skills 同 evals，最後用架構同 CI 硬約束兜底，先至放大到 cloud agents 同 auto-merge。Lauren Tan 自述上個月 land 咗約 1,000 個 PR，但佢同時講明自己喺 token 近乎無限嘅環境工作，數字同做法唔可以照抄。</p>
+<p class="lead">呢條約 55 分鐘嘅講座唔係教 prompt 技巧，而係講點樣一步步建立對 coding agent 嘅信任：先俾 agent 自己跑起個 app 驗證、再用 feature map 教佢去邊度搵功能、將失敗變成 skills 同 evals，最後用架構同 CI 硬約束兜底，先至放大到 cloud agents 同 auto-merge。Lauren Tan 自述上個月 land 咗約 1,000 個 PR，但佢同時講明自己喺 token 近乎無限嘅環境工作，數字同做法唔可以照抄。</p></div>
+<section class="card">
 <h2>重點一覽</h2>
 <ul>
 <li><strong>核心問題係信任，唔係 agent 數量</strong>：唔信一個 agent 嘅 output，就冇可能同時開 100 個；唔信嘅結果係 micromanagement——逐行盯、逐次 prompt，人變成樽頸（00:46–03:29）。</li>
@@ -16,11 +17,13 @@
 <li><strong>放大次序唔可以跳</strong>：本地驗證可信 → cloud agents 自動接 bug report → 最後先 auto-merge；跳步只會燒 token（23:46–29:17）。</li>
 <li><strong>Codebase 本身要為 agent 而設</strong>：強架構約束、靜態分析同 CI 硬失敗，比 rules／skills／style guide 呢啲軟規則可靠得多；佢為 GrokBot 做咗 600+ 個 PR 重構，先去到唔使點睇 code（29:24–47:25）。</li>
 </ul>
+</section>
+<section class="card">
 <h2>內容講咩</h2>
 <h3>信任曲線：由盯實一個 agent，到瞓醒有 20 個 PR land 咗（00:46–05:39）</h3>
 <p>Lauren Tan 開場就講，佢用 agent 寫 code 嘅大主題係「點樣信佢」。有經驗嘅工程師見到 agent 靠估、幻覺、第一百次自信咁宣稱搵到「smoking gun」但其實唔係真正問題，就會失去信任。佢用管理做比喻：經理唔信下屬，就會企喺後面盯住佢哋做嘢、驚佢哋 ship bug 上 production；工程師唔信 agent 都一樣。</p>
 <p>佢畫咗一條自稱「唔科學」嘅 trust curve：底層係深度 in-the-loop 咁跟住一至幾個 agent，睇晒每個 output，根本 parallel 唔到；頂層係 agent 自己 merge PR，佢瞓醒見到約 20 個 PR 已 land，喺 main 上面事後 review，覺得質素可以。佢自述加入 Cursor 五個月，頭一個月學 codebase 唔算高產，之後上個月 ship 咗 1,000 個 PR、今個月到 12 號已 land 接近 800 個。佢亦主動承認觀眾質疑「啲 code 有幾多係好嘅」係合理問題，成場講座就係答點樣去到嗰個位。</p>
-<blockquote><p>「You can&#x27;t go to 100 agents, spawn 100 agents when you don&#x27;t even trust the output of one agent.」（02:56）</p></blockquote>
+<blockquote><p>「You can't go to 100 agents, spawn 100 agents when you don't even trust the output of one agent.」（02:56）</p></blockquote>
 <h3>Verification：俾 agent 自己跑、自己驗（05:39–10:00）</h3>
 <p>佢認為同 agent 工作最重要嘅技能係 verification——agent 可以用用戶接觸產品嘅方式真係運行 code，例如攞 CPU traces、heap snapshots、開 iOS simulator，親自測試自己嘅改動。呢樣嘢唔保證 code 寫得靚，但至少保證寫得啱，係建立信任嘅一大步。</p>
 <p>佢用自己加入 Cursor 第一週嘅經歷做反例：當時 Agents Window（內部代號 Glass）一星期後要 launch，佢要做效能工作，但自己同 agent 都唔熟 codebase。佢截圖 flame graph 俾 agent，agent 自信咁指一個原因，修完先發現唔係嗰回事。冇 verification skill 嘅時候，<strong>人就係 verifier、人就係樽頸</strong>：agent 寫完 code，人開 local build 試、copy 截圖同 console error 返去，來回好慢，冇得 parallel。</p>
@@ -68,6 +71,8 @@
 <h3>Token 成本同 ROI：佢自己都話唔可以照抄（47:25–55:22）</h3>
 <p>被問到冇無限 token 嘅人係咪做得到，佢答得好坦白：佢喺 AI lab 工作，token 近乎無限，唔可以話人人應該用同一方法。前期重構 codebase、加約束要燒好多 token，係 ROI 計算：俾錢買 token 起好個 codebase，定係請多啲人。佢認為 agent 嘅價值係做到以前一個人做唔到嘅事——例如以一人之力為成個 codebase 建立呢種約束水平；起好之後，連唔係最強嘅模型都可以寫得好，PM 同 designer 都可以貢獻。</p>
 <p>尾段佢提 GrokBot 對非技術同事嘅影響：介面似 iMessage，每個 agent 有自己身份同名，用戶好似管理一隊人咁 orchestrate；PM 可以叫 agent 總結佢昨晚做咗咩，甚至自己修 bug 交 PR，佢 review 完覺得完美就直接 stamp。佢認為呢個正係 Dune 架構同嚴格約束嘅回報。期間佢亦提咗當日公佈 Grok 4.6，話據佢理解每 token 成本同 4.5 相同（佢自己加咗「希望冇講錯」）。</p>
+</section>
+<section class="card">
 <h2>值得留意</h2>
 <ul>
 <li><strong>同系列內容高度重疊</strong>：用戶備註話呢條係 Ai insider（@ai99insider）Lauren Tan 系列入面最多人睇嘅一條（約 1.22M views，呢個數字嚟自用戶備註，今次未獨立核實）。搜尋時見到同一場講座以唔同標題喺其他頻道流傳（例如標住 Part 3、或者「How She Runs 35+ AI Agents」嘅版本，開頭內容同呢條一樣），所以睇過其他版本嘅話，呢條大機會係同一場 session 嘅完整版，唔係新內容，唔使重複消化。</li>
@@ -78,12 +83,15 @@
 <li><strong>Dune 唔會開源</strong>：佢話 Dune 係一堆想法同原則嘅集合，唔係會 open source 嘅框架；想跟做要自己按原則砌。PStack 就有公開 plugin，佢鼓勵 fork 改成自己版本。</li>
 <li><strong>逐字稿限制</strong>：今次係讀影片描述同完整逐字稿（自動轉錄，有少量錯字，例如 GrokBot／Graphbot 混雜），冇逐格核對畫面入面嘅圖表同 code；涉及畫面細節嘅地方以佢口頭講法為準。</li>
 </ul>
+</section>
+<section class="card">
 <h2>來源</h2>
 <ul>
 <li>原影片：<a href="https://www.youtube.com/watch?v=I_oMJk6barY">SpaceX AI engineer, Lauren Tan</a>（Ai insider @ai99insider 頻道轉載，用戶提供連結；描述附章節時間戳，同逐字稿內容吻合）</li>
 <li>講者：Lauren Tan，講座中自述加入 Cursor 五個月，做 Agents Window 同 GrokBot；主持人喺片中叫 Colin。</li>
 <li>內容依據：影片描述（章節表）同全長逐字稿（約 00:00–55:22）。</li>
 </ul>
+</section>
 <footer><p>來源：<a href="https://www.youtube.com/watch?v=I_oMJk6barY">https://www.youtube.com/watch?v=I_oMJk6barY</a></p>
 <p><a href="4.md">Markdown 版本</a> · <a href="../index.html">返回目錄</a></p></footer>
 </main><div id="note-toast" role="status"></div><script>function toast(m){var t=document.getElementById("note-toast");t.textContent=m;t.classList.add("show");clearTimeout(t._h);t._h=setTimeout(function(){t.classList.remove("show")},2600)}function copyText(txt,ok){function done(){toast(ok)}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(done,function(){fallback()})}else fallback();function fallback(){var ta=document.createElement("textarea");ta.value=txt;ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();try{document.execCommand("copy");done()}catch(e){toast("複製唔到，請長按手動複製")}ta.remove()}}document.querySelector("[data-copy-link]").addEventListener("click",function(){copyText("https://foodprintcms.github.io/fei-bi-notes/notes/4.html","已複製文章連結")});document.querySelector("[data-copy-md]").addEventListener("click",function(){fetch("4.md").then(function(r){return r.text()}).then(function(t){copyText(t,"已複製 Markdown 全文（"+t.length+" 字）")}).catch(function(){toast("攞唔到 Markdown，請用下載 .md")})});</script></body></html>

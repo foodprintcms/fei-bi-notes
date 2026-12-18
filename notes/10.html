@@ -1,12 +1,13 @@
 <!DOCTYPE html>
 <html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bot 有自己 login、入 Slack、慢慢賺權限：Grok Bot 團隊講 AI coworker 點入公司 | 飛比 Notes</title><meta name="description" content="今次唔係再講 Lauren Tan 個人點用幾十個 agent ship code，而係佢同 Roman Ugarte 以 Grok Bot 核心團隊身份，講產品點設計：一隻 bot 要有自己嘅身份、login 同工作位置，權限好似新人入職咁逐步賺返嚟。最值得睇嘅新角度係組織層面——共享 team bot、bot 之間點傾偈俾人睇到、同埋邊個有權指揮隻 bot。佢哋亦老實講，權限同身份成個行業都未有標準答案。">
-<style>body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang HK','Microsoft JhengHei',sans-serif;line-height:1.75;color:#1a2332;background:#f7f9fb;margin:0;padding:24px 16px 64px}main{max-width:760px;margin:0 auto}h1{font-size:1.7rem;line-height:1.35;color:#0b2a4a}h2{font-size:1.3rem;color:#0b2a4a;margin-top:2em;border-bottom:2px solid #0e7c86;padding-bottom:.25em}h3{font-size:1.1rem;color:#0e5a63;margin-top:1.6em}a{color:#0e7c86}img.cover{width:100%;height:auto;border-radius:12px;margin:16px 0}.meta{color:#5a6b7d;font-size:.92rem}.labels span{display:inline-block;background:#e3f2f3;color:#0e5a63;border-radius:999px;padding:2px 10px;margin:0 6px 6px 0;font-size:.85rem}.card{background:#fff;border-radius:14px;padding:20px 22px;margin:18px 0;box-shadow:0 1px 4px rgba(11,42,74,.08)}.card h2{border:none;margin:.2em 0}.lead{font-size:1.05rem}code{background:#eef2f5;padding:1px 5px;border-radius:4px}footer{margin-top:3em;color:#5a6b7d;font-size:.9rem}</style></head><body><main>
+<style>body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang HK','Microsoft JhengHei',sans-serif;line-height:1.75;color:#1a2332;background:#f2f5f6;margin:0;padding:24px 16px 64px}main{max-width:760px;margin:0 auto}h1{font-size:1.7rem;line-height:1.35;color:#102d40;margin:.2em 0}h2{font-size:1.3rem;color:#102d40;margin:.2em 0 .6em}h3{font-size:1.1rem;color:#0e5a63;margin-top:1.6em}a{color:#087c73}img.cover{width:100%;height:auto;border-radius:12px;margin:16px 0}.meta{color:#5d7482;font-size:.92rem}.labels span{display:inline-block;background:#e3f2f3;color:#0e5a63;border-radius:999px;padding:2px 10px;margin:0 6px 6px 0;font-size:.85rem}.card{background:#fff;border-radius:14px;padding:20px 22px;margin:18px 0;box-shadow:0 1px 4px rgba(16,45,64,.08)}.hero{background:#102d40;color:#f6fbfc;border-radius:16px;padding:22px;margin:18px 0}.hero h1{color:#fff}.hero .meta{color:#bcd2de}.hero .lead{font-size:1.05rem;color:#e6f0f3}.lead{font-size:1.05rem}code{background:#eef2f5;padding:1px 5px;border-radius:4px}blockquote{border-left:4px solid #087c73;margin:1em 0;padding:.2em 1em;color:#33505f}footer{margin-top:3em;color:#5d7482;font-size:.9rem}</style></head><body><main>
 <!-- note-tools --><style>.note-tools{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}.note-tools a,.note-tools button{font:inherit;font-size:14px;font-weight:700;border:0;cursor:pointer;border-radius:999px;padding:8px 16px;background:#fff;color:#203744;box-shadow:inset 0 0 0 1px #d5e0e4;text-decoration:none}.note-tools .primary{background:#087c73;color:#fff;box-shadow:none}#note-toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(20px);background:#102d40;color:#fff;padding:10px 20px;border-radius:999px;font-size:14px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:50;max-width:90vw;text-align:center}#note-toast.show{opacity:1;transform:translateX(-50%) translateY(0)}</style><div class="note-tools"><a href="../index.html">← 返回目錄</a><button type="button" data-copy-link>複製連結</button><button type="button" data-copy-md>複製 Markdown（全文）</button><a href="10.md" download>下載 .md</a></div>
-<h1>Bot 有自己 login、入 Slack、慢慢賺權限：Grok Bot 團隊講 AI coworker 點入公司</h1>
+<div class="hero"><h1>Bot 有自己 login、入 Slack、慢慢賺權限：Grok Bot 團隊講 AI coworker 點入公司</h1>
 <p class="meta">2026-12-16</p><p class="labels"><span>Lauren Tan</span><span>GrokBot</span><span>AI coworker</span><span>bot 身份</span><span>Grok Bot</span><span>權限與信任</span></p>
 <img class="cover" src="https://i.ytimg.com/vi/y1-9yeYLJUo/hqdefault.jpg" alt="Bot 有自己 login、入 Slack、慢慢賺權限：Grok Bot 團隊講 AI coworker 點入公司">
-<p class="lead">今次唔係再講 Lauren Tan 個人點用幾十個 agent ship code，而係佢同 Roman Ugarte 以 Grok Bot 核心團隊身份，講產品點設計：一隻 bot 要有自己嘅身份、login 同工作位置，權限好似新人入職咁逐步賺返嚟。最值得睇嘅新角度係組織層面——共享 team bot、bot 之間點傾偈俾人睇到、同埋邊個有權指揮隻 bot。佢哋亦老實講，權限同身份成個行業都未有標準答案。</p>
+<p class="lead">今次唔係再講 Lauren Tan 個人點用幾十個 agent ship code，而係佢同 Roman Ugarte 以 Grok Bot 核心團隊身份，講產品點設計：一隻 bot 要有自己嘅身份、login 同工作位置，權限好似新人入職咁逐步賺返嚟。最值得睇嘅新角度係組織層面——共享 team bot、bot 之間點傾偈俾人睇到、同埋邊個有權指揮隻 bot。佢哋亦老實講，權限同身份成個行業都未有標準答案。</p></div>
+<section class="card">
 <h2>重點一覽</h2>
 <ul>
 <li><strong>工作單位係 bot，唔係 chat</strong>：Grok Bot 三個設計原則係圍繞 bot 組織工作、俾 bot 用同人一樣嘅工具（包括自己部電腦）、同埋 always on 主動做嘢，唔係等你撳先郁（01:58–02:49）。</li>
@@ -16,12 +17,18 @@
 <li><strong>信任分三步，第三步仲好遠</strong>：第一步 read-only、第二步可以 end-to-end 完成任務、第三步先係擁有成個 job responsibility；Roman 明言第三步「still quite far away」（21:22–22:35）。</li>
 <li><strong>樽頸由執行轉去判斷</strong>：當好多想法已經有人帶住 PR 入會議室傾，難嘅唔再係做唔做到，而係團隊對產品方向、咩叫好、咩應該 say no 有冇共識（52:20–53:29）。</li>
 </ul>
+</section>
+<section class="card">
 <h2>今次新角度：由個人工場去到公司制度</h2>
 <p>之前幾篇 Lauren Tan 內容主要講佢個人嘅 pstack、verification 同點樣先敢俾 agent 自動 merge，今集 Lightcone 嘅價值唔喺重複嗰套。Lauren 同 Roman 係 Grok Bot 核心團隊，主持介紹佢哋由第一行 code 到 launch 用咗七星期（00:28–00:44，團隊自述）；佢哋講嘅係產品同公司點樣接納一班 bot 做同事，包括非工程部門點用、bot 點共享、邊個管邊隻 bot。</p>
 <p>Roman 講得最清楚嘅一句係：唔好期望 bot 喺冇自己電腦嘅情況下真係為公司貢獻；人平時唔係靠 MCP 做嘢，所以 bot 要識操作人用開嘅工具（02:11–02:26）。Lauren 就補充自己嘅用法係「outer loop」：以前佢要喺 Slack 收集 bug report 同 feature request，再 copy-paste 俾 agent；而家 bot 本身喺 Slack 入面，喺 thread tag 佢就得，context 唔使人手搬運（05:26–06:34）。</p>
+</section>
+<section class="card">
 <h2>一隻全能 bot，定一隊專家？</h2>
 <p>兩個人都偏向專家分工，但唔係硬性規定。Lauren 話點拆 bot 應該跟返用家個腦點分工：可以按職能分 engineer bot、marketer bot，亦可以按客戶分，一個客戶一隻 bot 包辦所有嘢（06:49–07:48）。Roman 嘅比喻係請人：你想請一個朝早起身就掛住某個問題嘅人，而唔係一個同時掛住一百樣嘢嘅超人；所以佢有一小隊 bot，每隻專心一件事，主動返嚟報告（09:17–10:03）。</p>
 <p>更重要嘅係共享。錄影前約兩星期，佢哋推出咗 Team Bots，可以將 bot 分享俾成隊人用（10:51–11:02，時間係片中講法）。Lauren 舉 sales team 做例：唔係每個人各有一隻 quote bot／deal bot，而係成隊共同維護一隻 shared expert bot，將團隊 best practices 寫入去，人人受惠；工程團隊亦有類似嘅 shared engineer bots（12:31–13:41）。呢點同個人 agent 最大分別係：知識同規矩唔再鎖喺某個人嘅 prompt 入面，而係變成團隊資產——同時亦即係話，邊個有權改隻 bot、改錯咗邊個負責，會變成新嘅管理問題，片入面冇深入交代。</p>
+</section>
+<section class="card">
 <h2>身份同權限：有 owner、有 manager，但未有標準答案</h2>
 <p>用戶最關心嘅身份問題，片入面有具體機制，亦有坦白嘅空白位：</p>
 <ul>
@@ -31,6 +38,8 @@
 <li><strong>權限逐步賺取</strong>：做法係跟新人入職——按角色同新舊程度 scope credentials，信任增加先擴大 access，唔好一開始俾晒（16:42–17:03）。</li>
 </ul>
 <blockquote><p>Roman 嘅原話大意係：權限係成個行業嘅問題，冇人有 silver bullet；如果真係想整 AI colleague，就唔好過度複雜化，先問「請一個真人你會點做？」（16:21–16:42）</p></blockquote>
+</section>
+<section class="card">
 <h2>信任三步：read-only 先行</h2>
 <p>Roman 將建立信任拆成三步，呢個係成集最實用嘅框架（21:22–22:35）：</p>
 <ul>
@@ -39,12 +48,18 @@
 <li><strong>第三步：擁有成個 job responsibility，長期諗住一個 outcome。</strong> Roman 明言呢步仲好遠，但第一步係公司建立信任嘅必要起點。</li>
 </ul>
 <p>呢個框架同「task → objective → job」係同一條梯嘅兩面：一面係你俾佢幾大嘅目標，另一面係你俾佢幾大嘅權力。兩邊要同步升級，唔好目標升咗、權限冇跟，或者權限俾晒、目標仲係散任務。</p>
+</section>
+<section class="card">
 <h2>Bot 同 bot 傾偈：俾人睇到，先唔使走後門</h2>
 <p>Bot 之間溝通有 first-class tool，喺 Grok Bot app（desktop 同 mobile）可以睇到佢哋嘅 chat。Lauren 舉例俾一隻 lead engineer bot 管其他 engineer bots，之後翻睇記錄，發現 lead bot 喺度「教訓」下屬，語氣似 disciplinarian（17:43–18:28）。</p>
 <p>Lauren 嘅論點係：如果有一個正規、睇得到嘅溝通渠道，agent 會用嗰個渠道，唔會走去 back-channel（20:08–20:22）。呢個係佢嘅判斷，唔係有數據證明嘅結論，但設計含意好清楚：與其禁止 bot 互通消息，不如俾一條可審計嘅明路。片入面主持亦提到 YC 內部有俾 coding agents 互通嘅系統，形容似 internal Stack Overflow，嗰部分係主持講 YC 自己嘅做法，唔係 Grok Bot 功能。</p>
+</section>
+<section class="card">
 <h2>當執行變平，產品判斷變樽頸</h2>
 <p>後半集講工程流程嘅部分同舊篇重疊較多，呢度只抽新觀點。Roman 話核心團隊而家嘅樽頸唔係工程時間，而係 alignment：product roadmap 係咩、vision 係咩、咩叫 good、咩叫 great。開會傾未來改動嗰陣，成日有人話「我週末已經整咗個 PR」，但唔可以全部 merge，否則產品會變 Frankenstein，要有一致嘅產品哲學（52:22–53:29）。</p>
 <p>佢哋嘅取捨係分兩類：細 bug 可以俾 factory 自動修、自動 merge；但改核心介面像素嗰啲，要內部 dogfood、坐耐啲先 ship，冇 internal product-market fit 就唔出，mixed feedback 都唔出（53:47–55:05）。Lauren 補充，佢自己嘅 factories 主要指向 software maintenance 而唔係新功能，因為新功能需要人嘅 judgment 同 taste（55:55–56:29）。</p>
+</section>
+<section class="card">
 <h2>值得留意</h2>
 <ul>
 <li><strong>一手來源，但係賣家自述</strong>：Lauren 同 Roman 係 Grok Bot 核心團隊，講嘅係自己產品同公司內部用法；七星期 launch、marketing bot 有 budget、PR 數量等都係片中講法，冇第三方核實，成效數字亦冇提供。</li>
@@ -53,11 +68,14 @@
 <li><strong>Slack seat 未證實</strong>：片證實到嘅係 bot 有自己 Slack identity、可以入 workspace 同 thread；seat 點計、要唔要俾錢，片冇講。</li>
 <li><strong>第三步未到</strong>：俾 bot 擁有成份工，Roman 自己話仲好遠；而家最成熟嘅係 read-only 同單任務 end-to-end。</li>
 </ul>
+</section>
+<section class="card">
 <h2>來源</h2>
 <ul>
 <li>Y Combinator Lightcone《The Rise Of AI Coworkers》，嘉賓 Lauren Tan 同 Roman Ugarte（Grok Bot 核心團隊，片中介紹屬 SpaceXSI）：<a href="https://www.youtube.com/watch?v=y1-9yeYLJUo">https://www.youtube.com/watch?v=y1-9yeYLJUo</a></li>
 <li>本文按影片字幕／逐字稿同描述整理，時間戳對應原片章節；引述為大意翻譯，唔係逐字原文。</li>
 </ul>
+</section>
 <footer><p>來源：<a href="https://www.youtube.com/watch?v=y1-9yeYLJUo">https://www.youtube.com/watch?v=y1-9yeYLJUo</a></p>
 <p><a href="10.md">Markdown 版本</a> · <a href="../index.html">返回目錄</a></p></footer>
 </main><div id="note-toast" role="status"></div><script>function toast(m){var t=document.getElementById("note-toast");t.textContent=m;t.classList.add("show");clearTimeout(t._h);t._h=setTimeout(function(){t.classList.remove("show")},2600)}function copyText(txt,ok){function done(){toast(ok)}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(done,function(){fallback()})}else fallback();function fallback(){var ta=document.createElement("textarea");ta.value=txt;ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();try{document.execCommand("copy");done()}catch(e){toast("複製唔到，請長按手動複製")}ta.remove()}}document.querySelector("[data-copy-link]").addEventListener("click",function(){copyText("https://foodprintcms.github.io/fei-bi-notes/notes/10.html","已複製文章連結")});document.querySelector("[data-copy-md]").addEventListener("click",function(){fetch("10.md").then(function(r){return r.text()}).then(function(t){copyText(t,"已複製 Markdown 全文（"+t.length+" 字）")}).catch(function(){toast("攞唔到 Markdown，請用下載 .md")})});</script></body></html>
