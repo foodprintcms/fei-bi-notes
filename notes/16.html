@@ -73,13 +73,13 @@
 <section class="card">
 <h2>一個可以直接套用嘅次序</h2>
 <ol>
-<li>1. 先優化工具集（集中、LLM-friendly），加獨立 critique agent＋remediation loop。</li>
-<li>2. 早期靠直覺睇輸出，快速改 prompt／架構，記錄失敗模式。</li>
-<li>3. 由幾個核心任務起細 golden set，正反兩面都測（做到嘢＋冇做壞事）。</li>
-<li>4. 放大前先定 rubric 連例子，團隊內部達成 human-human agreement，要求評分附解釋。</li>
-<li>5. 上 LLM judge 嗰陣，起 sampling pipeline 持續監察人機 agreement，並 spot-check judge 嘅推理。</li>
-<li>6. 定期翻 trace 查失敗成因，唔好淨係睇通過率。</li>
-<li>7. 用生產數據刷新 test set，投資 online evals；launch 前定明 gatekeeping 指標，分清可接受 trade-off 同 critical failure。</li>
+<li>先優化工具集（集中、LLM-friendly），加獨立 critique agent＋remediation loop。</li>
+<li>早期靠直覺睇輸出，快速改 prompt／架構，記錄失敗模式。</li>
+<li>由幾個核心任務起細 golden set，正反兩面都測（做到嘢＋冇做壞事）。</li>
+<li>放大前先定 rubric 連例子，團隊內部達成 human-human agreement，要求評分附解釋。</li>
+<li>上 LLM judge 嗰陣，起 sampling pipeline 持續監察人機 agreement，並 spot-check judge 嘅推理。</li>
+<li>定期翻 trace 查失敗成因，唔好淨係睇通過率。</li>
+<li>用生產數據刷新 test set，投資 online evals；launch 前定明 gatekeeping 指標，分清可接受 trade-off 同 critical failure。</li>
 </ol>
 </section>
 <section class="card">

@@ -83,14 +83,14 @@
 <h2>Verification skill 點起（逐步教學）</h2>
 <p>以下步驟係按訪問內容整理成可執行次序；每步標明依據。</p>
 <ol>
-<li>1. <strong>先揀一個你而家做緊 proxy 嘅位</strong>。訊號係：你要截圖、copy log、開 DevTools、試完再話返 agent 聽。Lauren 嘅起點係效能除錯（flame graph、heap snapshot 要人手搬）（04:52–05:16）。唔好一開始就想驗證成個產品。</li>
-<li>2. <strong>俾「手」：agent 要行得到、㩒得到</strong>。定義係 agent 能 run code、好似真人用戶咁 interact。Web／Electron 類就係瀏覽器自動化；其他平台同理，要有程式化操作入口（16:32–16:56）。</li>
-<li>3. <strong>俾「眼」：攞到證據，唔係攞到結論</strong>。Trace、snapshot、截圖、log、量度數字——要係 agent 自己觀察到嘅原始證據。冇證據嘅「我修好咗」唔算驗證（16:48–16:56）。</li>
-<li>4. <strong>定 rubric：點先算好咗</strong>。Hill climbing 需要評分／判斷方法：效能就係量度指標，bug 就係重現步驟由 fail 變 pass，UI 就係指定狀態出現。冇 rubric，loop 只會原地轉（18:14–18:33）。</li>
-<li>5. <strong>將重複嘅驗證動作寫成 CLI／script</strong>。啟動 app、登入測試帳戶、去某頁、攞 trace 呢啲每次一樣嘅步驟抽走；skill 只留「幾時驗、驗咩、點解讀」嘅判斷。好處係一致、快、慳 context，唔使每個 agent 重新砌世界（20:49–23:38）。</li>
-<li>6. <strong>令 skill 跟住 app 一齊維護</strong>。佢話 Cursor／SpaceX AI 每個 app 都有自己嘅 verification skill，而且係 auto-maintained，已經變成全隊關鍵基建（19:00–19:24，自述）。即係 app 改咗流程，驗證方法要同步更新，否則 agent 會用舊地圖行新路。</li>
-<li>7. <strong>驗證要包括「搵碴」，唔係淨係確認</strong>。Full autopilot 嘅 verifier 會 fuzz：㩒嚟㩒去、好似真人咁用、搵 regression 同 bug，搵到就自己修，再驗過（52:50–53:24）。你嘅 verification skill 至少要有一節係「主動試圖整爛佢」。</li>
-<li>8. <strong>量度 skill 本身有冇用</strong>。Lauren 早期痛點係唔知 skill 影響有幾大（03:23–03:34）。實務做法（本篇建議）：記錄驗證前後嘅重現率、agent 自行修正次數、你介入次數；介入次數冇跌，代表 skill 未起好，唔好急住加 agent 數量。</li>
+<li><strong>先揀一個你而家做緊 proxy 嘅位</strong>。訊號係：你要截圖、copy log、開 DevTools、試完再話返 agent 聽。Lauren 嘅起點係效能除錯（flame graph、heap snapshot 要人手搬）（04:52–05:16）。唔好一開始就想驗證成個產品。</li>
+<li><strong>俾「手」：agent 要行得到、㩒得到</strong>。定義係 agent 能 run code、好似真人用戶咁 interact。Web／Electron 類就係瀏覽器自動化；其他平台同理，要有程式化操作入口（16:32–16:56）。</li>
+<li><strong>俾「眼」：攞到證據，唔係攞到結論</strong>。Trace、snapshot、截圖、log、量度數字——要係 agent 自己觀察到嘅原始證據。冇證據嘅「我修好咗」唔算驗證（16:48–16:56）。</li>
+<li><strong>定 rubric：點先算好咗</strong>。Hill climbing 需要評分／判斷方法：效能就係量度指標，bug 就係重現步驟由 fail 變 pass，UI 就係指定狀態出現。冇 rubric，loop 只會原地轉（18:14–18:33）。</li>
+<li><strong>將重複嘅驗證動作寫成 CLI／script</strong>。啟動 app、登入測試帳戶、去某頁、攞 trace 呢啲每次一樣嘅步驟抽走；skill 只留「幾時驗、驗咩、點解讀」嘅判斷。好處係一致、快、慳 context，唔使每個 agent 重新砌世界（20:49–23:38）。</li>
+<li><strong>令 skill 跟住 app 一齊維護</strong>。佢話 Cursor／SpaceX AI 每個 app 都有自己嘅 verification skill，而且係 auto-maintained，已經變成全隊關鍵基建（19:00–19:24，自述）。即係 app 改咗流程，驗證方法要同步更新，否則 agent 會用舊地圖行新路。</li>
+<li><strong>驗證要包括「搵碴」，唔係淨係確認</strong>。Full autopilot 嘅 verifier 會 fuzz：㩒嚟㩒去、好似真人咁用、搵 regression 同 bug，搵到就自己修，再驗過（52:50–53:24）。你嘅 verification skill 至少要有一節係「主動試圖整爛佢」。</li>
+<li><strong>量度 skill 本身有冇用</strong>。Lauren 早期痛點係唔知 skill 影響有幾大（03:23–03:34）。實務做法（本篇建議）：記錄驗證前後嘅重現率、agent 自行修正次數、你介入次數；介入次數冇跌，代表 skill 未起好，唔好急住加 agent 數量。</li>
 </ol>
 <blockquote><p>一句記住：verification 係「俾 agent 手同眼」，唔係「寫多啲測試」咁簡單。測試係其中一種眼；能操作真 app、攞真證據，先至係完整嘅眼。</p></blockquote>
 </section>

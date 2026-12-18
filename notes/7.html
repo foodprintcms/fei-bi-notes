@@ -54,12 +54,12 @@
 <section class="card">
 <h2>可以跟住做嘅次序</h2>
 <ol>
-<li>1. <strong>先寫 verification skill</strong>：教 agent 跑起你個產品（CLI、web、desktop、simulator 都得）同量度結果，連 feature map 一齊砌，等佢識去到每個功能。</li>
-<li>2. <strong>觀察失敗，逐個寫 skill</strong>：打開 tool calls 睇 agent 喺邊度估、邊度蠢，每種衰法寫一個 skill 治，唔好一開始就想寫全套。</li>
-<li>3. <strong>用 eval 測 skills</strong>：定 rubric、spawn sub-agents 盲測、judge 用唔同模型；有分數之後用 <code>/loop</code> hill-climb 到達標。</li>
-<li>4. <strong>本地信得過先上 cloud</strong>：將重複訊號（bug reports、用戶回報）交俾 cloud agent 自動重現同出 PR。</li>
-<li>5. <strong>將重複糾正變硬約束</strong>：每次想喺 PR 留言糾正，就改做 lint／CI／架構限制；軟規矩只做輔助。</li>
-<li>6. <strong>最後先考慮 auto-merge</strong>：而且要預咗事後喺 main review，唔係完全唔睇。</li>
+<li><strong>先寫 verification skill</strong>：教 agent 跑起你個產品（CLI、web、desktop、simulator 都得）同量度結果，連 feature map 一齊砌，等佢識去到每個功能。</li>
+<li><strong>觀察失敗，逐個寫 skill</strong>：打開 tool calls 睇 agent 喺邊度估、邊度蠢，每種衰法寫一個 skill 治，唔好一開始就想寫全套。</li>
+<li><strong>用 eval 測 skills</strong>：定 rubric、spawn sub-agents 盲測、judge 用唔同模型；有分數之後用 <code>/loop</code> hill-climb 到達標。</li>
+<li><strong>本地信得過先上 cloud</strong>：將重複訊號（bug reports、用戶回報）交俾 cloud agent 自動重現同出 PR。</li>
+<li><strong>將重複糾正變硬約束</strong>：每次想喺 PR 留言糾正，就改做 lint／CI／架構限制；軟規矩只做輔助。</li>
+<li><strong>最後先考慮 auto-merge</strong>：而且要預咗事後喺 main review，唔係完全唔睇。</li>
 </ol>
 </section>
 <section class="card">
