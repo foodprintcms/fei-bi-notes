@@ -1,12 +1,13 @@
 <!DOCTYPE html>
 <html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>由唔信 agent 到瞓醒有 20 個 PR 已 merge：Lauren Tan 講 verification、pstack 同點樣先好 scale | 飛比 Notes</title><meta name="description" content="呢條約 57 分鐘嘅 workshop，核心唔係點樣一次開 21 個 agent，而係點樣建立信任：先令 agent 證明自己做啱，再將成功做法寫成 skills、用 evals 守住，最後先上 cloud 並行同 auto-merge。Lauren Tan 話自己而家瞓醒會見到約 20 個 PR 已 land、上個月 land 咗約 1,000 個 PR；但佢同時強調，冇 verification 就跳去開一百個 agent，只係燒 token。標題同描述入面嘅「21+」「/goal」「Chief of Staff」喺逐字稿入面冇實質交代，唔好當成片中教學內容。">
-<style>body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang HK','Microsoft JhengHei',sans-serif;line-height:1.75;color:#1a2332;background:#f7f9fb;margin:0;padding:24px 16px 64px}main{max-width:760px;margin:0 auto}h1{font-size:1.7rem;line-height:1.35;color:#0b2a4a}h2{font-size:1.3rem;color:#0b2a4a;margin-top:2em;border-bottom:2px solid #0e7c86;padding-bottom:.25em}h3{font-size:1.1rem;color:#0e5a63;margin-top:1.6em}a{color:#0e7c86}img.cover{width:100%;height:auto;border-radius:12px;margin:16px 0}.meta{color:#5a6b7d;font-size:.92rem}.labels span{display:inline-block;background:#e3f2f3;color:#0e5a63;border-radius:999px;padding:2px 10px;margin:0 6px 6px 0;font-size:.85rem}.card{background:#fff;border-radius:14px;padding:20px 22px;margin:18px 0;box-shadow:0 1px 4px rgba(11,42,74,.08)}.card h2{border:none;margin:.2em 0}.lead{font-size:1.05rem}code{background:#eef2f5;padding:1px 5px;border-radius:4px}footer{margin-top:3em;color:#5a6b7d;font-size:.9rem}</style></head><body><main>
+<style>body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang HK','Microsoft JhengHei',sans-serif;line-height:1.75;color:#1a2332;background:#f2f5f6;margin:0;padding:24px 16px 64px}main{max-width:760px;margin:0 auto}h1{font-size:1.7rem;line-height:1.35;color:#102d40;margin:.2em 0}h2{font-size:1.3rem;color:#102d40;margin:.2em 0 .6em}h3{font-size:1.1rem;color:#0e5a63;margin-top:1.6em}a{color:#087c73}img.cover{width:100%;height:auto;border-radius:12px;margin:16px 0}.meta{color:#5d7482;font-size:.92rem}.labels span{display:inline-block;background:#e3f2f3;color:#0e5a63;border-radius:999px;padding:2px 10px;margin:0 6px 6px 0;font-size:.85rem}.card{background:#fff;border-radius:14px;padding:20px 22px;margin:18px 0;box-shadow:0 1px 4px rgba(16,45,64,.08)}.hero{background:#102d40;color:#f6fbfc;border-radius:16px;padding:22px;margin:18px 0}.hero h1{color:#fff}.hero .meta{color:#bcd2de}.hero .lead{font-size:1.05rem;color:#e6f0f3}.lead{font-size:1.05rem}code{background:#eef2f5;padding:1px 5px;border-radius:4px}blockquote{border-left:4px solid #087c73;margin:1em 0;padding:.2em 1em;color:#33505f}footer{margin-top:3em;color:#5d7482;font-size:.9rem}</style></head><body><main>
 <!-- note-tools --><style>.note-tools{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}.note-tools a,.note-tools button{font:inherit;font-size:14px;font-weight:700;border:0;cursor:pointer;border-radius:999px;padding:8px 16px;background:#fff;color:#203744;box-shadow:inset 0 0 0 1px #d5e0e4;text-decoration:none}.note-tools .primary{background:#087c73;color:#fff;box-shadow:none}#note-toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(20px);background:#102d40;color:#fff;padding:10px 20px;border-radius:999px;font-size:14px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:50;max-width:90vw;text-align:center}#note-toast.show{opacity:1;transform:translateX(-50%) translateY(0)}</style><div class="note-tools"><a href="../index.html">← 返回目錄</a><button type="button" data-copy-link>複製連結</button><button type="button" data-copy-md>複製 Markdown（全文）</button><a href="6.md" download>下載 .md</a></div>
-<h1>由唔信 agent 到瞓醒有 20 個 PR 已 merge：Lauren Tan 講 verification、pstack 同點樣先好 scale</h1>
+<div class="hero"><h1>由唔信 agent 到瞓醒有 20 個 PR 已 merge：Lauren Tan 講 verification、pstack 同點樣先好 scale</h1>
 <p class="meta">2026-12-16</p><p class="labels"><span>Lauren Tan</span><span>AI agent</span><span>GrokBot</span><span>verification</span><span>pstack</span><span>軟件工程</span></p>
 <img class="cover" src="https://i.ytimg.com/vi/PcO998TSzIs/hqdefault.jpg" alt="由唔信 agent 到瞓醒有 20 個 PR 已 merge：Lauren Tan 講 verification、pstack 同點樣先好 scale">
-<p class="lead">呢條約 57 分鐘嘅 workshop，核心唔係點樣一次開 21 個 agent，而係點樣建立信任：先令 agent 證明自己做啱，再將成功做法寫成 skills、用 evals 守住，最後先上 cloud 並行同 auto-merge。Lauren Tan 話自己而家瞓醒會見到約 20 個 PR 已 land、上個月 land 咗約 1,000 個 PR；但佢同時強調，冇 verification 就跳去開一百個 agent，只係燒 token。標題同描述入面嘅「21+」「/goal」「Chief of Staff」喺逐字稿入面冇實質交代，唔好當成片中教學內容。</p>
+<p class="lead">呢條約 57 分鐘嘅 workshop，核心唔係點樣一次開 21 個 agent，而係點樣建立信任：先令 agent 證明自己做啱，再將成功做法寫成 skills、用 evals 守住，最後先上 cloud 並行同 auto-merge。Lauren Tan 話自己而家瞓醒會見到約 20 個 PR 已 land、上個月 land 咗約 1,000 個 PR；但佢同時強調，冇 verification 就跳去開一百個 agent，只係燒 token。標題同描述入面嘅「21+」「/goal」「Chief of Staff」喺逐字稿入面冇實質交代，唔好當成片中教學內容。</p></div>
+<section class="card">
 <h2>重點一覽</h2>
 <ul>
 <li><strong>先有信任，先好 scale</strong>：連一個 agent 嘅 output 都唔信，就唔應該 spawn 100 個；唔信就會變成 micro-management，自己做 bottleneck（01:02–03:03）。</li>
@@ -17,6 +18,8 @@
 <li><strong>Codebase 本身要 agent-friendly</strong>：用架構、CI、lint、compiler 做硬約束，令「最短路徑就係最好路徑」；齋靠 rules、skills、style guide 呢啲軟約束唔夠（38:29–47:37）。</li>
 <li><strong>成本唔可以照抄</strong>：Lauren 明言自己喺 AI lab 有近乎 unlimited tokens，普通團隊要計 ROI，唔係人人應該用同一力度做（48:37–53:40）。</li>
 </ul>
+</section>
+<section class="card">
 <h2>內容講咩</h2>
 <h3>00:00–05:04　工程師變成 agent 嘅 manager，問題係「點信佢？」</h3>
 <p>開場 Lauren 講 GrokBot 嘅想法係將 agent 當同事，佢最初諗嘅係：點樣令 agent 喺自己瞓覺嗰陣自動修 bug？佢認為工程師角色會愈來愈似 engineering manager，同時要守住 codebase，令 PM、designer 都可以交到高質 code。</p>
@@ -52,16 +55,20 @@
 <h3>48:37–56:43　Token 成本、ROI，同 GrokBot 俾非技術人用</h3>
 <p>最後 Q&amp;A 問到普通 token 預算做唔做到。Lauren 好坦白：佢喺 AI lab 有 unlimited tokens，唔可以話人人照抄；但唔使破產都可能做到，關鍵係 ROI。前期重構、加約束要燒好多 token，換嚟嘅係唔使養一支大工程團隊、保持精簡；佢一個人以前要用幾年先做到嘅框架同重構，而家用 token 換時間。去到嗰個狀態，連唔係最強嘅 model 都寫得好，PM／designer／唔熟 GrokBot 嘅工程師都可以持續貢獻。</p>
 <p>佢順帶提拍攝當日公布 Grok 4.6，話 benchmark 好、每 token 成本同 4.5 一樣（佢自己加咗句希望冇講錯），並講 Cursor／SpaceXAI 想優化成本同智能嘅平衡。最後講產品團隊點跟上呢個速度：GrokBot 介面似 iMessage、每個 agent 有名有身份，係非技術人嘅「Cursor moment」；PM 會用 agent 總結佢昨晚做咗咩，甚至自己修 bug 交俾佢 review，一睇就完美，證明 Dune 嘅嚴格約束令非工程專家都交到高水平 code。</p>
+</section>
+<section class="card">
 <h2>可以照做嘅次序</h2>
 <ol>
-<li><strong>揀一個 app，寫 verification skill</strong>：教 agent 真係啟動 app、用 CDP／simulator 等方法操作同攞證據（trace、截圖、console），唔准齋估。</li>
-<li><strong>補 feature map</strong>：寫明每個功能點入、快捷鍵、selector；pstack 有 create／maintain verification skill 可以參考。</li>
-<li><strong>觀察失敗模式，逐個寫 skill</strong>：開 tool calls 睇 agent 喺邊度估、邊度唔讀 code，針對性寫 markdown 指令。</li>
-<li><strong>俾每個重要 skill 配 eval</strong>：定 rubric、spawn sub-agent 盲測、跨 model 比較，用 <code>/loop</code> 迭代到達標。</li>
-<li><strong>本地信任建立後先上 cloud</strong>：先接低風險 signal，例如自動 reproduce bug report，再逐步去到自動交 PR。</li>
-<li><strong>將 review 意見變硬約束</strong>：重複出現嘅留言要變 lint／CI／架構邊界；設計到最短路徑就係最好路徑。</li>
-<li><strong>最後先考慮 auto-merge</strong>，而且要計 token ROI，唔好照抄有 unlimited tokens 嘅做法。</li>
+<li>1. <strong>揀一個 app，寫 verification skill</strong>：教 agent 真係啟動 app、用 CDP／simulator 等方法操作同攞證據（trace、截圖、console），唔准齋估。</li>
+<li>2. <strong>補 feature map</strong>：寫明每個功能點入、快捷鍵、selector；pstack 有 create／maintain verification skill 可以參考。</li>
+<li>3. <strong>觀察失敗模式，逐個寫 skill</strong>：開 tool calls 睇 agent 喺邊度估、邊度唔讀 code，針對性寫 markdown 指令。</li>
+<li>4. <strong>俾每個重要 skill 配 eval</strong>：定 rubric、spawn sub-agent 盲測、跨 model 比較，用 <code>/loop</code> 迭代到達標。</li>
+<li>5. <strong>本地信任建立後先上 cloud</strong>：先接低風險 signal，例如自動 reproduce bug report，再逐步去到自動交 PR。</li>
+<li>6. <strong>將 review 意見變硬約束</strong>：重複出現嘅留言要變 lint／CI／架構邊界；設計到最短路徑就係最好路徑。</li>
+<li>7. <strong>最後先考慮 auto-merge</strong>，而且要計 token ROI，唔好照抄有 unlimited tokens 嘅做法。</li>
 </ol>
+</section>
+<section class="card">
 <h2>值得留意</h2>
 <ul>
 <li><strong>標題同描述有包裝成分</strong>：原標題寫「Build a 21+ Agent GrokBot Team」，描述仲寫 <code>/loop</code>、<code>/goal</code>、Chief of Staff、Research → Code → Review → Ship，又話「Worth more than most $1,500 agent engineering courses」。但逐字稿入面冇交代 21 個 agent 點編制、冇講 <code>/goal</code>、冇 Chief of Staff 角色；<code>/loop</code> 只喺 eval hill-climbing 嗰度提過一次。片嘅實際內容係 trust／verification／pstack／架構，唔係一份 21-agent 團隊藍圖。</li>
@@ -71,12 +78,15 @@
 <li><strong>Grok 4.6 資訊係順帶一提</strong>：成本同 4.5 一樣係佢當場講法，佢自己都話希望冇講錯，唔好當官方定價資料。</li>
 <li><strong>字幕限制</strong>：今次係睇 YouTube 自動字幕逐字稿加影片描述，冇逐格核對畫面入面嘅圖表同 code；自動字幕對 pstack、BugBot 等專名有誤聽，本文已按上下文還原，但細節引用前最好返去原片對時間戳。</li>
 </ul>
+</section>
+<section class="card">
 <h2>來源</h2>
 <ul>
 <li>YouTube 頻道「Ai insider」影片：<a href="https://www.youtube.com/watch?v=PcO998TSzIs">Lauren Tan Reveals How to Build a 21+ Agent GrokBot Team</a>，長 56:52，影片資料顯示 2026-10-17 上載，讀取時約 221,356 views。</li>
 <li>內容為 Lauren Tan 同主持 Colin 嘅 workshop／對談，章節由 trust、verification、feature map、pstack、evals、cloud agents，去到 refactoring 同 agent-friendly architecture。</li>
 <li>用戶備註話係「Ai insider Lauren Tan 系列精選」並要求標明來源限制；上文已分開邊啲係逐字稿實講、邊啲只係標題／描述包裝。</li>
 </ul>
+</section>
 <footer><p>來源：<a href="https://www.youtube.com/watch?v=PcO998TSzIs">https://www.youtube.com/watch?v=PcO998TSzIs</a></p>
 <p><a href="6.md">Markdown 版本</a> · <a href="../index.html">返回目錄</a></p></footer>
 </main><div id="note-toast" role="status"></div><script>function toast(m){var t=document.getElementById("note-toast");t.textContent=m;t.classList.add("show");clearTimeout(t._h);t._h=setTimeout(function(){t.classList.remove("show")},2600)}function copyText(txt,ok){function done(){toast(ok)}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(done,function(){fallback()})}else fallback();function fallback(){var ta=document.createElement("textarea");ta.value=txt;ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();try{document.execCommand("copy");done()}catch(e){toast("複製唔到，請長按手動複製")}ta.remove()}}document.querySelector("[data-copy-link]").addEventListener("click",function(){copyText("https://foodprintcms.github.io/fei-bi-notes/notes/6.html","已複製文章連結")});document.querySelector("[data-copy-md]").addEventListener("click",function(){fetch("6.md").then(function(r){return r.text()}).then(function(t){copyText(t,"已複製 Markdown 全文（"+t.length+" 字）")}).catch(function(){toast("攞唔到 Markdown，請用下載 .md")})});</script></body></html>

@@ -7,11 +7,11 @@ Agent-readable public mirror. 先揀分類索引，再讀文章 HTML 或 Markdow
 
 ## 分類索引
 
-- 信任、驗證與權限（7 篇）: https://foodprintcms.github.io/fei-bi-notes/categories/trust-verification.md
-- 方法論與工作流（9 篇）: https://foodprintcms.github.io/fei-bi-notes/categories/methodology-workflow.md
-- 平台與工具（12 篇）: https://foodprintcms.github.io/fei-bi-notes/categories/platforms-tools.md
+- 信任、驗證與權限（8 篇）: https://foodprintcms.github.io/fei-bi-notes/categories/trust-verification.md
+- 方法論與工作流（11 篇）: https://foodprintcms.github.io/fei-bi-notes/categories/methodology-workflow.md
+- 平台與工具（14 篇）: https://foodprintcms.github.io/fei-bi-notes/categories/platforms-tools.md
 - 深入教學與實作（4 篇）: https://foodprintcms.github.io/fei-bi-notes/categories/deep-teaching.md
-- 人物與案例（9 篇）: https://foodprintcms.github.io/fei-bi-notes/categories/people-cases.md
+- 人物與案例（10 篇）: https://foodprintcms.github.io/fei-bi-notes/categories/people-cases.md
 
 ## Label 索引
 
@@ -20,19 +20,23 @@ Agent-readable public mirror. 先揀分類索引，再讀文章 HTML 或 Markdow
 - GrokBot（6 篇）: https://foodprintcms.github.io/fei-bi-notes/labels/grokbot.md
 - 軟件工程（6 篇）: https://foodprintcms.github.io/fei-bi-notes/labels/software-engineering.md
 - pstack（5 篇）: https://foodprintcms.github.io/fei-bi-notes/labels/pstack.md
+- 學習資源倉庫（3 篇）: https://foodprintcms.github.io/fei-bi-notes/labels/learning-resource-library.md
+- Agent 信任、身份、evals（2 篇）: https://foodprintcms.github.io/fei-bi-notes/labels/agent-trust-identity-evals.md
+- AI Engineer（2 篇）: https://foodprintcms.github.io/fei-bi-notes/labels/ai-engineer.md
 - bot 身份（2 篇）: https://foodprintcms.github.io/fei-bi-notes/labels/bot-identity.md
 - verification（2 篇）: https://foodprintcms.github.io/fei-bi-notes/labels/verification.md
 - 深入教學（2 篇）: https://foodprintcms.github.io/fei-bi-notes/labels/deep-teaching-label.md
+- Agent Evals（1 篇）: https://foodprintcms.github.io/fei-bi-notes/labels/agent-evals.md
 - agent workflow（1 篇）: https://foodprintcms.github.io/fei-bi-notes/labels/agent-workflow.md
-- Agent 信任、身份、evals（1 篇）: https://foodprintcms.github.io/fei-bi-notes/labels/agent-trust-identity-evals.md
 - agent 權限（1 篇）: https://foodprintcms.github.io/fei-bi-notes/labels/agent-permissions.md
+- Agentic coding（1 篇）: https://foodprintcms.github.io/fei-bi-notes/labels/agentic-coding.md
 - Agent自主權（1 篇）: https://foodprintcms.github.io/fei-bi-notes/labels/agent-autonomy.md
 - AI agent workflow（1 篇）: https://foodprintcms.github.io/fei-bi-notes/labels/ai-agent-workflow.md
 - AI agent 信任（1 篇）: https://foodprintcms.github.io/fei-bi-notes/labels/ai-agent-trust.md
 - AI agent 安全（1 篇）: https://foodprintcms.github.io/fei-bi-notes/labels/ai-agent-security.md
+- AI coding（1 篇）: https://foodprintcms.github.io/fei-bi-notes/labels/ai-coding-en.md
 - AI coding agent（1 篇）: https://foodprintcms.github.io/fei-bi-notes/labels/ai-coding-agent.md
 - AI coworker（1 篇）: https://foodprintcms.github.io/fei-bi-notes/labels/ai-coworker.md
-- AI Engineer（1 篇）: https://foodprintcms.github.io/fei-bi-notes/labels/ai-engineer.md
 - AI 工作流程（1 篇）: https://foodprintcms.github.io/fei-bi-notes/labels/ai-workflow.md
 - AI 編程（1 篇）: https://foodprintcms.github.io/fei-bi-notes/labels/ai-coding.md
 - Anthropic（1 篇）: https://foodprintcms.github.io/fei-bi-notes/labels/anthropic.md
@@ -46,18 +50,23 @@ Agent-readable public mirror. 先揀分類索引，再讀文章 HTML 或 Markdow
 - Google Antigravity（1 篇）: https://foodprintcms.github.io/fei-bi-notes/labels/google-antigravity.md
 - GTA（1 篇）: https://foodprintcms.github.io/fei-bi-notes/labels/gta.md
 - least privilege（1 篇）: https://foodprintcms.github.io/fei-bi-notes/labels/least-privilege.md
+- LLM Judge（1 篇）: https://foodprintcms.github.io/fei-bi-notes/labels/llm-judge.md
+- Matt Pocock（1 篇）: https://foodprintcms.github.io/fei-bi-notes/labels/matt-pocock.md
 - MCP（1 篇）: https://foodprintcms.github.io/fei-bi-notes/labels/mcp.md
 - Meta Muse（1 篇）: https://foodprintcms.github.io/fei-bi-notes/labels/meta-muse.md
 - Muse（1 篇）: https://foodprintcms.github.io/fei-bi-notes/labels/muse.md
 - Muse AI（1 篇）: https://foodprintcms.github.io/fei-bi-notes/labels/muse-ai.md
 - Prompt 技巧（1 篇）: https://foodprintcms.github.io/fei-bi-notes/labels/prompt-tips.md
+- prototyping（1 篇）: https://foodprintcms.github.io/fei-bi-notes/labels/prototyping.md
 - Software Factory（1 篇）: https://foodprintcms.github.io/fei-bi-notes/labels/software-factory.md
+- spec-driven（1 篇）: https://foodprintcms.github.io/fei-bi-notes/labels/spec-driven.md
+- Trace 分析（1 篇）: https://foodprintcms.github.io/fei-bi-notes/labels/trace-analysis.md
 - trust ladder（1 篇）: https://foodprintcms.github.io/fei-bi-notes/labels/trust-ladder.md
 - 信任機制（1 篇）: https://foodprintcms.github.io/fei-bi-notes/labels/trust-mechanism.md
-- 學習資源倉庫（1 篇）: https://foodprintcms.github.io/fei-bi-notes/labels/learning-resource-library.md
 - 安全架構（1 篇）: https://foodprintcms.github.io/fei-bi-notes/labels/security-architecture.md
 - 權限架構（1 篇）: https://foodprintcms.github.io/fei-bi-notes/labels/permissions-architecture.md
 - 權限與信任（1 篇）: https://foodprintcms.github.io/fei-bi-notes/labels/permissions-trust.md
+- 生產級 Agent（1 篇）: https://foodprintcms.github.io/fei-bi-notes/labels/production-agent.md
 - 直播實作（1 篇）: https://foodprintcms.github.io/fei-bi-notes/labels/live-build.md
 - 研發團隊（1 篇）: https://foodprintcms.github.io/fei-bi-notes/labels/engineering-teams.md
 - 質素量度（1 篇）: https://foodprintcms.github.io/fei-bi-notes/labels/quality-measurement.md
@@ -66,6 +75,12 @@ Agent-readable public mirror. 先揀分類索引，再讀文章 HTML 或 Markdow
 
 ## 文章
 
+- #17 唔好浪費時間寫 spec：問唔清嘅問題，用 throwaway prototype 答
+  - HTML: https://foodprintcms.github.io/fei-bi-notes/notes/17.html
+  - Markdown: https://foodprintcms.github.io/fei-bi-notes/notes/17.md
+- #16 生產級 Agent Evals 點做：先 vibe、再睇 trace，唔好齋睇分數
+  - HTML: https://foodprintcms.github.io/fei-bi-notes/notes/16.html
+  - Markdown: https://foodprintcms.github.io/fei-bi-notes/notes/16.md
 - #15 自主權要逐級賺：Factory 點用 checkpoint 同可量度質素放手俾 agent
   - HTML: https://foodprintcms.github.io/fei-bi-notes/notes/15.html
   - Markdown: https://foodprintcms.github.io/fei-bi-notes/notes/15.md

@@ -1,12 +1,13 @@
 <!DOCTYPE html>
 <html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lauren Tan 用 GrokBot 起 pop-up 店：34 分鐘直播實作，同標題講嘅「24/7 Agent Graph」唔同 | 飛比 Notes</title><meta name="description" content="呢條片唔係標題所講嘅「Ultimate 5-Step Guide」，亦冇示範點樣 build 一個 24/7 自動運作嘅 AI agent graph。實際內容係一場直播工作坊片段：Lauren 同其他人用 GrokBot 分工，邊傾邊試起一間 GrokBot pop-up 店，傾 merch、門票同場地。價值在於睇到真人點樣將 bot 當員工咁分工同即場原型，唔在於跟住做嘅教學步驟。">
-<style>body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang HK','Microsoft JhengHei',sans-serif;line-height:1.75;color:#1a2332;background:#f7f9fb;margin:0;padding:24px 16px 64px}main{max-width:760px;margin:0 auto}h1{font-size:1.7rem;line-height:1.35;color:#0b2a4a}h2{font-size:1.3rem;color:#0b2a4a;margin-top:2em;border-bottom:2px solid #0e7c86;padding-bottom:.25em}h3{font-size:1.1rem;color:#0e5a63;margin-top:1.6em}a{color:#0e7c86}img.cover{width:100%;height:auto;border-radius:12px;margin:16px 0}.meta{color:#5a6b7d;font-size:.92rem}.labels span{display:inline-block;background:#e3f2f3;color:#0e5a63;border-radius:999px;padding:2px 10px;margin:0 6px 6px 0;font-size:.85rem}.card{background:#fff;border-radius:14px;padding:20px 22px;margin:18px 0;box-shadow:0 1px 4px rgba(11,42,74,.08)}.card h2{border:none;margin:.2em 0}.lead{font-size:1.05rem}code{background:#eef2f5;padding:1px 5px;border-radius:4px}footer{margin-top:3em;color:#5a6b7d;font-size:.9rem}</style></head><body><main>
+<style>body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang HK','Microsoft JhengHei',sans-serif;line-height:1.75;color:#1a2332;background:#f2f5f6;margin:0;padding:24px 16px 64px}main{max-width:760px;margin:0 auto}h1{font-size:1.7rem;line-height:1.35;color:#102d40;margin:.2em 0}h2{font-size:1.3rem;color:#102d40;margin:.2em 0 .6em}h3{font-size:1.1rem;color:#0e5a63;margin-top:1.6em}a{color:#087c73}img.cover{width:100%;height:auto;border-radius:12px;margin:16px 0}.meta{color:#5d7482;font-size:.92rem}.labels span{display:inline-block;background:#e3f2f3;color:#0e5a63;border-radius:999px;padding:2px 10px;margin:0 6px 6px 0;font-size:.85rem}.card{background:#fff;border-radius:14px;padding:20px 22px;margin:18px 0;box-shadow:0 1px 4px rgba(16,45,64,.08)}.hero{background:#102d40;color:#f6fbfc;border-radius:16px;padding:22px;margin:18px 0}.hero h1{color:#fff}.hero .meta{color:#bcd2de}.hero .lead{font-size:1.05rem;color:#e6f0f3}.lead{font-size:1.05rem}code{background:#eef2f5;padding:1px 5px;border-radius:4px}blockquote{border-left:4px solid #087c73;margin:1em 0;padding:.2em 1em;color:#33505f}footer{margin-top:3em;color:#5d7482;font-size:.9rem}</style></head><body><main>
 <!-- note-tools --><style>.note-tools{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}.note-tools a,.note-tools button{font:inherit;font-size:14px;font-weight:700;border:0;cursor:pointer;border-radius:999px;padding:8px 16px;background:#fff;color:#203744;box-shadow:inset 0 0 0 1px #d5e0e4;text-decoration:none}.note-tools .primary{background:#087c73;color:#fff;box-shadow:none}#note-toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(20px);background:#102d40;color:#fff;padding:10px 20px;border-radius:999px;font-size:14px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:50;max-width:90vw;text-align:center}#note-toast.show{opacity:1;transform:translateX(-50%) translateY(0)}</style><div class="note-tools"><a href="../index.html">← 返回目錄</a><button type="button" data-copy-link>複製連結</button><button type="button" data-copy-md>複製 Markdown（全文）</button><a href="9.md" download>下載 .md</a></div>
-<h1>Lauren Tan 用 GrokBot 起 pop-up 店：34 分鐘直播實作，同標題講嘅「24/7 Agent Graph」唔同</h1>
+<div class="hero"><h1>Lauren Tan 用 GrokBot 起 pop-up 店：34 分鐘直播實作，同標題講嘅「24/7 Agent Graph」唔同</h1>
 <p class="meta">2026-12-16</p><p class="labels"><span>Lauren Tan</span><span>AI agent</span><span>GrokBot</span><span>AI Agent</span><span>直播實作</span></p>
 <img class="cover" src="https://i.ytimg.com/vi/YW8qGOnlEBs/hqdefault.jpg" alt="Lauren Tan 用 GrokBot 起 pop-up 店：34 分鐘直播實作，同標題講嘅「24/7 Agent Graph」唔同">
-<p class="lead">呢條片唔係標題所講嘅「Ultimate 5-Step Guide」，亦冇示範點樣 build 一個 24/7 自動運作嘅 AI agent graph。實際內容係一場直播工作坊片段：Lauren 同其他人用 GrokBot 分工，邊傾邊試起一間 GrokBot pop-up 店，傾 merch、門票同場地。價值在於睇到真人點樣將 bot 當員工咁分工同即場原型，唔在於跟住做嘅教學步驟。</p>
+<p class="lead">呢條片唔係標題所講嘅「Ultimate 5-Step Guide」，亦冇示範點樣 build 一個 24/7 自動運作嘅 AI agent graph。實際內容係一場直播工作坊片段：Lauren 同其他人用 GrokBot 分工，邊傾邊試起一間 GrokBot pop-up 店，傾 merch、門票同場地。價值在於睇到真人點樣將 bot 當員工咁分工同即場原型，唔在於跟住做嘅教學步驟。</p></div>
+<section class="card">
 <h2>重點一覽</h2>
 <ul>
 <li><strong>標題同內容對唔上</strong>：原標題寫「Build 24/7 AI Agent Graph Automates Your Life (Ultimate 5-Step Guide)」，但成條 34 分 19 秒嘅片入面，冇五個步驟、冇 agent graph 架構圖、冇 24/7 自動化示範。</li>
@@ -16,6 +17,8 @@
 <li><strong>兩個實用問答</strong>：片中答咗 bot template 分享時唔會帶走密碼同私人對話，同埋點判斷一個 bot 嘅 scope 太大。</li>
 <li><strong>條片係截斷嘅</strong>：去到 34:16 左右喺傾緊要唔要做 landing page 測試想法嗰陣突然完，冇結論、冇成品展示。</li>
 </ul>
+</section>
+<section class="card">
 <h2>內容講咩</h2>
 <h3>先做俾自己，之後先平台化（00:00–06:00）</h3>
 <p>開頭已經入咗討論中段。佢哋嘅諗法係：先自己搞一場 pop-up，用 GrokBot 起工具去計劃同組織間店，包括訂場地、搵 venue、搞邀請；之後先將工具做得通用啲，俾其他想搞 pop-up 嘅人重用。</p>
@@ -56,6 +59,8 @@
 <li><strong>Merch bot</strong>：接咗 Grok Imagine 生成 merch 圖，但未俾啱 logo，生成出嚟嘅圖有啲亂，需要再調。</li>
 </ul>
 <p>場地方面，佢哋話候選 venue 喺 Notion 入面，傾緊可唔可以叫 GrokBot 直接聯絡晒所有場地。最後傾到點樣正式開工：GitHub org 同 Notion 都係空嘅，要先打地基；有人鍾意用語音輸入講兩分鐘，再叫 Steve bot 俾一個粗略計劃，跟住同 Dr. Eggbot 一齊組一隊細嘅工程 bot 團隊做 prototype。去到「使唔使資料庫、Google Sheet 做住先得唔得、要唔要 landing page 測試」嗰陣，條片就截斷咗。</p>
+</section>
+<section class="card">
 <h2>值得留意</h2>
 <ul>
 <li><strong>簡介嘅講法喺片入面搵唔到</strong>：影片描述引述 Lauren 講「99% 人花時間整新 GrokBot，我嘅 Chief of Staff 會整一隊 GrokBot，我唔使再 prompt」、「三日整好、慳咗幾星期工夫」、「一個 PM agent 定目標、一個 CEO 管理 15 個以上 worker 循環運作」。呢啲講法喺今次睇到嘅 34 分鐘入面<strong>冇出現、冇示範、冇證據</strong>；chief of staff 只係喺 Lauren 嘅 bot 名單入面出現過一次。唔好將描述當成條片證明咗嘅事。</li>
@@ -64,12 +69,15 @@
 <li><strong>自動字幕有錯字</strong>：GrokBot 有時被寫成「Rock Bot／Rockbot」，專有名詞（繪圖工具、plugins 名、資料庫名）有機會聽錯，本文已標明唔肯定嘅地方；畫面入面嘅實際介面操作，單靠字幕未必睇得全。</li>
 <li><strong>所有計劃都係進行中</strong>：pop-up 未有日期、場地、產品定案；merch、實體 GrokBot 等大多數係 brainstorm，唔係已推出嘅嘢。</li>
 </ul>
+</section>
+<section class="card">
 <h2>來源</h2>
 <ul>
 <li>頻道：Ai insider（YouTube），原標題「Lauren Tan Grok Bot Agents: Build 24/7 AI Agent Graph Automates Your Life (Ultimate 5-Step Guide)」，片長 34:19。</li>
 <li>原片：<a href="https://www.youtube.com/watch?v=YW8qGOnlEBs">https://www.youtube.com/watch?v=YW8qGOnlEBs</a></li>
 <li>本文根據影片自動字幕逐字稿同影片描述整理；描述入面嘅宣傳講法同片中實際內容分開處理，唔當作已核實事實。</li>
 </ul>
+</section>
 <footer><p>來源：<a href="https://www.youtube.com/watch?v=YW8qGOnlEBs">https://www.youtube.com/watch?v=YW8qGOnlEBs</a></p>
 <p><a href="9.md">Markdown 版本</a> · <a href="../index.html">返回目錄</a></p></footer>
 </main><div id="note-toast" role="status"></div><script>function toast(m){var t=document.getElementById("note-toast");t.textContent=m;t.classList.add("show");clearTimeout(t._h);t._h=setTimeout(function(){t.classList.remove("show")},2600)}function copyText(txt,ok){function done(){toast(ok)}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(done,function(){fallback()})}else fallback();function fallback(){var ta=document.createElement("textarea");ta.value=txt;ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();try{document.execCommand("copy");done()}catch(e){toast("複製唔到，請長按手動複製")}ta.remove()}}document.querySelector("[data-copy-link]").addEventListener("click",function(){copyText("https://foodprintcms.github.io/fei-bi-notes/notes/9.html","已複製文章連結")});document.querySelector("[data-copy-md]").addEventListener("click",function(){fetch("9.md").then(function(r){return r.text()}).then(function(t){copyText(t,"已複製 Markdown 全文（"+t.length+" 字）")}).catch(function(){toast("攞唔到 Markdown，請用下載 .md")})});</script></body></html>

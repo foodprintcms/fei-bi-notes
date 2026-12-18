@@ -1,12 +1,13 @@
 <!DOCTYPE html>
 <html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Google Antigravity 90 分鐘完整教學：由 Rules、Agent Manager 到 MCP 同 Skills 嘅深入跟做教材 | 飛比 Notes</title><meta name="description" content="呢條 1 小時 28 分鐘影片唔係單一連貫課程，而係將概念講解、介面示範同五個 project 拼埋一齊：Snake Game、MCP 天氣工具、航班追蹤、投資分析同 Subway Surfers 式跑酷遊戲。真正值得學嘅唔係邊個掣喺邊，而係一套工作方法——定目標、俾 Rules 同 Knowledge、喺 Agent Manager 派工、用 Artifacts 驗收、再用 MCP／Browser／Skills 擴充能力。本文按原片時間軸拆解，標明邊啲係講者真示範、邊啲只係概念講解、邊啲版本好易變，並附跟做練習同安全檢查清單，俾你睇完可以自己重做一次。">
-<style>body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang HK','Microsoft JhengHei',sans-serif;line-height:1.75;color:#1a2332;background:#f7f9fb;margin:0;padding:24px 16px 64px}main{max-width:760px;margin:0 auto}h1{font-size:1.7rem;line-height:1.35;color:#0b2a4a}h2{font-size:1.3rem;color:#0b2a4a;margin-top:2em;border-bottom:2px solid #0e7c86;padding-bottom:.25em}h3{font-size:1.1rem;color:#0e5a63;margin-top:1.6em}a{color:#0e7c86}img.cover{width:100%;height:auto;border-radius:12px;margin:16px 0}.meta{color:#5a6b7d;font-size:.92rem}.labels span{display:inline-block;background:#e3f2f3;color:#0e5a63;border-radius:999px;padding:2px 10px;margin:0 6px 6px 0;font-size:.85rem}.card{background:#fff;border-radius:14px;padding:20px 22px;margin:18px 0;box-shadow:0 1px 4px rgba(11,42,74,.08)}.card h2{border:none;margin:.2em 0}.lead{font-size:1.05rem}code{background:#eef2f5;padding:1px 5px;border-radius:4px}footer{margin-top:3em;color:#5a6b7d;font-size:.9rem}</style></head><body><main>
+<style>body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang HK','Microsoft JhengHei',sans-serif;line-height:1.75;color:#1a2332;background:#f2f5f6;margin:0;padding:24px 16px 64px}main{max-width:760px;margin:0 auto}h1{font-size:1.7rem;line-height:1.35;color:#102d40;margin:.2em 0}h2{font-size:1.3rem;color:#102d40;margin:.2em 0 .6em}h3{font-size:1.1rem;color:#0e5a63;margin-top:1.6em}a{color:#087c73}img.cover{width:100%;height:auto;border-radius:12px;margin:16px 0}.meta{color:#5d7482;font-size:.92rem}.labels span{display:inline-block;background:#e3f2f3;color:#0e5a63;border-radius:999px;padding:2px 10px;margin:0 6px 6px 0;font-size:.85rem}.card{background:#fff;border-radius:14px;padding:20px 22px;margin:18px 0;box-shadow:0 1px 4px rgba(16,45,64,.08)}.hero{background:#102d40;color:#f6fbfc;border-radius:16px;padding:22px;margin:18px 0}.hero h1{color:#fff}.hero .meta{color:#bcd2de}.hero .lead{font-size:1.05rem;color:#e6f0f3}.lead{font-size:1.05rem}code{background:#eef2f5;padding:1px 5px;border-radius:4px}blockquote{border-left:4px solid #087c73;margin:1em 0;padding:.2em 1em;color:#33505f}footer{margin-top:3em;color:#5d7482;font-size:.9rem}</style></head><body><main>
 <!-- note-tools --><style>.note-tools{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}.note-tools a,.note-tools button{font:inherit;font-size:14px;font-weight:700;border:0;cursor:pointer;border-radius:999px;padding:8px 16px;background:#fff;color:#203744;box-shadow:inset 0 0 0 1px #d5e0e4;text-decoration:none}.note-tools .primary{background:#087c73;color:#fff;box-shadow:none}#note-toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(20px);background:#102d40;color:#fff;padding:10px 20px;border-radius:999px;font-size:14px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:50;max-width:90vw;text-align:center}#note-toast.show{opacity:1;transform:translateX(-50%) translateY(0)}</style><div class="note-tools"><a href="../index.html">← 返回目錄</a><button type="button" data-copy-link>複製連結</button><button type="button" data-copy-md>複製 Markdown（全文）</button><a href="14.md" download>下載 .md</a></div>
-<h1>Google Antigravity 90 分鐘完整教學：由 Rules、Agent Manager 到 MCP 同 Skills 嘅深入跟做教材</h1>
+<div class="hero"><h1>Google Antigravity 90 分鐘完整教學：由 Rules、Agent Manager 到 MCP 同 Skills 嘅深入跟做教材</h1>
 <p class="meta">2026-12-16</p><p class="labels"><span>Antigravity</span><span>深入教學</span><span>agent workflow</span><span>Google Antigravity</span><span>AI Agent</span><span>MCP</span><span>AI 編程</span></p>
 <img class="cover" src="https://i.ytimg.com/vi/5xyuQuXHf8I/hqdefault.jpg" alt="Google Antigravity 90 分鐘完整教學：由 Rules、Agent Manager 到 MCP 同 Skills 嘅深入跟做教材">
-<p class="lead">呢條 1 小時 28 分鐘影片唔係單一連貫課程，而係將概念講解、介面示範同五個 project 拼埋一齊：Snake Game、MCP 天氣工具、航班追蹤、投資分析同 Subway Surfers 式跑酷遊戲。真正值得學嘅唔係邊個掣喺邊，而係一套工作方法——定目標、俾 Rules 同 Knowledge、喺 Agent Manager 派工、用 Artifacts 驗收、再用 MCP／Browser／Skills 擴充能力。本文按原片時間軸拆解，標明邊啲係講者真示範、邊啲只係概念講解、邊啲版本好易變，並附跟做練習同安全檢查清單，俾你睇完可以自己重做一次。</p>
+<p class="lead">呢條 1 小時 28 分鐘影片唔係單一連貫課程，而係將概念講解、介面示範同五個 project 拼埋一齊：Snake Game、MCP 天氣工具、航班追蹤、投資分析同 Subway Surfers 式跑酷遊戲。真正值得學嘅唔係邊個掣喺邊，而係一套工作方法——定目標、俾 Rules 同 Knowledge、喺 Agent Manager 派工、用 Artifacts 驗收、再用 MCP／Browser／Skills 擴充能力。本文按原片時間軸拆解，標明邊啲係講者真示範、邊啲只係概念講解、邊啲版本好易變，並附跟做練習同安全檢查清單，俾你睇完可以自己重做一次。</p></div>
+<section class="card">
 <h2>重點一覽</h2>
 <ul>
 <li><strong>Antigravity 嘅定位係「agent-first 開發環境」</strong>，唔係自動補 code 工具：佢想做 AI agents 嘅 Mission Control，跨 editor、terminal 同 browser 規劃、執行、驗證成個 workflow（00:00）。</li>
@@ -17,6 +18,8 @@
 <li><strong>權限要由保守開始</strong>：terminal 指令、browser JavaScript、係咪每個動作都要 review，onboarding 時就要揀；新手先揀 review-first，唔好一開波就全自動（12:05、20:37）。</li>
 <li><strong>五個 project 其實係同一套路嘅五次變奏</strong>：定角色／目標 → 寫清楚規格 → 開工具（browser／MCP）→ 封裝成 workflow → 執行 → 用 artifact／結構化輸出驗收 → 小步迭代。</li>
 </ul>
+</section>
+<section class="card">
 <h2>點用呢篇教材：先分清證據等級</h2>
 <p>原片由多段獨立短片剪接而成，幾乎每章都重新講「welcome back」「in the next video」，所以概念會重複、深淺不一。為咗真掌握，本文用四個標記：</p>
 <ul>
@@ -25,6 +28,8 @@
 <li><strong>【版本敏感】</strong>：模型名、plan、quota、快捷鍵、介面位置，隨版本好易變，用之前要對返你部機現行版本。</li>
 <li><strong>【本文整理】</strong>：為咗俾你應用而整理嘅決策表、練習同檢查清單，唔係原片原話。</li>
 </ul>
+</section>
+<section class="card">
 <h2>內容地圖（原片時間軸）</h2>
 <ul>
 <li>00:00 Antigravity 係乜：agent-first、Mission Control</li>
@@ -43,6 +48,8 @@
 <li>1:20:40 Project 5：Subway Surfers 式遊戲（喺 Google AI Studio 做，唔係桌面 IDE）</li>
 <li>1:28:00 章節名寫 Final Takeaway，但實際內容好短，片尾主要係上一章嘅總結，唔好期望有完整結論章。</li>
 </ul>
+</section>
+<section class="card">
 <h2>一、心智模型：由「幫我寫 code」變「幫我完成任務」</h2>
 <p>【概念講解，00:00】講者嘅核心論點：現代開發唔止寫 code，仲有 planning、debugging、testing、喺工具之間穿梭、ship 成個 workflow。傳統 AI 工具識建議 code、答問題；Antigravity 想再行前一步，俾 agent 參與成個流程。</p>
 <p>佢描述嘅 agent loop 好值得背低，因為後面五個 project 都係呢個 loop：</p>
@@ -55,6 +62,8 @@
 </ul>
 <p>所以用 Antigravity 嘅正確姿勢唔係「prompt 寫得靚唔靚」，而係<strong>你做唔做到一個好嘅派工者同驗收者</strong>：目標夠唔夠清楚、邊界定得啱唔啱、證據夠唔夠你判斷。講者用一句總結：由 assistance（協助）轉去 orchestration（編排）。</p>
 <p>生態位方面，講者話 Antigravity 由 Gemini 驅動，同 Gemini CLI 等工具並行，又可以經 Skills 擴充。字幕入面出現一個聽唔清嘅縮寫（疑似 ADK 類工具），原片冇展開，唔好照抄當事實。</p>
+</section>
+<section class="card">
 <h2>二、點揀工具：Antigravity vs Cursor vs Copilot vs Claude Code</h2>
 <p>【概念講解，04:03】呢章冇跑 benchmark，係定位比較，價值在於幫你揀 workflow，唔係分勝負：</p>
 <ul>
@@ -65,6 +74,8 @@
 </ul>
 <p>【本文整理】揀工具自問四條（改編自 09:02「邊個啱用」）：我嘅工作係咪跨多個工具？我係咪想 AI 自己 plan 同 execute，唔止回應？我係咪成日重複同一啲 workflow？我需唔需要睇得見、可 review 嘅進度證據？四條入面中三條以上，Antigravity 呢種模式先真正抵用；如果只係要 inline 補全，其他工具可能已經夠。講者亦明言：project 越複雜、越跨工具，Antigravity 價值越大；細任務邊個 assistant 都幫到。</p>
 <p>最啱用嘅三類人（09:02）：做跨檔案功能、debug、testing 嘅開發者；想實驗 agent workflows、自訂 skills 嘅 AI builders；想減少人手協調、令重複流程一致化嘅 automation 團隊。</p>
+</section>
+<section class="card">
 <h2>三、安裝同權限：安全咁開始</h2>
 <h3>安裝流程【講者示範／講解，12:05】</h3>
 <ul>
@@ -88,6 +99,8 @@
 <p>呢章最要小心：<strong>講者冇俾任何實際價錢數字</strong>。佢只講四條路徑——Individual（學習探索）、經 Google One 嘅 developer 路徑（個人日常用）、經 Google Workspace 嘅 team 路徑、經 Google Cloud 嘅 organization 路徑。揀 plan 嘅邏輯係用量同場景，唔係功能表。</p>
 <p>模型方面，片中出現 Gemini 3.1 Pro、Gemini 3 Flash、Claude Sonnet 4.6、Claude Opus 4.6、GPT-OSS 120B，仲提過 Gemini 2.5 Pro／Flash 等。<strong>呢啲名同可用性極之版本敏感</strong>，你開 app 見到嘅下拉選單先係準則，唔好用本文或者原片嘅名單去假設你個帳戶有咩模型。</p>
 <p>Rate limits 嘅概念值得記：受三樣影響——你嘅 plan、你用邊個模型、系統容量。強模型（例如片中講嘅 Claude Opus 類）食 quota 快啲；快模型（Gemini Flash 類）適合高量、agent pipelines。Baseline quota 係你預設可用量，定期刷新，計 prompts、agent tasks 同模型用量，而且因人而異。實務含義：<strong>日常迭代用快模型，關鍵推理先切強模型</strong>，唔係全程用最勁嗰個。</p>
+</section>
+<section class="card">
 <h2>四、Rules、Knowledge、Agent Manager（加 Workflows）</h2>
 <p>呢四樣係成條片嘅骨，值得逐樣拆。</p>
 <h3>Rules：將重複 prompt 變成可重用行為</h3>
@@ -123,6 +136,8 @@
 <li><strong>Workflow</strong>：固定步驟模板，答「跟咩程序做」；<code>/</code> 觸發，可帶變數。</li>
 <li><strong>Skill</strong>：執行能力封裝，答「識做啲乜新嘢」；接工具／API／系統。</li>
 </ul>
+</section>
+<section class="card">
 <h2>五、介面同模型選擇</h2>
 <p>【講者示範，27:33】介面大致分 agent workspace、configuration panels、tools／extensions、execution／debugging。值得記嘅操作點：</p>
 <ul>
@@ -131,6 +146,8 @@
 <li>Agent modes：講者提 basic response、tool-augmented、multi-step reasoning 三種講法，同一條 query 切 mode 效果唔同。呢部分係概念性介紹，實際 mode 名以你版本為準【版本敏感】。</li>
 <li>Google 帳戶連接可以啟用 Drive、Gmail 等整合，俾 agent 接觸真實資料——同時意味住權限風險，連之前諗清楚邊個帳戶、俾咩範圍。</li>
 </ul>
+</section>
+<section class="card">
 <h2>六、Artifacts 同 Project 1：Snake Game</h2>
 <p>【講解＋示範，36:26】Artifact 唔係文字輸出，係<strong>即時、互動、行得嘅輸出</strong>。Snake Game 入面 artifact 就係可以即刻玩嘅遊戲窗：生成、測試、改、再睇更新，全部喺同一 workflow 入面。</p>
 <p>示範嘅完整套路好值得照抄：</p>
@@ -144,6 +161,8 @@
 <li><strong>Polish 同交付</strong>：查 edge cases、改善視覺、加 mobile 控制；最後 copy artifact 嘅 code 存做 HTML，喺 browser 直接行。</li>
 </ul>
 <p>【講者示範實況，40:28】用 Gemini 3 Flash 生成；agent 喺 browser 自行測試並喺 walkthrough artifact 附截圖做 visual verification。講者親手玩：唔郁方向鍵就撞牆完局，食到紅波加 10 分，撞牆停局，行為同規格一致。佢嘅結論好中肯：AI 生成快，但<strong>驗證仍然係你嘅責任</strong>。</p>
+</section>
+<section class="card">
 <h2>七、MCP：Project 2 天氣工具——學到乜、未證明乜</h2>
 <p>【講解＋示範，45:18】MCP 嘅心智模型：Antigravity 係 client，MCP server 暴露 tools，agent 發現並呼叫。成個旅程分五步：起 server → 設定 Antigravity 連接 → 定義同註冊 tool → 圍繞 tool 建 workflow → 測試同 debug。</p>
 <p>示範實際做咗嘅步驟：</p>
@@ -158,6 +177,8 @@
 </ul>
 <p>【必須老實講嘅限制】呢個示範證明咗「MCP server 起到、tool 註冊到、Inspector 呼叫到、JSON 回得啱」。但佢<strong>冇清楚示範</strong>：點喺 Antigravity 入面填 MCP server 設定（command、args、env vars 只係口頭提過）、agent 真係自己決定呼叫呢個 tool、天氣數據係咪真係嚟自外部 API（fallback 預設 Delhi，Axios 又話可選，好可能係示範數據）。所以學完呢章，你掌握到 MCP 嘅形狀同除錯次序，但唔好以為照抄就接通咗真數據。</p>
 <p>【本文整理】MCP 除錯次序（講者有講，值得背）：逐層查——server 行唔行到 → tool 本身啱唔啱 → Antigravity 發現到 tool 未 → agent 有冇喺 workflow 入面真係用佢。唔好一出事就成套重裝。同一模式可以擴展去 API、資料庫、內部系統；分別只係 tool 背後接乜。</p>
+</section>
+<section class="card">
 <h2>八、Browser Agent：Project 3 航班追蹤同 Project 4 投資分析</h2>
 <p>兩個 project 同一套路：<strong>角色＋工具＋workflow 變數＋結構化輸出</strong>。</p>
 <h3>航班追蹤【示範，54:08】</h3>
@@ -181,6 +202,8 @@
 </ul>
 <p>【限制】呢個係決策<strong>流程示範</strong>，唔係投資建議。分數同 verdict 嘅質素取決於 browser 搵到嘅資料同模型判斷，原片冇做事實核查展示。學佢嘅結構（準則先行、俾分要講理由、要表態），唔好學佢嘅結論。</p>
 <p>【本文整理】兩個 project 抽出嘅通用公式：<code>專用 agent（角色＋輸出格式）＋ 工具（browser／MCP）＋ workflow（步驟＋變數）＝ 可重用系統</code>。換個題目——股價監察、新聞追蹤、研究自動化、個人助理——套路不變。</p>
+</section>
+<section class="card">
 <h2>九、Skills：global vs workspace，同一個重要誤會</h2>
 <p>【概念講解，1:10:54】Skill 係 task-specific 能力，令 agent 由「識講」變「識做」：呼叫 API、處理檔案數據、執行 workflow、自動化重複任務。位置喺 reasoning 同 execution 之間：用戶俾 prompt → agent 推理 → 揀啱 skill → 執行 → 回傳結果。Skills 同 MCP 等工具層配合，係 Antigravity 做 execution platform 嘅關鍵。幾時需要 skill：要外部數據、要真執行、要自動化流程嗰陣。</p>
 <p>【講者示範嘅實際內容，要睇清】佢開新 session、揀模型、開 agent mode，先唔用 skill 問「今朝最新 AI 新聞」：agent 搜尋到結果（片中提及一則關於 Sora 嘅消息，呢類即時新聞內容唔好當事實引用），但冇附連結出處，質素一般。然後佢去 Customizations 加咗一條 workspace <strong>Rule</strong>，名 <code>fetch-ai-news</code>，activation 揀 always on，內容係每日抓最新 AI 新聞並引用來源；再用 <code>@</code> 提及呢條 rule 發問，今次回覆有標題、摘要同來源。</p>
@@ -193,6 +216,8 @@
 <li>決策問題得一條：呢個能力係 universal 定 project-dependent？前者 global，後者 workspace。講者總結：global 優化重用，workspace 優化本地相關性。</li>
 </ul>
 <p>同一邏輯其實適用於 Rules 同 Workflows 嘅 global／workspace 選擇，成條片反覆出現，係 Antigravity 嘅基本組織原則。</p>
+</section>
+<section class="card">
 <h2>十、Project 5：Subway Surfers 式遊戲——迭代除錯示範</h2>
 <p>【示範，1:20:40】注意場地唔同：呢個 project 喺 <strong>Google AI Studio</strong> 入面用 Antigravity 能力做，唔係桌面 IDE；介面有 preview／code 兩種模式，可以下載生成檔案，仲可以切裝置預覽（手機、平板）。唔好將呢度嘅操作位置照搬去桌面版。</p>
 <p>Prompt 分兩層寫，值得學：</p>
@@ -202,6 +227,8 @@
 </ul>
 <p>實況好真實，唔係一 take 過：第一版生成到可玩遊戲，但 try again 掣撳唔到；用 prompt 描述問題迭代，修好之後又出現換線就停局跳返選單嘅邏輯問題；再一輪 prompt 講清問題、同時加要求（更好動畫、更順 transitions、更 polished UI、加女性角色選項），最後換線問題修好，出現 Racer A／Racer B 選擇。</p>
 <p>【本文整理】呢章嘅除錯方法論：<strong>描述症狀，唔好估病因；一次講一個問題；修 bug 同加功能分開講清楚</strong>。講者示範入面有時將修 bug 同加功能放同一 prompt，結果要再迭代——你自己做嗰陣分開，會慳好多來回。</p>
+</section>
+<section class="card">
 <h2>十一、通用 project 流程（本文整理，綜合五個 project）</h2>
 <ul>
 <li><strong>第 1 步：定目標同終局</strong>。用一句講清做乜、做完點先叫成功；遊戲要定規則同完局條件，分析要定輸出格式。</li>
@@ -213,6 +240,8 @@
 <li><strong>第 7 步：小步迭代</strong>。一次改一樣，描述症狀，改完再驗收；重複出現嘅 prompt 就封裝成 workflow／rule。</li>
 <li><strong>第 8 步：沉澱</strong>。將有效嘅角色設定、workflow、rules 留喺 workspace，寫低點用；下次同類任務由第 5 步開始。</li>
 </ul>
+</section>
+<section class="card">
 <h2>跟做練習（由淺入深，每個都有完成標準）</h2>
 <ul>
 <li><strong>練習 1：安全 setup</strong>。安裝、登入、裝 Chrome extension，權限揀 review-first。完成標準：playground 叫 agent 開一個網站成功，Agent Manager 同 editor 都入到，你講得出 terminal／browser 權限而家點設定。</li>
@@ -224,6 +253,8 @@
 <li><strong>練習 7：決策引擎</strong>。照投資分析結構，評估一個你真考慮緊嘅選項：先定準則、逐項俾分講理由、最後表態。完成標準：你分得清邊啲係 agent 搵到嘅證據、邊啲係佢嘅判斷；結論只作參考。</li>
 <li><strong>練習 8：範圍決策</strong>。將你現有嘅 rules／workflows／skills 逐樣標 global 或 workspace，寫一句理由。完成標準：每樣都答得出「universal 定 project-dependent」。</li>
 </ul>
+</section>
+<section class="card">
 <h2>檢查清單</h2>
 <p><strong>開始之前</strong></p>
 <ul>
@@ -246,6 +277,8 @@
 <li>生成 code 你睇得明大概結構？叫 agent 解釋過未？</li>
 <li>有效嘅 prompt 沉澱成 workflow／rule 未？範圍（global／workspace）揀啱未？</li>
 </ul>
+</section>
+<section class="card">
 <h2>值得留意</h2>
 <ul>
 <li><strong>版本可能已變</strong>：原片 2026 年 4 月 4 日上載。模型名單、plan 路徑、quota 規則、介面位置、快捷鍵，全部以你而家開到嘅版本為準；本文標【版本敏感】嘅地方尤其要對。</li>
@@ -257,10 +290,13 @@
 <li><strong>Project 5 場地唔同</strong>：Google AI Studio 同桌面 Antigravity 介面唔同，操作唔好混淆。</li>
 <li><strong>安全底線</strong>：唔好俾 agent 用已登入敏感帳戶嘅 browser profile；唔好喺冇備份嘅 project 開全自動；terminal 指令睇明先批。</li>
 </ul>
+</section>
+<section class="card">
 <h2>來源</h2>
 <ul>
 <li>原片：<a href="https://www.youtube.com/watch?v=5xyuQuXHf8I">Let Me Teach you Antigravity in 90 Minutes!</a>，Analytics Vidhya 頻道，2026 年 4 月 4 日上載，片長 1:28:38。本文根據影片英文字幕逐字稿同影片描述整理，時間戳對應原片章節；練習、決策表同檢查清單係本文為應用而整理，唔係講者原話。</li>
 </ul>
+</section>
 <footer><p>來源：<a href="https://www.youtube.com/watch?v=5xyuQuXHf8I">https://www.youtube.com/watch?v=5xyuQuXHf8I</a></p>
 <p><a href="14.md">Markdown 版本</a> · <a href="../index.html">返回目錄</a></p></footer>
 </main><div id="note-toast" role="status"></div><script>function toast(m){var t=document.getElementById("note-toast");t.textContent=m;t.classList.add("show");clearTimeout(t._h);t._h=setTimeout(function(){t.classList.remove("show")},2600)}function copyText(txt,ok){function done(){toast(ok)}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(done,function(){fallback()})}else fallback();function fallback(){var ta=document.createElement("textarea");ta.value=txt;ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();try{document.execCommand("copy");done()}catch(e){toast("複製唔到，請長按手動複製")}ta.remove()}}document.querySelector("[data-copy-link]").addEventListener("click",function(){copyText("https://foodprintcms.github.io/fei-bi-notes/notes/14.html","已複製文章連結")});document.querySelector("[data-copy-md]").addEventListener("click",function(){fetch("14.md").then(function(r){return r.text()}).then(function(t){copyText(t,"已複製 Markdown 全文（"+t.length+" 字）")}).catch(function(){toast("攞唔到 Markdown，請用下載 .md")})});</script></body></html>

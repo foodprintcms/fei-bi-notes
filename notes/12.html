@@ -1,12 +1,13 @@
 <!DOCTYPE html>
 <html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Agent 可以改自己嘅工具，但唔可以自己擴大權力：第三方拆解 Meta Muse 權限架構 | 飛比 Notes</title><meta name="description" content="呢條係 Turing Post《Attention Span》嘅第三方分析片，唔係 Meta 官方說明。核心論點：Muse 可以寫新工具、改工作環境、搵新路線，但「識做」唔等於「准做」，批准權要放喺 agent 改唔到嘅 Sentinel 同作業系統層。片中同時講明，prompt injection、批准疲勞同「對邊個安全」仍未解決。">
-<style>body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang HK','Microsoft JhengHei',sans-serif;line-height:1.75;color:#1a2332;background:#f7f9fb;margin:0;padding:24px 16px 64px}main{max-width:760px;margin:0 auto}h1{font-size:1.7rem;line-height:1.35;color:#0b2a4a}h2{font-size:1.3rem;color:#0b2a4a;margin-top:2em;border-bottom:2px solid #0e7c86;padding-bottom:.25em}h3{font-size:1.1rem;color:#0e5a63;margin-top:1.6em}a{color:#0e7c86}img.cover{width:100%;height:auto;border-radius:12px;margin:16px 0}.meta{color:#5a6b7d;font-size:.92rem}.labels span{display:inline-block;background:#e3f2f3;color:#0e5a63;border-radius:999px;padding:2px 10px;margin:0 6px 6px 0;font-size:.85rem}.card{background:#fff;border-radius:14px;padding:20px 22px;margin:18px 0;box-shadow:0 1px 4px rgba(11,42,74,.08)}.card h2{border:none;margin:.2em 0}.lead{font-size:1.05rem}code{background:#eef2f5;padding:1px 5px;border-radius:4px}footer{margin-top:3em;color:#5a6b7d;font-size:.9rem}</style></head><body><main>
+<style>body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang HK','Microsoft JhengHei',sans-serif;line-height:1.75;color:#1a2332;background:#f2f5f6;margin:0;padding:24px 16px 64px}main{max-width:760px;margin:0 auto}h1{font-size:1.7rem;line-height:1.35;color:#102d40;margin:.2em 0}h2{font-size:1.3rem;color:#102d40;margin:.2em 0 .6em}h3{font-size:1.1rem;color:#0e5a63;margin-top:1.6em}a{color:#087c73}img.cover{width:100%;height:auto;border-radius:12px;margin:16px 0}.meta{color:#5d7482;font-size:.92rem}.labels span{display:inline-block;background:#e3f2f3;color:#0e5a63;border-radius:999px;padding:2px 10px;margin:0 6px 6px 0;font-size:.85rem}.card{background:#fff;border-radius:14px;padding:20px 22px;margin:18px 0;box-shadow:0 1px 4px rgba(16,45,64,.08)}.hero{background:#102d40;color:#f6fbfc;border-radius:16px;padding:22px;margin:18px 0}.hero h1{color:#fff}.hero .meta{color:#bcd2de}.hero .lead{font-size:1.05rem;color:#e6f0f3}.lead{font-size:1.05rem}code{background:#eef2f5;padding:1px 5px;border-radius:4px}blockquote{border-left:4px solid #087c73;margin:1em 0;padding:.2em 1em;color:#33505f}footer{margin-top:3em;color:#5d7482;font-size:.9rem}</style></head><body><main>
 <!-- note-tools --><style>.note-tools{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}.note-tools a,.note-tools button{font:inherit;font-size:14px;font-weight:700;border:0;cursor:pointer;border-radius:999px;padding:8px 16px;background:#fff;color:#203744;box-shadow:inset 0 0 0 1px #d5e0e4;text-decoration:none}.note-tools .primary{background:#087c73;color:#fff;box-shadow:none}#note-toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(20px);background:#102d40;color:#fff;padding:10px 20px;border-radius:999px;font-size:14px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:50;max-width:90vw;text-align:center}#note-toast.show{opacity:1;transform:translateX(-50%) translateY(0)}</style><div class="note-tools"><a href="../index.html">← 返回目錄</a><button type="button" data-copy-link>複製連結</button><button type="button" data-copy-md>複製 Markdown（全文）</button><a href="12.md" download>下載 .md</a></div>
-<h1>Agent 可以改自己嘅工具，但唔可以自己擴大權力：第三方拆解 Meta Muse 權限架構</h1>
+<div class="hero"><h1>Agent 可以改自己嘅工具，但唔可以自己擴大權力：第三方拆解 Meta Muse 權限架構</h1>
 <p class="meta">2026-12-16</p><p class="labels"><span>Muse</span><span>agent 權限</span><span>bot 身份</span><span>安全架構</span><span>AI agent 安全</span><span>Meta Muse</span><span>權限架構</span><span>least privilege</span></p>
 <img class="cover" src="https://i.ytimg.com/vi/1pqzii7di7w/hqdefault.jpg" alt="Agent 可以改自己嘅工具，但唔可以自己擴大權力：第三方拆解 Meta Muse 權限架構">
-<p class="lead">呢條係 Turing Post《Attention Span》嘅第三方分析片，唔係 Meta 官方說明。核心論點：Muse 可以寫新工具、改工作環境、搵新路線，但「識做」唔等於「准做」，批准權要放喺 agent 改唔到嘅 Sentinel 同作業系統層。片中同時講明，prompt injection、批准疲勞同「對邊個安全」仍未解決。</p>
+<p class="lead">呢條係 Turing Post《Attention Span》嘅第三方分析片，唔係 Meta 官方說明。核心論點：Muse 可以寫新工具、改工作環境、搵新路線，但「識做」唔等於「准做」，批准權要放喺 agent 改唔到嘅 Sentinel 同作業系統層。片中同時講明，prompt injection、批准疲勞同「對邊個安全」仍未解決。</p></div>
+<section class="card">
 <h2>重點一覽</h2>
 <ul>
 <li><strong>能力可以流動，權力唔可以跟住流動</strong>：agent 可以發現缺工具、即場寫工具、載入使用，但寫得出程式，唔代表程式自動有權呼叫外部服務。</li>
@@ -16,8 +17,12 @@
 <li><strong>「只讀」唔等於低權限</strong>：電郵入面嘅一次性密碼、重設連結、magic login link，令 read access 可以變成入到另一系統嘅鑰匙。</li>
 <li><strong>舊原則，新問題</strong>：作者將設計連返 1975 年 Saltzer 同 Schroeder 嘅 least privilege（最小權限）同 complete mediation（每次存取都要檢查）。</li>
 </ul>
+</section>
+<section class="card">
 <h2>先講清楚來源性質</h2>
 <p>本文整理自 YouTube 影片《The Agent Can Rewrite Itself. So Who Controls It?》，係 Turing Post《Attention Span》一集，屬於<strong>第三方分析同評論，唔係 Meta 官方文件</strong>。影片描述列出佢參考 Meta 產品公佈同技術深挖文章（片中稱為 <em>How We Built Safety Into Muse</em>），亦引用 Melanie Mitchell 關於「rogue agent」用詞嘅文章，同 Saltzer &amp; Schroeder 1975 年論文。下文係作者點樣理解同評價 Meta 公開講法，唔好當成已獨立驗證嘅內部事實；產品現況同未來計劃要再對返 Meta 原文。</p>
+</section>
+<section class="card">
 <h2>內容講咩</h2>
 <h3>由 DeepSeek Harness 講到相反問題（00:00–01:24）</h3>
 <p>作者早前講 DeepSeek Harness：agent 缺工具可以自己寫、載入、用完移除。嚟到 Meta Muse，佢問相反問題：如果容許 agent 改越來越多自己，<strong>邊啲嘢絕對唔應該俾佢改？</strong>答案係權力。Muse 有雲端電腦，可以瀏覽、處理電郵日曆、關 app 都繼續做嘢。</p>
@@ -44,6 +49,8 @@
 <li><strong>Complete mediation</strong>：每次存取受保護物件都要真係檢查。</li>
 </ul>
 <p>Agent 路線預測唔到，但不可預測正係價值；要人事先指定每步，不如自己做。架構要分開<strong>搜尋路線嘅自由</strong>同<strong>採取行動嘅權力</strong>。</p>
+</section>
+<section class="card">
 <h2>未解決問題（10:53–12:39）</h2>
 <ul>
 <li><strong>Sentinel 都會錯</strong>：佢用 policies、models、classifiers，片中話 Meta 明言 Muse 仍會犯錯，prompt injection 仍要防。</li>
@@ -51,11 +58,17 @@
 <li><strong>批准疲勞</strong>：一日問 50 次，人會唔睇就撳 yes。批准請求嚟自 Sentinel 而非 Muse 對話作答，寄信、購物要明確批准，但疲勞未解決。</li>
 <li><strong>範圍點劃</strong>：「安排旅行」有用因夠闊；限定 7 個網站、3 個欄位、11 分鐘就安全但煩。有用同安全條界仲要研究。</li>
 </ul>
+</section>
+<section class="card">
 <h2>「Secure」要問對邊個安全（12:39–14:26）</h2>
 <p>三層邊界：agent 能否走出個盒、其他用戶 agent 能否入我個盒、起盒公司能否睇入盒。按片中講法，Secure VM 做到用戶隔離同 agent containment，生成程式碼唔可直達 Sentinel、偷真 credential 或攞 host 特權。但 VM 由 Meta 營運，Meta 喺營運、安全或支援需要時可存取入面資料。作者話 Meta 計劃今年稍後推 confidential VM，用用戶控制鎖匙加密成部 VM——呢個係片中轉述嘅未來計劃，時間細節以官方為準。</p>
 <blockquote><p>有人話 agent 安全，問佢一句：secure from whom？</p></blockquote>
+</section>
+<section class="card">
 <h2>結尾（14:26–16:29）</h2>
 <p>模型、工具、能力可以在任務開始後出現，harness 可以即場生成；agent 越多部分可改變，越要決定邊啲企喺改變之外。作者想 agent 俾驚喜、搵新路線、寫未知需要嘅工具，但搵到新路線唔可自動等於獲准行。未來幾年，我哋會一邊平衡「唔知佢哋知啲咩」，一邊重新發現舊電腦科學。</p>
+</section>
+<section class="card">
 <h2>值得留意</h2>
 <ul>
 <li><strong>第三方分析，唔係官方規格</strong>：本文冇獨立核實 Sentinel、tainted egress、surrogate token 實作，亦冇查證 confidential VM 時間。</li>
@@ -64,11 +77,14 @@
 <li><strong>防洩鎖匙不等於防濫用</strong>：surrogate token 令 agent 交唔出真憑證，但唔保證唔會被說服用合法權限做錯事。</li>
 <li>用戶備註四點都有答：可改工具唔可擴權（04:16 起）、Sentinel（04:16 起）、credential 處理（05:46 起）、least privilege（09:28 起）。</li>
 </ul>
+</section>
+<section class="card">
 <h2>來源</h2>
 <ul>
 <li>原片：<a href="https://www.youtube.com/watch?v=1pqzii7di7w">The Agent Can Rewrite Itself. So Who Controls It?</a>——Turing Post《Attention Span》，第三方分析，唔係 Meta 官方。本文按逐字稿（自動字幕）同影片描述整理。</li>
 <li>描述列出參考包括 Meta Muse 公佈、<em>How We Built Safety Into Muse</em>、Melanie Mitchell 文章同 Saltzer &amp; Schroeder 1975 論文；描述連結擷取時被截斷，本文冇憑記憶補砌，要查原文請由原片描述入去。</li>
 </ul>
+</section>
 <footer><p>來源：<a href="https://www.youtube.com/watch?v=1pqzii7di7w">https://www.youtube.com/watch?v=1pqzii7di7w</a></p>
 <p><a href="12.md">Markdown 版本</a> · <a href="../index.html">返回目錄</a></p></footer>
 </main><div id="note-toast" role="status"></div><script>function toast(m){var t=document.getElementById("note-toast");t.textContent=m;t.classList.add("show");clearTimeout(t._h);t._h=setTimeout(function(){t.classList.remove("show")},2600)}function copyText(txt,ok){function done(){toast(ok)}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(done,function(){fallback()})}else fallback();function fallback(){var ta=document.createElement("textarea");ta.value=txt;ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();try{document.execCommand("copy");done()}catch(e){toast("複製唔到，請長按手動複製")}ta.remove()}}document.querySelector("[data-copy-link]").addEventListener("click",function(){copyText("https://foodprintcms.github.io/fei-bi-notes/notes/12.html","已複製文章連結")});document.querySelector("[data-copy-md]").addEventListener("click",function(){fetch("12.md").then(function(r){return r.text()}).then(function(t){copyText(t,"已複製 Markdown 全文（"+t.length+" 字）")}).catch(function(){toast("攞唔到 Markdown，請用下載 .md")})});</script></body></html>

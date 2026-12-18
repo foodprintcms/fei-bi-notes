@@ -1,12 +1,13 @@
 <!DOCTYPE html>
 <html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lauren Tan 點樣由微管理一個 Agent，去到瞓醒有 PR 已 Merge：關鍵唔係開多啲，而係驗證同環境 | 飛比 Notes</title><meta name="description" content="呢條約 65 分鐘嘅訪談，係主持 Matt 就 Lauren Tan 之前一篇講「一個月 ship 2,500 個 PR」嘅 talk 做 Q&amp;A。佢嘅答案唔係秘訣式 prompt，而係一條 trust ladder：先令一個 agent 識自己驗證工作，再用 skills、lint、type 同 codebase 結構將正確做法變成預設，最後先接通外在訊號同 coordinator agents，等佢哋通宵自己 merge。數字好誇張，但佢同時講明大部分唔係新功能、過程好燒 token，而且要花好多時間先去到嗰個信任程度。">
-<style>body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang HK','Microsoft JhengHei',sans-serif;line-height:1.75;color:#1a2332;background:#f7f9fb;margin:0;padding:24px 16px 64px}main{max-width:760px;margin:0 auto}h1{font-size:1.7rem;line-height:1.35;color:#0b2a4a}h2{font-size:1.3rem;color:#0b2a4a;margin-top:2em;border-bottom:2px solid #0e7c86;padding-bottom:.25em}h3{font-size:1.1rem;color:#0e5a63;margin-top:1.6em}a{color:#0e7c86}img.cover{width:100%;height:auto;border-radius:12px;margin:16px 0}.meta{color:#5a6b7d;font-size:.92rem}.labels span{display:inline-block;background:#e3f2f3;color:#0e5a63;border-radius:999px;padding:2px 10px;margin:0 6px 6px 0;font-size:.85rem}.card{background:#fff;border-radius:14px;padding:20px 22px;margin:18px 0;box-shadow:0 1px 4px rgba(11,42,74,.08)}.card h2{border:none;margin:.2em 0}.lead{font-size:1.05rem}code{background:#eef2f5;padding:1px 5px;border-radius:4px}footer{margin-top:3em;color:#5a6b7d;font-size:.9rem}</style></head><body><main>
+<style>body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang HK','Microsoft JhengHei',sans-serif;line-height:1.75;color:#1a2332;background:#f2f5f6;margin:0;padding:24px 16px 64px}main{max-width:760px;margin:0 auto}h1{font-size:1.7rem;line-height:1.35;color:#102d40;margin:.2em 0}h2{font-size:1.3rem;color:#102d40;margin:.2em 0 .6em}h3{font-size:1.1rem;color:#0e5a63;margin-top:1.6em}a{color:#087c73}img.cover{width:100%;height:auto;border-radius:12px;margin:16px 0}.meta{color:#5d7482;font-size:.92rem}.labels span{display:inline-block;background:#e3f2f3;color:#0e5a63;border-radius:999px;padding:2px 10px;margin:0 6px 6px 0;font-size:.85rem}.card{background:#fff;border-radius:14px;padding:20px 22px;margin:18px 0;box-shadow:0 1px 4px rgba(16,45,64,.08)}.hero{background:#102d40;color:#f6fbfc;border-radius:16px;padding:22px;margin:18px 0}.hero h1{color:#fff}.hero .meta{color:#bcd2de}.hero .lead{font-size:1.05rem;color:#e6f0f3}.lead{font-size:1.05rem}code{background:#eef2f5;padding:1px 5px;border-radius:4px}blockquote{border-left:4px solid #087c73;margin:1em 0;padding:.2em 1em;color:#33505f}footer{margin-top:3em;color:#5d7482;font-size:.9rem}</style></head><body><main>
 <!-- note-tools --><style>.note-tools{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}.note-tools a,.note-tools button{font:inherit;font-size:14px;font-weight:700;border:0;cursor:pointer;border-radius:999px;padding:8px 16px;background:#fff;color:#203744;box-shadow:inset 0 0 0 1px #d5e0e4;text-decoration:none}.note-tools .primary{background:#087c73;color:#fff;box-shadow:none}#note-toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(20px);background:#102d40;color:#fff;padding:10px 20px;border-radius:999px;font-size:14px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:50;max-width:90vw;text-align:center}#note-toast.show{opacity:1;transform:translateX(-50%) translateY(0)}</style><div class="note-tools"><a href="../index.html">← 返回目錄</a><button type="button" data-copy-link>複製連結</button><button type="button" data-copy-md>複製 Markdown（全文）</button><a href="5.md" download>下載 .md</a></div>
-<h1>Lauren Tan 點樣由微管理一個 Agent，去到瞓醒有 PR 已 Merge：關鍵唔係開多啲，而係驗證同環境</h1>
+<div class="hero"><h1>Lauren Tan 點樣由微管理一個 Agent，去到瞓醒有 PR 已 Merge：關鍵唔係開多啲，而係驗證同環境</h1>
 <p class="meta">2026-12-16</p><p class="labels"><span>Lauren Tan</span><span>AI agent</span><span>GrokBot</span><span>AI Agents</span><span>pstack</span><span>軟件工程</span><span>驗證</span></p>
 <img class="cover" src="https://i.ytimg.com/vi/6hxp0SpGxz8/hqdefault.jpg" alt="Lauren Tan 點樣由微管理一個 Agent，去到瞓醒有 PR 已 Merge：關鍵唔係開多啲，而係驗證同環境">
-<p class="lead">呢條約 65 分鐘嘅訪談，係主持 Matt 就 Lauren Tan 之前一篇講「一個月 ship 2,500 個 PR」嘅 talk 做 Q&amp;A。佢嘅答案唔係秘訣式 prompt，而係一條 trust ladder：先令一個 agent 識自己驗證工作，再用 skills、lint、type 同 codebase 結構將正確做法變成預設，最後先接通外在訊號同 coordinator agents，等佢哋通宵自己 merge。數字好誇張，但佢同時講明大部分唔係新功能、過程好燒 token，而且要花好多時間先去到嗰個信任程度。</p>
+<p class="lead">呢條約 65 分鐘嘅訪談，係主持 Matt 就 Lauren Tan 之前一篇講「一個月 ship 2,500 個 PR」嘅 talk 做 Q&amp;A。佢嘅答案唔係秘訣式 prompt，而係一條 trust ladder：先令一個 agent 識自己驗證工作，再用 skills、lint、type 同 codebase 結構將正確做法變成預設，最後先接通外在訊號同 coordinator agents，等佢哋通宵自己 merge。數字好誇張，但佢同時講明大部分唔係新功能、過程好燒 token，而且要花好多時間先去到嗰個信任程度。</p></div>
+<section class="card">
 <h2>重點一覽</h2>
 <ul>
 <li><strong>唔好一開始就追求開好多 agents。</strong> Lauren 反覆強調嘅次序係：先令一個 agent 值得信任，先至放大並行數量。</li>
@@ -16,6 +17,8 @@
 <li><strong>Review 改為抽樣，唔係逐個 PR 睇。</strong> 發現多個 agents 重複犯同一個錯，唔好淨係鬧嗰個 agent，要改 skills、constraints、lint 或 type，令個錯以後好難再發生。</li>
 <li><strong>「瞓覺時 merge」係真有其事，但有代價。</strong> pstack 嘅 full autopilot 會派多個 verifier agents 去 fuzz 個 PR，佢直言好 token-intensive；而且第一晚開 dark factory 嗰陣，佢都驚會整出 production incident。</li>
 </ul>
+</section>
+<section class="card">
 <h2>內容講咩</h2>
 <h3>由微管理一個 agent 開始（00:58–05:47）</h3>
 <p>Lauren 之前喺 Meta React team 工作，離開後休息咗一個月，之後做 side project。佢發現自己花好多時間微管理單一個 agent，於是開始寫 skills，想將自己寫 code、做 workflow 嘅方法「抽出嚟」俾 agent。嗰套早期 skills 後來成為 pstack 嘅基礎；佢提到舊版仲喺 GitHub，叫 <code>potato/noodle</code>（逐字稿串法，實際 repo 名以原片畫面為準）。</p>
@@ -103,6 +106,8 @@
 <li><strong>Skills 會越嚟越細</strong>：舊 skills 好多係 implementation details（ exact scripts、commands）；新模型叻咗，呢啲可以刪走，skill 只需專注 workflow 同步驟。</li>
 </ul>
 <p>佢嘅結語係：skills 冇魔法，只係語言同 markdown，所以先咁 malleable——讀人哋嘅、溝自己嘅、整自己嘅 mode 都得。</p>
+</section>
+<section class="card">
 <h2>可以直接借用嘅做法清單</h2>
 <ul>
 <li>先整一個 verification skill：令 agent 識行 app、操作介面、攞 trace／snapshot，自己驗證自己改。</li>
@@ -114,6 +119,8 @@
 <li>Review 用抽樣加改環境，唔好試圖逐個 PR 睇晒；但都唔好完全唔睇。</li>
 <li>自動 merge 之前，先問：呢類改動可唔可以被可靠驗證？唔可以嘅，唔好夾硬自動化。</li>
 </ul>
+</section>
+<section class="card">
 <h2>值得留意</h2>
 <ul>
 <li><strong>標題同描述同實際內容有出入。</strong> 用戶備註同影片描述講「30+ AI Agents」「上個月 ship 1,000 個 PR、今個月 double」「瞓醒有 20 個 PR landed」，但逐字稿入面嘅實際訪談，係圍繞佢之前一篇「一個月 2,500 個 PR」嘅 talk 做 Q&amp;A；佢喺片中講嘅係有十幾個 chief of staff agents，冇確認「30+」呢個數字。描述入面提到嘅 <code>/goal</code>、<code>/loop</code>、<code>/swarm</code> 指令，喺逐字稿入面亦冇出現。睇呢條片，應該以訪談內容為準，唔好照單全收描述嘅包裝。</li>
@@ -123,12 +130,15 @@
 <li><strong>安全同權限問題冇深入。</strong> Agents 可以自己 merge、自己睇 Slack／email／Linear，權限邊界、prompt injection、敏感資料點處理，片中冇點傾。</li>
 <li><strong>逐字稿限制</strong>：今次係讀 YouTube 自動逐字稿加影片描述，冇逐格睇畫面；專有名詞（例如 pstack、Grok Bot、Dune、Bend）嘅串法按逐字稿同描述還原，個別字眼可能有出入。用戶備註提到約 428K views，今次讀取嘅頁面冇顯示觀看數，未能核實。</li>
 </ul>
+</section>
+<section class="card">
 <h2>來源</h2>
 <ul>
 <li>YouTube 影片：<a href="https://www.youtube.com/watch?v=6hxp0SpGxz8">Lauren Tan Reveals How 30+ AI Agents Ship PRs While You Sleep</a>，Ai insider 頻道（按用戶備註；頁面描述標籤包括 #LaurenTan #GrokBot #SpaceXAI #pstack）。</li>
 <li>內容係主持 Matt 同 Lauren Tan 嘅約一小時訪談，圍繞佢之前喺 X 發佈、講一個月 ship 2,500 個 PR 嘅 talk 做 Q&amp;A。</li>
 <li>今次讀取咗完整逐字稿（約 65 分鐘）同影片描述；文章入面嘅時間戳對應逐字稿位置。</li>
 </ul>
+</section>
 <footer><p>來源：<a href="https://www.youtube.com/watch?v=6hxp0SpGxz8">https://www.youtube.com/watch?v=6hxp0SpGxz8</a></p>
 <p><a href="5.md">Markdown 版本</a> · <a href="../index.html">返回目錄</a></p></footer>
 </main><div id="note-toast" role="status"></div><script>function toast(m){var t=document.getElementById("note-toast");t.textContent=m;t.classList.add("show");clearTimeout(t._h);t._h=setTimeout(function(){t.classList.remove("show")},2600)}function copyText(txt,ok){function done(){toast(ok)}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(done,function(){fallback()})}else fallback();function fallback(){var ta=document.createElement("textarea");ta.value=txt;ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();try{document.execCommand("copy");done()}catch(e){toast("複製唔到，請長按手動複製")}ta.remove()}}document.querySelector("[data-copy-link]").addEventListener("click",function(){copyText("https://foodprintcms.github.io/fei-bi-notes/notes/5.html","已複製文章連結")});document.querySelector("[data-copy-md]").addEventListener("click",function(){fetch("5.md").then(function(r){return r.text()}).then(function(t){copyText(t,"已複製 Markdown 全文（"+t.length+" 字）")}).catch(function(){toast("攞唔到 Markdown，請用下載 .md")})});</script></body></html>

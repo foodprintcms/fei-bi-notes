@@ -1,18 +1,21 @@
 <!DOCTYPE html>
 <html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>由 micromanage 一個 agent 到瞓覺都 merge：Lauren Tan（poteto）嘅 trust ladder、verification skill 同 full autopilot 深入教學 | 飛比 Notes</title><meta name="description" content="Matt Pocock 訪問 pstack 作者 Lauren Tan（poteto）約 65 分鐘，核心唔係「開多啲 agent」，而係先起好俾 agent 自己睇到結果、自己修正嘅環境，先至有資格逐步放手。呢篇按訪問逐段拆 trust ladder 點爬、verification skill 點起、full autopilot 實際行咩 loop、幾時唔好用，並附可直接套落自己 workflow 嘅練習同檢查清單。文入面嘅 PR 數量等數字係受訪者／主持自述，未經獨立核實，會逐處標明。">
-<style>body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang HK','Microsoft JhengHei',sans-serif;line-height:1.75;color:#1a2332;background:#f7f9fb;margin:0;padding:24px 16px 64px}main{max-width:760px;margin:0 auto}h1{font-size:1.7rem;line-height:1.35;color:#0b2a4a}h2{font-size:1.3rem;color:#0b2a4a;margin-top:2em;border-bottom:2px solid #0e7c86;padding-bottom:.25em}h3{font-size:1.1rem;color:#0e5a63;margin-top:1.6em}a{color:#0e7c86}img.cover{width:100%;height:auto;border-radius:12px;margin:16px 0}.meta{color:#5a6b7d;font-size:.92rem}.labels span{display:inline-block;background:#e3f2f3;color:#0e5a63;border-radius:999px;padding:2px 10px;margin:0 6px 6px 0;font-size:.85rem}.card{background:#fff;border-radius:14px;padding:20px 22px;margin:18px 0;box-shadow:0 1px 4px rgba(11,42,74,.08)}.card h2{border:none;margin:.2em 0}.lead{font-size:1.05rem}code{background:#eef2f5;padding:1px 5px;border-radius:4px}footer{margin-top:3em;color:#5a6b7d;font-size:.9rem}</style></head><body><main>
+<style>body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang HK','Microsoft JhengHei',sans-serif;line-height:1.75;color:#1a2332;background:#f2f5f6;margin:0;padding:24px 16px 64px}main{max-width:760px;margin:0 auto}h1{font-size:1.7rem;line-height:1.35;color:#102d40;margin:.2em 0}h2{font-size:1.3rem;color:#102d40;margin:.2em 0 .6em}h3{font-size:1.1rem;color:#0e5a63;margin-top:1.6em}a{color:#087c73}img.cover{width:100%;height:auto;border-radius:12px;margin:16px 0}.meta{color:#5d7482;font-size:.92rem}.labels span{display:inline-block;background:#e3f2f3;color:#0e5a63;border-radius:999px;padding:2px 10px;margin:0 6px 6px 0;font-size:.85rem}.card{background:#fff;border-radius:14px;padding:20px 22px;margin:18px 0;box-shadow:0 1px 4px rgba(16,45,64,.08)}.hero{background:#102d40;color:#f6fbfc;border-radius:16px;padding:22px;margin:18px 0}.hero h1{color:#fff}.hero .meta{color:#bcd2de}.hero .lead{font-size:1.05rem;color:#e6f0f3}.lead{font-size:1.05rem}code{background:#eef2f5;padding:1px 5px;border-radius:4px}blockquote{border-left:4px solid #087c73;margin:1em 0;padding:.2em 1em;color:#33505f}footer{margin-top:3em;color:#5d7482;font-size:.9rem}</style></head><body><main>
 <!-- note-tools --><style>.note-tools{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}.note-tools a,.note-tools button{font:inherit;font-size:14px;font-weight:700;border:0;cursor:pointer;border-radius:999px;padding:8px 16px;background:#fff;color:#203744;box-shadow:inset 0 0 0 1px #d5e0e4;text-decoration:none}.note-tools .primary{background:#087c73;color:#fff;box-shadow:none}#note-toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(20px);background:#102d40;color:#fff;padding:10px 20px;border-radius:999px;font-size:14px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:50;max-width:90vw;text-align:center}#note-toast.show{opacity:1;transform:translateX(-50%) translateY(0)}</style><div class="note-tools"><a href="../index.html">← 返回目錄</a><button type="button" data-copy-link>複製連結</button><button type="button" data-copy-md>複製 Markdown（全文）</button><a href="13.md" download>下載 .md</a></div>
-<h1>由 micromanage 一個 agent 到瞓覺都 merge：Lauren Tan（poteto）嘅 trust ladder、verification skill 同 full autopilot 深入教學</h1>
+<div class="hero"><h1>由 micromanage 一個 agent 到瞓覺都 merge：Lauren Tan（poteto）嘅 trust ladder、verification skill 同 full autopilot 深入教學</h1>
 <p class="meta">2026-12-16</p><p class="labels"><span>pstack</span><span>Lauren Tan</span><span>深入教學</span><span>trust ladder</span><span>AI agent workflow</span><span>verification</span><span>軟件工程</span></p>
 <img class="cover" src="https://i.ytimg.com/vi/MN9dGgmLyso/hqdefault.jpg" alt="由 micromanage 一個 agent 到瞓覺都 merge：Lauren Tan（poteto）嘅 trust ladder、verification skill 同 full autopilot 深入教學">
-<p class="lead">Matt Pocock 訪問 pstack 作者 Lauren Tan（poteto）約 65 分鐘，核心唔係「開多啲 agent」，而係先起好俾 agent 自己睇到結果、自己修正嘅環境，先至有資格逐步放手。呢篇按訪問逐段拆 trust ladder 點爬、verification skill 點起、full autopilot 實際行咩 loop、幾時唔好用，並附可直接套落自己 workflow 嘅練習同檢查清單。文入面嘅 PR 數量等數字係受訪者／主持自述，未經獨立核實，會逐處標明。</p>
+<p class="lead">Matt Pocock 訪問 pstack 作者 Lauren Tan（poteto）約 65 分鐘，核心唔係「開多啲 agent」，而係先起好俾 agent 自己睇到結果、自己修正嘅環境，先至有資格逐步放手。呢篇按訪問逐段拆 trust ladder 點爬、verification skill 點起、full autopilot 實際行咩 loop、幾時唔好用，並附可直接套落自己 workflow 嘅練習同檢查清單。文入面嘅 PR 數量等數字係受訪者／主持自述，未經獨立核實，會逐處標明。</p></div>
+<section class="card">
 <h2>點讀呢篇（先講清楚證據邊界）</h2>
 <ul>
-<li>來源係 Matt Pocock YouTube 頻道影片《LIVE: Poteto (creator of pstack) on shipping 1,000&#x27;s of PR&#x27;s a month at SpaceX》，片長約 65 分鐘；本篇根據英文自動字幕逐字稿整理，時間戳對應原片位置。自動字幕有誤聽（例如 pstack 被聽成 PAC、poteto 被聽成 potato），專有名詞以片名同影片描述為準。</li>
+<li>來源係 Matt Pocock YouTube 頻道影片《LIVE: Poteto (creator of pstack) on shipping 1,000's of PR's a month at SpaceX》，片長約 65 分鐘；本篇根據英文自動字幕逐字稿整理，時間戳對應原片位置。自動字幕有誤聽（例如 pstack 被聽成 PAC、poteto 被聽成 potato），專有名詞以片名同影片描述為準。</li>
 <li><strong>重要區分</strong>：Lauren 喺訪問入面冇逐字列出「第 1 級、第 2 級……」嘅編號清單。以下 trust ladder 嘅分級係<strong>本篇按佢自述歷程歸納嘅教學整理</strong>，每一級都標返時間戳俾你核對；練習同檢查清單係本篇設計嘅應用方法，唔係佢原話。</li>
 <li>數字一律當自述：例如 Matt 引述佢早前 talk 標題「上個月 ship 咗 2,500 個 PR 去 production」、嗰條 talk 喺 X 約 300 萬 views（01:10–01:19，Matt 自述約數）；Lauren 話自己有「多過 10 個 chief of staff」agent、agent 24/7 工作（52:11–52:18，自述）。呢啲冇第三方核實，唔好當行業基準，更加唔好當目標嚟追。</li>
 </ul>
+</section>
+<section class="card">
 <h2>重點一覽</h2>
 <ul>
 <li><strong>樽頸轉移</strong>：模型愈強，樽頸愈唔係 agent，而係你表達意圖（intent）同目標嘅清晰度；domain expertise 因此更值錢，唔係更唔值錢（06:51–08:20）。</li>
@@ -23,10 +26,14 @@
 <li><strong>Review 由逐個把關變抽樣</strong>：唔係永遠唔睇，而係每日抽樣嚴格審，發現重複壞 pattern 就修環境；full autopilot 係 merge 後先 review commit history，有問題 revert 再加規則（49:34–51:45、52:41–54:42）。</li>
 <li><strong>放手嘅上限由可驗證性決定</strong>：越難程式化驗證、越係不可逆嘅「one-way door」，越唔應該 autopilot（55:44–59:26）。</li>
 </ul>
+</section>
+<section class="card">
 <h2>背景：佢點行到呢一步（01:58–06:20）</h2>
 <p>Lauren 自述曾喺 Meta React team 工作，離開後休息一個月、做 side project 時發現自己花好多時間 micromanage 一個 agent，又好難量度自己寫嘅 skill 有冇用，形容係「flying blind」。嗰批早期 skill 後來成為 pstack 嘅基礎（02:00–04:27）。之後佢加入 Cursor（佢話而家係 SpaceX AI；03:?? 訪問原話如此，本篇照引自述），2026 年 3 月入職、約 4 月幫手修 agents window 嘅效能問題，要人手睇 flame graph 同 heap snapshot。佢發現自己係 agent 同 Chrome DevTools 之間嘅「meat proxy」——agent 睇唔到結果，要靠佢搬運資訊（04:28–05:52）。</p>
 <p>佢嘅總結好值得抄低： frontier model 都傾向行捷徑、做最易嗰樣，所以佢大部分 skill 都圍繞一條問題——<strong>點令「最易做嘅事」同時係「啱嘅事」</strong>（05:52–06:20）。呢句係成套方法嘅設計原則：唔好靠勸 agent 勤力啲，要改環境令啱嘅路最短。</p>
 <p>語言亦係工具。Matt 講搵到一個 agent 會「勾住」嘅字（例如 TDD）會改變佢思考優先次序；Lauren 補充自己抄咗 Matt「減少 tautological tests（同義反覆式測試）」嘅講法，因為一個準確嘅字壓縮咗大量意圖（08:23–10:22）。應用上即係：skill 入面嘅關鍵詞唔係裝飾，係壓縮咗嘅判斷標準，要揀得準、定義得清。</p>
+</section>
+<section class="card">
 <h2>Trust ladder 逐級（本篇歸納，附原片依據）</h2>
 <p>佢唔鍾意「software factory」呢個詞，覺得 factory 令人聯想到冇 quality 同 craft；佢用 <strong>Michelin Kitchen</strong> 做比喻：由一個人煮晒切菜洗碗嘅 home cook，變成要組織成個廚房、訂貨、備料、分工嘅 chef／tech lead；你唔再親手煮每碟，但出品仍然掛你個名、你負最終責任（11:18–15:10）。以下六級就係由 home cook 到連鎖餐廳嘅爬升。</p>
 <h3>第 0 級：Micromanage 一個 agent（低信任陷阱）</h3>
@@ -71,19 +78,23 @@
 <li><strong>前提</strong>：佢明言好難去到呢點，唔好以為用 pstack 就自動做到；要花好多時間觀察 agent 點失敗、諗 guardrail，令佢預設做啱（51:06–51:45）。第一晚開「dark factory」佢都驚會唔會整冧嘢、要 call SE（54:14–54:42，自述感受）。</li>
 <li><strong>唔係 vibe coding</strong>：Matt 指出呢種「dark」同 Karpathy 原意 vibe coding（忘記 code 存在）相反——code 同環境差，輸出就差，garbage in garbage out；比較似餐廳老闆唔時巡店試味（54:49–55:44）。</li>
 </ul>
+</section>
+<section class="card">
 <h2>Verification skill 點起（逐步教學）</h2>
 <p>以下步驟係按訪問內容整理成可執行次序；每步標明依據。</p>
 <ol>
-<li><strong>先揀一個你而家做緊 proxy 嘅位</strong>。訊號係：你要截圖、copy log、開 DevTools、試完再話返 agent 聽。Lauren 嘅起點係效能除錯（flame graph、heap snapshot 要人手搬）（04:52–05:16）。唔好一開始就想驗證成個產品。</li>
-<li><strong>俾「手」：agent 要行得到、㩒得到</strong>。定義係 agent 能 run code、好似真人用戶咁 interact。Web／Electron 類就係瀏覽器自動化；其他平台同理，要有程式化操作入口（16:32–16:56）。</li>
-<li><strong>俾「眼」：攞到證據，唔係攞到結論</strong>。Trace、snapshot、截圖、log、量度數字——要係 agent 自己觀察到嘅原始證據。冇證據嘅「我修好咗」唔算驗證（16:48–16:56）。</li>
-<li><strong>定 rubric：點先算好咗</strong>。Hill climbing 需要評分／判斷方法：效能就係量度指標，bug 就係重現步驟由 fail 變 pass，UI 就係指定狀態出現。冇 rubric，loop 只會原地轉（18:14–18:33）。</li>
-<li><strong>將重複嘅驗證動作寫成 CLI／script</strong>。啟動 app、登入測試帳戶、去某頁、攞 trace 呢啲每次一樣嘅步驟抽走；skill 只留「幾時驗、驗咩、點解讀」嘅判斷。好處係一致、快、慳 context，唔使每個 agent 重新砌世界（20:49–23:38）。</li>
-<li><strong>令 skill 跟住 app 一齊維護</strong>。佢話 Cursor／SpaceX AI 每個 app 都有自己嘅 verification skill，而且係 auto-maintained，已經變成全隊關鍵基建（19:00–19:24，自述）。即係 app 改咗流程，驗證方法要同步更新，否則 agent 會用舊地圖行新路。</li>
-<li><strong>驗證要包括「搵碴」，唔係淨係確認</strong>。Full autopilot 嘅 verifier 會 fuzz：㩒嚟㩒去、好似真人咁用、搵 regression 同 bug，搵到就自己修，再驗過（52:50–53:24）。你嘅 verification skill 至少要有一節係「主動試圖整爛佢」。</li>
-<li><strong>量度 skill 本身有冇用</strong>。Lauren 早期痛點係唔知 skill 影響有幾大（03:23–03:34）。實務做法（本篇建議）：記錄驗證前後嘅重現率、agent 自行修正次數、你介入次數；介入次數冇跌，代表 skill 未起好，唔好急住加 agent 數量。</li>
+<li>1. <strong>先揀一個你而家做緊 proxy 嘅位</strong>。訊號係：你要截圖、copy log、開 DevTools、試完再話返 agent 聽。Lauren 嘅起點係效能除錯（flame graph、heap snapshot 要人手搬）（04:52–05:16）。唔好一開始就想驗證成個產品。</li>
+<li>2. <strong>俾「手」：agent 要行得到、㩒得到</strong>。定義係 agent 能 run code、好似真人用戶咁 interact。Web／Electron 類就係瀏覽器自動化；其他平台同理，要有程式化操作入口（16:32–16:56）。</li>
+<li>3. <strong>俾「眼」：攞到證據，唔係攞到結論</strong>。Trace、snapshot、截圖、log、量度數字——要係 agent 自己觀察到嘅原始證據。冇證據嘅「我修好咗」唔算驗證（16:48–16:56）。</li>
+<li>4. <strong>定 rubric：點先算好咗</strong>。Hill climbing 需要評分／判斷方法：效能就係量度指標，bug 就係重現步驟由 fail 變 pass，UI 就係指定狀態出現。冇 rubric，loop 只會原地轉（18:14–18:33）。</li>
+<li>5. <strong>將重複嘅驗證動作寫成 CLI／script</strong>。啟動 app、登入測試帳戶、去某頁、攞 trace 呢啲每次一樣嘅步驟抽走；skill 只留「幾時驗、驗咩、點解讀」嘅判斷。好處係一致、快、慳 context，唔使每個 agent 重新砌世界（20:49–23:38）。</li>
+<li>6. <strong>令 skill 跟住 app 一齊維護</strong>。佢話 Cursor／SpaceX AI 每個 app 都有自己嘅 verification skill，而且係 auto-maintained，已經變成全隊關鍵基建（19:00–19:24，自述）。即係 app 改咗流程，驗證方法要同步更新，否則 agent 會用舊地圖行新路。</li>
+<li>7. <strong>驗證要包括「搵碴」，唔係淨係確認</strong>。Full autopilot 嘅 verifier 會 fuzz：㩒嚟㩒去、好似真人咁用、搵 regression 同 bug，搵到就自己修，再驗過（52:50–53:24）。你嘅 verification skill 至少要有一節係「主動試圖整爛佢」。</li>
+<li>8. <strong>量度 skill 本身有冇用</strong>。Lauren 早期痛點係唔知 skill 影響有幾大（03:23–03:34）。實務做法（本篇建議）：記錄驗證前後嘅重現率、agent 自行修正次數、你介入次數；介入次數冇跌，代表 skill 未起好，唔好急住加 agent 數量。</li>
 </ol>
 <blockquote><p>一句記住：verification 係「俾 agent 手同眼」，唔係「寫多啲測試」咁簡單。測試係其中一種眼；能操作真 app、攞真證據，先至係完整嘅眼。</p></blockquote>
+</section>
+<section class="card">
 <h2>Full autopilot 實際行咩</h2>
 <ul>
 <li><strong>觸發</strong>：喺 pstack 入面講 full autopilot，就會啟動一條好密集、嚴格嘅 verification loop（52:47–52:58）。</li>
@@ -92,6 +103,8 @@
 <li><strong>人嘅角色變抽樣品管</strong>：唔可以永遠唔試味，亦唔可以試晒每一碟。每日抽樣嚴格睇 PR 質素、搵低效同壞 pattern；單一事件可能唔使修，多個 agent 重複同一捷徑／workaround，就係修廚房（skill、約束、lint、type）嘅訊號，唔係鬧單一 agent（49:34–51:06）。</li>
 <li><strong>善後機制係一部分，唔係意外</strong>：merge 後 review、revert、加規則，係設計入面嘅環節。冇 revert 路徑，就唔好開 autopilot（53:54–54:10）。</li>
 </ul>
+</section>
+<section class="card">
 <h2>幾時唔好用（同點降級用）</h2>
 <p>Matt 提出醫療、法律、金融、安全敏感環境，同「two-way door（merge 完 revert 就得）vs one-way door（數據遺失、不可逆）」嘅分別（55:44–56:27）。Lauren 嘅回答好老實：關鍵係驗證質素；可驗證嘅 domain 入面 one-way door 會變得似 two-way；極難程式化驗證嘅嘢，就好難去到 autopilot 嗰點；佢明言自己冇完整答案，要成個行業一齊摸索（56:28–57:41）。佢寄望將來有 agent-oriented 語言將程式同形式證明結合（舉 Bend 為例，舊路係 Lean／TLA+ 分開寫 proof），但嗰啲係展望，唔係現成方案（57:43–59:26）。</p>
 <p>按呢個原則，以下情況唔好 full autopilot，應該停喺較低級數：</p>
@@ -104,6 +117,8 @@
 <li><strong>需要睇大局嗰陣</strong>：純執行逐單清會錯過 pattern。佢自己都會用 buffer 文件收集 banned patterns，隔幾日先睇（47:45–48:51）。新類型問題第一次出現時，先收集、先諗，唔好即刻 autopilot 修晒。</li>
 </ul>
 <p>降級唔係失敗，係旋鈕：autopilot merge → autopilot 開 PR 人手 merge → agent 做完附驗證證據人手 review → agent 只 triage／重現唔修 → agent 只收集入 buffer。按可逆性同可驗證性揀格，唔好一刀切。</p>
+</section>
+<section class="card">
 <h2>點應用喺自己 workflow（對照表）</h2>
 <ul>
 <li><strong>寫 code</strong>：先起 verification（行 app、重現 bug、量度），再加 lint／type 約束，再抽 deterministic CLI，最後先接 outer loop 同 coordinator。次序唔好調轉。</li>
@@ -113,6 +128,8 @@
 <li><strong>挖掘自己嘅 transcript</strong>：翻舊對話，搵你不斷糾正 agent 嘅位，將嗰啲介入變成 skill 或 lint rule。佢嘅 recall skill 就係咁嚟：做 virtualization 時每個新 chat 都要搬舊 context，於是將「翻舊 transcript」呢個 workflow 壓縮成 skill（60:35–61:04、62:23–63:45）。舊 chat 係「process 實體化」嘅寶藏，唔係抽象想像。</li>
 <li><strong>Skill 會愈來愈薄</strong>：舊 skill 寫滿實作細節同指令；模型強咗之後，嗰啲可以刪，留 workflow 步驟就夠（63:45–64:24）。定期修剪 skill，同加新 skill 一樣重要。</li>
 </ul>
+</section>
+<section class="card">
 <h2>練習（四週爬梯計劃，本篇設計）</h2>
 <ul>
 <li><strong>第 1 週——搵 proxy 位</strong>：記錄三日你幫 agent 搬運資訊嘅時刻（截圖、貼 log、試完回報）。揀最頻密嗰個，起最小 verification：agent 自己行到、攞到證據、附重現／量度結果。成功標準：嗰類任務你介入次數明顯跌。</li>
@@ -120,6 +137,8 @@
 <li><strong>第 3 週——Buffer 同抽樣</strong>：起一個收集文件／隊列，agent 掃到問題先入 buffer 唔即修；你每兩三日睇一次 pattern，決定邊啲值得修環境。同期開始抽樣 review agent 產出，記錄壞 pattern 而唔係逐個改。</li>
 <li><strong>第 4 週——有限度 autopilot</strong>：揀一類低風險、可 revert、可驗證嘅任務（例如文件、測試補充、細 refactor），俾 agent 連驗證證據一齊交，試行 merge 後抽樣。成功標準：有 revert 路徑、有抽樣紀錄、冇 one-way door 混入。做唔到就停喺上一級，唔好硬上。</li>
 </ul>
+</section>
+<section class="card">
 <h2>檢查清單（開 autopilot 之前逐項過）</h2>
 <ul>
 <li>Agent 能唔能夠自己行到個產品／流程，唔使我做 proxy？</li>
@@ -134,6 +153,8 @@
 <li>我有冇留抽樣時間，抽樣發現 pattern 時有冇修環境嘅習慣？</li>
 <li>數字同成效有冇記錄（介入次數、重複錯誤率），定係憑感覺覺得快咗？</li>
 </ul>
+</section>
+<section class="card">
 <h2>值得留意</h2>
 <ul>
 <li><strong>倖存者偏差</strong>：Lauren 喺 Cursor／SpaceX AI 嘅環境有內部基建（projects、Grok Bot、每 app verification skill），一般團隊冇呢啲嘢，爬梯速度會慢好多。佢自己都話去到 autopilot 好難、要好多時間（51:19–51:45）。</li>
@@ -142,11 +163,14 @@
 <li><strong>未解決問題</strong>：難驗證 domain 點 autopilot，佢明言冇答案（57:35–57:41）。本篇嘅降級旋鈕係按佢原則推論嘅實務建議，唔係佢俾嘅完整方案。</li>
 <li><strong>責任唔會消失</strong>：廚房比喻入面，出品仍然掛你個名（14:44–14:55）。Autopilot 改變嘅係你把關嘅位置（事前逐個 → 事後抽樣加修環境），唔係取消責任。</li>
 </ul>
+</section>
+<section class="card">
 <h2>來源</h2>
 <ul>
-<li>Matt Pocock YouTube 頻道：《LIVE: Poteto (creator of pstack) on shipping 1,000&#x27;s of PR&#x27;s a month at SpaceX》https://www.youtube.com/watch?v=MN9dGgmLyso（影片描述：Matt Pocock talks with Lauren Tan (poteto) about how to ship extraordinary amounts of high-quality work using agents.）</li>
+<li>Matt Pocock YouTube 頻道：《LIVE: Poteto (creator of pstack) on shipping 1,000's of PR's a month at SpaceX》https://www.youtube.com/watch?v=MN9dGgmLyso（影片描述：Matt Pocock talks with Lauren Tan (poteto) about how to ship extraordinary amounts of high-quality work using agents.）</li>
 <li>本篇根據該影片英文自動字幕逐字稿整理，時間戳為原片位置；分級、練習、檢查清單同跨領域類推為本篇教學整理，已喺文內標明。</li>
 </ul>
+</section>
 <footer><p>來源：<a href="https://www.youtube.com/watch?v=MN9dGgmLyso">https://www.youtube.com/watch?v=MN9dGgmLyso</a></p>
 <p><a href="13.md">Markdown 版本</a> · <a href="../index.html">返回目錄</a></p></footer>
 </main><div id="note-toast" role="status"></div><script>function toast(m){var t=document.getElementById("note-toast");t.textContent=m;t.classList.add("show");clearTimeout(t._h);t._h=setTimeout(function(){t.classList.remove("show")},2600)}function copyText(txt,ok){function done(){toast(ok)}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(done,function(){fallback()})}else fallback();function fallback(){var ta=document.createElement("textarea");ta.value=txt;ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();try{document.execCommand("copy");done()}catch(e){toast("複製唔到，請長按手動複製")}ta.remove()}}document.querySelector("[data-copy-link]").addEventListener("click",function(){copyText("https://foodprintcms.github.io/fei-bi-notes/notes/13.html","已複製文章連結")});document.querySelector("[data-copy-md]").addEventListener("click",function(){fetch("13.md").then(function(r){return r.text()}).then(function(t){copyText(t,"已複製 Markdown 全文（"+t.length+" 字）")}).catch(function(){toast("攞唔到 Markdown，請用下載 .md")})});</script></body></html>

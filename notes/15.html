@@ -1,12 +1,13 @@
 <!DOCTYPE html>
 <html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>自主權要逐級賺：Factory 點用 checkpoint 同可量度質素放手俾 agent | 飛比 Notes</title><meta name="description" content="Factory 核心 agent 團隊主管 Luke Alvoeiro 講佢哋點由一次性嘅 Missions，演進到長期運作嘅 Workstreams。核心主張好簡單：唔好第一日就決定信唔信 agent，而係用一個個 checkpoint 逐級放權——每一級都用可量度嘅質素證據（尤其係「regret-free merge rate」）嚟換。想學點管理 agent 權限、幾時先好放手，呢條 15 分幾鐘嘅片係第一手實戰講法，值得睇。">
-<style>body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang HK','Microsoft JhengHei',sans-serif;line-height:1.75;color:#1a2332;background:#f7f9fb;margin:0;padding:24px 16px 64px}main{max-width:760px;margin:0 auto}h1{font-size:1.7rem;line-height:1.35;color:#0b2a4a}h2{font-size:1.3rem;color:#0b2a4a;margin-top:2em;border-bottom:2px solid #0e7c86;padding-bottom:.25em}h3{font-size:1.1rem;color:#0e5a63;margin-top:1.6em}a{color:#0e7c86}img.cover{width:100%;height:auto;border-radius:12px;margin:16px 0}.meta{color:#5a6b7d;font-size:.92rem}.labels span{display:inline-block;background:#e3f2f3;color:#0e5a63;border-radius:999px;padding:2px 10px;margin:0 6px 6px 0;font-size:.85rem}.card{background:#fff;border-radius:14px;padding:20px 22px;margin:18px 0;box-shadow:0 1px 4px rgba(11,42,74,.08)}.card h2{border:none;margin:.2em 0}.lead{font-size:1.05rem}code{background:#eef2f5;padding:1px 5px;border-radius:4px}footer{margin-top:3em;color:#5a6b7d;font-size:.9rem}</style></head><body><main>
+<style>body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang HK','Microsoft JhengHei',sans-serif;line-height:1.75;color:#1a2332;background:#f2f5f6;margin:0;padding:24px 16px 64px}main{max-width:760px;margin:0 auto}h1{font-size:1.7rem;line-height:1.35;color:#102d40;margin:.2em 0}h2{font-size:1.3rem;color:#102d40;margin:.2em 0 .6em}h3{font-size:1.1rem;color:#0e5a63;margin-top:1.6em}a{color:#087c73}img.cover{width:100%;height:auto;border-radius:12px;margin:16px 0}.meta{color:#5d7482;font-size:.92rem}.labels span{display:inline-block;background:#e3f2f3;color:#0e5a63;border-radius:999px;padding:2px 10px;margin:0 6px 6px 0;font-size:.85rem}.card{background:#fff;border-radius:14px;padding:20px 22px;margin:18px 0;box-shadow:0 1px 4px rgba(16,45,64,.08)}.hero{background:#102d40;color:#f6fbfc;border-radius:16px;padding:22px;margin:18px 0}.hero h1{color:#fff}.hero .meta{color:#bcd2de}.hero .lead{font-size:1.05rem;color:#e6f0f3}.lead{font-size:1.05rem}code{background:#eef2f5;padding:1px 5px;border-radius:4px}blockquote{border-left:4px solid #087c73;margin:1em 0;padding:.2em 1em;color:#33505f}footer{margin-top:3em;color:#5d7482;font-size:.9rem}</style></head><body><main>
 <!-- note-tools --><style>.note-tools{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}.note-tools a,.note-tools button{font:inherit;font-size:14px;font-weight:700;border:0;cursor:pointer;border-radius:999px;padding:8px 16px;background:#fff;color:#203744;box-shadow:inset 0 0 0 1px #d5e0e4;text-decoration:none}.note-tools .primary{background:#087c73;color:#fff;box-shadow:none}#note-toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(20px);background:#102d40;color:#fff;padding:10px 20px;border-radius:999px;font-size:14px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:50;max-width:90vw;text-align:center}#note-toast.show{opacity:1;transform:translateX(-50%) translateY(0)}</style><div class="note-tools"><a href="../index.html">← 返回目錄</a><button type="button" data-copy-link>複製連結</button><button type="button" data-copy-md>複製 Markdown（全文）</button><a href="15.md" download>下載 .md</a></div>
-<h1>自主權要逐級賺：Factory 點用 checkpoint 同可量度質素放手俾 agent</h1>
+<div class="hero"><h1>自主權要逐級賺：Factory 點用 checkpoint 同可量度質素放手俾 agent</h1>
 <p class="meta">2026-12-18</p><p class="labels"><span>Agent 信任、身份、evals</span><span>AI Engineer</span><span>學習資源倉庫</span><span>Agent自主權</span><span>Checkpoint與驗證</span><span>Factory Workstreams</span><span>質素量度</span></p>
 <img class="cover" src="https://i.ytimg.com/vi/PEkRWqhBbl4/hqdefault.jpg" alt="自主權要逐級賺：Factory 點用 checkpoint 同可量度質素放手俾 agent">
-<p class="lead">Factory 核心 agent 團隊主管 Luke Alvoeiro 講佢哋點由一次性嘅 Missions，演進到長期運作嘅 Workstreams。核心主張好簡單：唔好第一日就決定信唔信 agent，而係用一個個 checkpoint 逐級放權——每一級都用可量度嘅質素證據（尤其係「regret-free merge rate」）嚟換。想學點管理 agent 權限、幾時先好放手，呢條 15 分幾鐘嘅片係第一手實戰講法，值得睇。</p>
+<p class="lead">Factory 核心 agent 團隊主管 Luke Alvoeiro 講佢哋點由一次性嘅 Missions，演進到長期運作嘅 Workstreams。核心主張好簡單：唔好第一日就決定信唔信 agent，而係用一個個 checkpoint 逐級放權——每一級都用可量度嘅質素證據（尤其係「regret-free merge rate」）嚟換。想學點管理 agent 權限、幾時先好放手，呢條 15 分幾鐘嘅片係第一手實戰講法，值得睇。</p></div>
+<section class="card">
 <h2>重點一覽</h2>
 <ul>
 <li><strong>用得最盡嘅團隊，唔係第一日就交最多嘢出去嗰啲</strong>，而係逐個 checkpoint 慢慢加自主權，加到成個系統似一間「software factory」為止（00:13）。</li>
@@ -17,6 +18,8 @@
 <li>放手去到 L4 嘅門檻係一條數：<strong>regret-free merge rate</strong>——merge 咗之後唔使 revert、唔使跟手修補嘅改動比例；當 AI 寫嘅改動出事率低過人寫、而且量度得到，先好俾佢自動 merge（12:32–13:03）。</li>
 <li>佢哋自己 production 數字（講者提供）：舊年 10 月某一個星期 dev branch 出咗約 800 個 PR，99% 由 Droid 寫、全部由 Droid review；而家 52% PR 嚟自 Workstreams 本身（13:31–14:07）。</li>
 </ul>
+</section>
+<section class="card">
 <h2>內容講咩</h2>
 <h3>軟件工廠係一個 loop，唔係一間熄燈廠房（00:35–02:09）</h3>
 <p>Luke 先定義 Factory 係咩：佢哋做 coding agent <strong>Droid</strong>，再喺上面起成個軟件工程平台，聲稱全球有數以十萬計開發者用緊，客戶包括 Nvidia、T-Mobile、Adobe。所謂 software factory，係一個 24/7 運作、喺公司控制之下寫軟件嘅系統，個 loop 係：<strong>收 signal → 變成改動 → 驗證 → 由 production 表現學習</strong>。Signal 即係任何話你知軟件應該點進化嘅嘢——一個 Sentry alert 又得，Slack 上面一個想法又得。重點係每個 signal 都行同一套階段：<strong>標準化嘅係流程，唔係產出</strong>。</p>
@@ -54,6 +57,8 @@
 <p>佢哋自己用 Workstreams 行 Factory。講者俾嘅數字：舊年 10 月某星期，dev branch 出咗約 800 個 PR，Droid 寫咗 99%、review 咗全部。工作入嚟有兩條路：人手執 signal，或者越嚟越多係 Workstream 自動執、對住目標 triage、寫 spec 然後 merge——而家 <strong>52% 嘅 PR 嚟自 Workstreams 本身</strong>，有啲已經全自主運作：專修某個 Slack channel bug report 嗰條，每星期 merge 53 個 PR；flaky test 嗰條約 40 個。</p>
 <p>但佢話全自主 PR 數量唔係最值得追蹤嘅嘢，<strong>progression 先係</strong>：你幾多工作經 Workstreams 流動、每條仲需要幾多個 checkpoint。當越嚟越多工作無限制咁流，工程師就變成系統嘅 regulator：決定睇邊啲 signal、目標同 owner 係邊個、要咩 skills 同 review guidelines 先保到質素、同埋每條 Workstream 攞幾多自主權。</p>
 <p>最後佢俾咗一條判別問題：<strong>你講唔講得出、追唔追蹤到你嘅 signals？</strong> 每隊人其實已經有齊——Slack 入面嘅 bug report、failing CI、error spike、冇人執嘅 ticket——只係大部分都喺度等一個人留意到。佢嘅建議：寫低佢哋，揀嗰個最浪費你時間嘅，交俾一條 L1 Workstream，set up 好 validation，咁你就喺通往「用你揀嘅 signals 自我改進嘅軟件」路上。</p>
+</section>
+<section class="card">
 <h2>自主權分級一覽（片中講到嘅部分）</h2>
 <ul>
 <li><strong>L1</strong>：spec 形成、PR、merge 前，三個 checkpoint 都要人 review 先過到。</li>
@@ -61,6 +66,8 @@
 <li><strong>L4</strong>：預設自動 merge。升到呢級嘅門檻係 regret-free merge rate 證明 AI 改動出事率低過人寫。</li>
 <li>等級由 owner 設定；升唔升，睇改動準唔準、PR 質素穩唔穩定，唔係睇用咗幾耐。</li>
 </ul>
+</section>
+<section class="card">
 <h2>點套用到自己管理 agent 權限</h2>
 <p>對住用戶備註嗰個方向——點用 checkpoint 同可量度質素俾 agent 逐級賺自主權——呢條片可以抽出幾條可操作原則：</p>
 <ul>
@@ -72,6 +79,8 @@
 <li><strong>記憶要共享，唔好困喺單一 session／單一人</strong>：Missions 衰喺 context 困死；Workstream 用共享檔案系統 + versioned skills 令學到嘅嘢沉澱落嚟。自己用 agent 嗰陣，skills 同 memory 檔案就係呢個角色。</li>
 <li><strong>追蹤 progression，唔係追蹤全自動數量</strong>：幾多工作經 agent 流動、每條流程仲剩幾多個 checkpoint，先係健康指標；一味谷全自動 PR 數只會谷出 Missions 式嘅 scope 膨脹。</li>
 </ul>
+</section>
+<section class="card">
 <h2>值得留意</h2>
 <ul>
 <li>呢條係 Factory 核心團隊成員喺 AI Engineer 頻道嘅第一手分享，立場自然係賣自己平台；「Droid 質素更高、成本低過市面其他 coding agent」、「數以十萬計開發者」等講法片中冇附第三方證據，當廠商聲稱睇。</li>
@@ -80,12 +89,15 @@
 <li>「AI 出事少過人先俾自動 merge」個門檻講得好聽，但 regret-free 點定義、觀察期幾長、邊啲改動唔入數，片中冇交代；自己套用嗰陣要自己定清楚，唔好照抄個名就算。</li>
 <li>本文根據 YouTube 自動字幕同影片描述撰寫，專有名詞（Droid、Workstreams、Sentry 等）按上下文校正；個別字眼可能同原講法有出入，重要引述請返去睇原片對應時間戳。</li>
 </ul>
+</section>
+<section class="card">
 <h2>來源</h2>
 <ul>
 <li>影片：<a href="https://www.youtube.com/watch?v=PEkRWqhBbl4">Earning Autonomy: From Missions to Workstreams — Luke Alvoeiro, Factory</a>，AI Engineer 頻道，片長約 15:47，2026-12-12 上載。</li>
 <li>講者：Luke Alvoeiro，Factory 核心 agent 團隊主管；描述欄附講者 GitHub（https://github.com/lukealvoeiro）同 Factory Workstreams 文件連結。</li>
 <li>錄入備註：由飛比學習資源倉庫錄入——Factory 核心 agent 團隊第一手講點用 checkpoint 同可量度質素俾 agent 逐級賺取自主權，正中學管理 agent 權限嘅方向；上文「點套用到自己管理 agent 權限」一節係針對呢點嘅整理。</li>
 </ul>
+</section>
 <footer><p>來源：<a href="https://www.youtube.com/watch?v=PEkRWqhBbl4">https://www.youtube.com/watch?v=PEkRWqhBbl4</a></p>
 <p><a href="15.md">Markdown 版本</a> · <a href="../index.html">返回目錄</a></p></footer>
 </main><div id="note-toast" role="status"></div><script>function toast(m){var t=document.getElementById("note-toast");t.textContent=m;t.classList.add("show");clearTimeout(t._h);t._h=setTimeout(function(){t.classList.remove("show")},2600)}function copyText(txt,ok){function done(){toast(ok)}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(done,function(){fallback()})}else fallback();function fallback(){var ta=document.createElement("textarea");ta.value=txt;ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();try{document.execCommand("copy");done()}catch(e){toast("複製唔到，請長按手動複製")}ta.remove()}}document.querySelector("[data-copy-link]").addEventListener("click",function(){copyText("https://foodprintcms.github.io/fei-bi-notes/notes/15.html","已複製文章連結")});document.querySelector("[data-copy-md]").addEventListener("click",function(){fetch("15.md").then(function(r){return r.text()}).then(function(t){copyText(t,"已複製 Markdown 全文（"+t.length+" 字）")}).catch(function(){toast("攞唔到 Markdown，請用下載 .md")})});</script></body></html>
