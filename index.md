@@ -1,6 +1,6 @@
 # 飛比 Notes
 
-將影片同連結內容整理成文章，共 16 篇。俾 agent 用：先揀分類或者 Label，再入文章。所有連結都係完整 URL。
+將影片同連結內容整理成文章，共 15 篇。俾 agent 用：先揀分類或者 Label，再入文章。所有連結都係完整 URL。
 
 網站主頁（可搜尋、篩選）：https://foodprintcms.github.io/fei-bi-notes/
 
@@ -8,71 +8,85 @@
 
 - 信任、驗證與權限（8 篇）: https://foodprintcms.github.io/fei-bi-notes/categories/trust-verification.md
 - 方法論與工作流（11 篇）: https://foodprintcms.github.io/fei-bi-notes/categories/methodology-workflow.md
-- 平台與工具（14 篇）: https://foodprintcms.github.io/fei-bi-notes/categories/platforms-tools.md
+- 平台與工具（13 篇）: https://foodprintcms.github.io/fei-bi-notes/categories/platforms-tools.md
 - 深入教學與實作（4 篇）: https://foodprintcms.github.io/fei-bi-notes/categories/deep-teaching.md
-- 人物與案例（10 篇）: https://foodprintcms.github.io/fei-bi-notes/categories/people-cases.md
+- 人物與案例（9 篇）: https://foodprintcms.github.io/fei-bi-notes/categories/people-cases.md
 
 ## Label 索引
 
-- AI Agent（9 篇）: https://foodprintcms.github.io/fei-bi-notes/labels/ai-agent.md
-- Lauren Tan（7 篇）: https://foodprintcms.github.io/fei-bi-notes/labels/lauren-tan.md
-- GrokBot（6 篇）: https://foodprintcms.github.io/fei-bi-notes/labels/grokbot.md
-- 軟件工程（6 篇）: https://foodprintcms.github.io/fei-bi-notes/labels/software-engineering.md
-- pstack（5 篇）: https://foodprintcms.github.io/fei-bi-notes/labels/pstack.md
-- 學習資源倉庫（3 篇）: https://foodprintcms.github.io/fei-bi-notes/labels/learning-resource-library.md
+### 信任、驗證與權限
+
 - Agent 信任、身份、evals（2 篇）: https://foodprintcms.github.io/fei-bi-notes/labels/agent-trust-identity-evals.md
-- AI Engineer（2 篇）: https://foodprintcms.github.io/fei-bi-notes/labels/ai-engineer.md
 - bot 身份（2 篇）: https://foodprintcms.github.io/fei-bi-notes/labels/bot-identity.md
 - verification（2 篇）: https://foodprintcms.github.io/fei-bi-notes/labels/verification.md
-- 深入教學（2 篇）: https://foodprintcms.github.io/fei-bi-notes/labels/deep-teaching-label.md
 - Agent Evals（1 篇）: https://foodprintcms.github.io/fei-bi-notes/labels/agent-evals.md
-- agent workflow（1 篇）: https://foodprintcms.github.io/fei-bi-notes/labels/agent-workflow.md
 - agent 權限（1 篇）: https://foodprintcms.github.io/fei-bi-notes/labels/agent-permissions.md
-- Agentic coding（1 篇）: https://foodprintcms.github.io/fei-bi-notes/labels/agentic-coding.md
 - Agent自主權（1 篇）: https://foodprintcms.github.io/fei-bi-notes/labels/agent-autonomy.md
-- AI agent workflow（1 篇）: https://foodprintcms.github.io/fei-bi-notes/labels/ai-agent-workflow.md
 - AI agent 信任（1 篇）: https://foodprintcms.github.io/fei-bi-notes/labels/ai-agent-trust.md
 - AI agent 安全（1 篇）: https://foodprintcms.github.io/fei-bi-notes/labels/ai-agent-security.md
-- AI coding（1 篇）: https://foodprintcms.github.io/fei-bi-notes/labels/ai-coding-en.md
-- AI coding agent（1 篇）: https://foodprintcms.github.io/fei-bi-notes/labels/ai-coding-agent.md
-- AI coworker（1 篇）: https://foodprintcms.github.io/fei-bi-notes/labels/ai-coworker.md
-- AI 工作流程（1 篇）: https://foodprintcms.github.io/fei-bi-notes/labels/ai-workflow.md
-- AI 編程（1 篇）: https://foodprintcms.github.io/fei-bi-notes/labels/ai-coding.md
-- Anthropic（1 篇）: https://foodprintcms.github.io/fei-bi-notes/labels/anthropic.md
-- Antigravity（1 篇）: https://foodprintcms.github.io/fei-bi-notes/labels/antigravity.md
 - Checkpoint與驗證（1 篇）: https://foodprintcms.github.io/fei-bi-notes/labels/checkpoint-verification.md
-- Claude（1 篇）: https://foodprintcms.github.io/fei-bi-notes/labels/claude.md
-- Claude Code（1 篇）: https://foodprintcms.github.io/fei-bi-notes/labels/claude-code.md
-- Claude Tag（1 篇）: https://foodprintcms.github.io/fei-bi-notes/labels/claude-tag.md
 - evals（1 篇）: https://foodprintcms.github.io/fei-bi-notes/labels/evals.md
-- Factory Workstreams（1 篇）: https://foodprintcms.github.io/fei-bi-notes/labels/factory-workstreams.md
-- Google Antigravity（1 篇）: https://foodprintcms.github.io/fei-bi-notes/labels/google-antigravity.md
-- GTA（1 篇）: https://foodprintcms.github.io/fei-bi-notes/labels/gta.md
 - least privilege（1 篇）: https://foodprintcms.github.io/fei-bi-notes/labels/least-privilege.md
 - LLM Judge（1 篇）: https://foodprintcms.github.io/fei-bi-notes/labels/llm-judge.md
-- Matt Pocock（1 篇）: https://foodprintcms.github.io/fei-bi-notes/labels/matt-pocock.md
-- MCP（1 篇）: https://foodprintcms.github.io/fei-bi-notes/labels/mcp.md
-- Meta Muse（1 篇）: https://foodprintcms.github.io/fei-bi-notes/labels/meta-muse.md
-- Muse（1 篇）: https://foodprintcms.github.io/fei-bi-notes/labels/muse.md
-- Muse AI（1 篇）: https://foodprintcms.github.io/fei-bi-notes/labels/muse-ai.md
-- Prompt 技巧（1 篇）: https://foodprintcms.github.io/fei-bi-notes/labels/prompt-tips.md
-- prototyping（1 篇）: https://foodprintcms.github.io/fei-bi-notes/labels/prototyping.md
-- Software Factory（1 篇）: https://foodprintcms.github.io/fei-bi-notes/labels/software-factory.md
-- spec-driven（1 篇）: https://foodprintcms.github.io/fei-bi-notes/labels/spec-driven.md
 - Trace 分析（1 篇）: https://foodprintcms.github.io/fei-bi-notes/labels/trace-analysis.md
 - trust ladder（1 篇）: https://foodprintcms.github.io/fei-bi-notes/labels/trust-ladder.md
 - 信任機制（1 篇）: https://foodprintcms.github.io/fei-bi-notes/labels/trust-mechanism.md
 - 安全架構（1 篇）: https://foodprintcms.github.io/fei-bi-notes/labels/security-architecture.md
 - 權限架構（1 篇）: https://foodprintcms.github.io/fei-bi-notes/labels/permissions-architecture.md
 - 權限與信任（1 篇）: https://foodprintcms.github.io/fei-bi-notes/labels/permissions-trust.md
-- 生產級 Agent（1 篇）: https://foodprintcms.github.io/fei-bi-notes/labels/production-agent.md
-- 直播實作（1 篇）: https://foodprintcms.github.io/fei-bi-notes/labels/live-build.md
-- 研發團隊（1 篇）: https://foodprintcms.github.io/fei-bi-notes/labels/engineering-teams.md
 - 質素量度（1 篇）: https://foodprintcms.github.io/fei-bi-notes/labels/quality-measurement.md
-- 香港花生（1 篇）: https://foodprintcms.github.io/fei-bi-notes/labels/hong-kong-buzz.md
 - 驗證（1 篇）: https://foodprintcms.github.io/fei-bi-notes/labels/verification-zh.md
 
-## 全部文章（最新優先）
+### 方法論與工作流
+
+- 軟件工程（6 篇）: https://foodprintcms.github.io/fei-bi-notes/labels/software-engineering.md
+- pstack（5 篇）: https://foodprintcms.github.io/fei-bi-notes/labels/pstack.md
+- agent workflow（1 篇）: https://foodprintcms.github.io/fei-bi-notes/labels/agent-workflow.md
+- Agentic coding（1 篇）: https://foodprintcms.github.io/fei-bi-notes/labels/agentic-coding.md
+- AI agent workflow（1 篇）: https://foodprintcms.github.io/fei-bi-notes/labels/ai-agent-workflow.md
+- AI coding（1 篇）: https://foodprintcms.github.io/fei-bi-notes/labels/ai-coding-en.md
+- AI coding agent（1 篇）: https://foodprintcms.github.io/fei-bi-notes/labels/ai-coding-agent.md
+- AI 工作流程（1 篇）: https://foodprintcms.github.io/fei-bi-notes/labels/ai-workflow.md
+- AI 編程（1 篇）: https://foodprintcms.github.io/fei-bi-notes/labels/ai-coding.md
+- Prompt 技巧（1 篇）: https://foodprintcms.github.io/fei-bi-notes/labels/prompt-tips.md
+- prototyping（1 篇）: https://foodprintcms.github.io/fei-bi-notes/labels/prototyping.md
+- Software Factory（1 篇）: https://foodprintcms.github.io/fei-bi-notes/labels/software-factory.md
+- spec-driven（1 篇）: https://foodprintcms.github.io/fei-bi-notes/labels/spec-driven.md
+- 研發團隊（1 篇）: https://foodprintcms.github.io/fei-bi-notes/labels/engineering-teams.md
+
+### 平台與工具
+
+- AI Agent（8 篇）: https://foodprintcms.github.io/fei-bi-notes/labels/ai-agent.md
+- GrokBot（6 篇）: https://foodprintcms.github.io/fei-bi-notes/labels/grokbot.md
+- AI Engineer（2 篇）: https://foodprintcms.github.io/fei-bi-notes/labels/ai-engineer.md
+- AI coworker（1 篇）: https://foodprintcms.github.io/fei-bi-notes/labels/ai-coworker.md
+- Anthropic（1 篇）: https://foodprintcms.github.io/fei-bi-notes/labels/anthropic.md
+- Antigravity（1 篇）: https://foodprintcms.github.io/fei-bi-notes/labels/antigravity.md
+- Claude（1 篇）: https://foodprintcms.github.io/fei-bi-notes/labels/claude.md
+- Claude Code（1 篇）: https://foodprintcms.github.io/fei-bi-notes/labels/claude-code.md
+- Claude Tag（1 篇）: https://foodprintcms.github.io/fei-bi-notes/labels/claude-tag.md
+- Factory Workstreams（1 篇）: https://foodprintcms.github.io/fei-bi-notes/labels/factory-workstreams.md
+- Google Antigravity（1 篇）: https://foodprintcms.github.io/fei-bi-notes/labels/google-antigravity.md
+- MCP（1 篇）: https://foodprintcms.github.io/fei-bi-notes/labels/mcp.md
+- Meta Muse（1 篇）: https://foodprintcms.github.io/fei-bi-notes/labels/meta-muse.md
+- Muse（1 篇）: https://foodprintcms.github.io/fei-bi-notes/labels/muse.md
+- 生產級 Agent（1 篇）: https://foodprintcms.github.io/fei-bi-notes/labels/production-agent.md
+
+### 深入教學與實作
+
+- 深入教學（2 篇）: https://foodprintcms.github.io/fei-bi-notes/labels/deep-teaching-label.md
+- 直播實作（1 篇）: https://foodprintcms.github.io/fei-bi-notes/labels/live-build.md
+
+### 人物與案例
+
+- Lauren Tan（7 篇）: https://foodprintcms.github.io/fei-bi-notes/labels/lauren-tan.md
+- Matt Pocock（1 篇）: https://foodprintcms.github.io/fei-bi-notes/labels/matt-pocock.md
+
+### 其他
+
+- 學習資源倉庫（3 篇）: https://foodprintcms.github.io/fei-bi-notes/labels/learning-resource-library.md
+
+## 全部文章
 
 ## 唔好浪費時間寫 spec：問唔清嘅問題，用 throwaway prototype 答
 
@@ -155,7 +169,7 @@ AI Engineer 一場英文對談入面，Anthropic 嘅 Cat Wu 同 Thariq Shihipar 
 
 - 編號: #10
 - 日期: 2026-12-16
-- Labels: Lauren Tan, GrokBot, AI coworker, bot 身份, 權限與信任
+- Labels: Lauren Tan, GrokBot, AI coworker, bot 身份, Grok Bot, 權限與信任
 - HTML: https://foodprintcms.github.io/fei-bi-notes/notes/10.html
 - Markdown: https://foodprintcms.github.io/fei-bi-notes/notes/10.md
 - 來源: https://www.youtube.com/watch?v=y1-9yeYLJUo
@@ -166,7 +180,7 @@ AI Engineer 一場英文對談入面，Anthropic 嘅 Cat Wu 同 Thariq Shihipar 
 
 - 編號: #9
 - 日期: 2026-12-16
-- Labels: Lauren Tan, AI Agent, GrokBot, 直播實作
+- Labels: Lauren Tan, AI agent, GrokBot, AI Agent, 直播實作
 - HTML: https://foodprintcms.github.io/fei-bi-notes/notes/9.html
 - Markdown: https://foodprintcms.github.io/fei-bi-notes/notes/9.md
 - 來源: https://www.youtube.com/watch?v=YW8qGOnlEBs
@@ -177,7 +191,7 @@ AI Engineer 一場英文對談入面，Anthropic 嘅 Cat Wu 同 Thariq Shihipar 
 
 - 編號: #7
 - 日期: 2026-12-16
-- Labels: Lauren Tan, pstack, GrokBot, AI Agent, 軟件工程
+- Labels: Lauren Tan, pstack, GrokBot, AI agents, Grok Bot, 軟件工程
 - HTML: https://foodprintcms.github.io/fei-bi-notes/notes/7.html
 - Markdown: https://foodprintcms.github.io/fei-bi-notes/notes/7.md
 - 來源: https://www.youtube.com/watch?v=yw_QhowlZ2g
@@ -188,7 +202,7 @@ AI Engineer 一場英文對談入面，Anthropic 嘅 Cat Wu 同 Thariq Shihipar 
 
 - 編號: #6
 - 日期: 2026-12-16
-- Labels: Lauren Tan, AI Agent, GrokBot, verification, pstack, 軟件工程
+- Labels: Lauren Tan, AI agent, GrokBot, verification, pstack, 軟件工程
 - HTML: https://foodprintcms.github.io/fei-bi-notes/notes/6.html
 - Markdown: https://foodprintcms.github.io/fei-bi-notes/notes/6.md
 - 來源: https://www.youtube.com/watch?v=PcO998TSzIs
@@ -199,7 +213,7 @@ AI Engineer 一場英文對談入面，Anthropic 嘅 Cat Wu 同 Thariq Shihipar 
 
 - 編號: #5
 - 日期: 2026-12-16
-- Labels: Lauren Tan, AI Agent, GrokBot, pstack, 軟件工程, 驗證
+- Labels: Lauren Tan, AI agent, GrokBot, AI Agents, pstack, 軟件工程, 驗證
 - HTML: https://foodprintcms.github.io/fei-bi-notes/notes/5.html
 - Markdown: https://foodprintcms.github.io/fei-bi-notes/notes/5.md
 - 來源: https://www.youtube.com/watch?v=6hxp0SpGxz8
@@ -210,7 +224,7 @@ AI Engineer 一場英文對談入面，Anthropic 嘅 Cat Wu 同 Thariq Shihipar 
 
 - 編號: #4
 - 日期: 2026-12-16
-- Labels: Lauren Tan, AI Agent, GrokBot, AI coding agent, pstack, 軟件工程
+- Labels: Lauren Tan, AI agent, GrokBot, AI coding agent, PStack, 軟件工程
 - HTML: https://foodprintcms.github.io/fei-bi-notes/notes/4.html
 - Markdown: https://foodprintcms.github.io/fei-bi-notes/notes/4.md
 - 來源: https://www.youtube.com/watch?v=I_oMJk6barY
@@ -221,23 +235,12 @@ AI Engineer 一場英文對談入面，Anthropic 嘅 Cat Wu 同 Thariq Shihipar 
 
 - 編號: #3
 - 日期: 2026-12-16
-- Labels: AI Agent, Software Factory, 軟件工程, 研發團隊
+- Labels: AI agent, Software Factory, 軟件工程, 研發團隊
 - HTML: https://foodprintcms.github.io/fei-bi-notes/notes/3.html
 - Markdown: https://foodprintcms.github.io/fei-bi-notes/notes/3.md
 - 來源: https://youtu.be/1eIWOiI2JzY?is=rlAL7FpYekq-X4mE
 
 「Software factory」聽落好勁，但 React Compiler 核心團隊嘅 Lauren Tan 認為呢個詞太空泛，講咗等於冇講。呢條 11 分鐘嘅片將佢同 Matt Palmer 喺 2026 年 12 月 9 日直播嘅討論整理成五個想法，核心一句：唔好急住自動化，先令 agent 寫出嚟嘅嘢值得信任。對緊用 AI agent 寫 code、又諗緊點樣放大產能嘅團隊，呢篇值得睇。
-
-## Muse AI 熱潮同 GTA 家務 App：方便到令人驚，定係懶到冇晒自己？
-
-- 編號: #2
-- 日期: 2026-12-16
-- Labels: Muse AI, AI Agent, 香港花生, GTA
-- HTML: https://foodprintcms.github.io/fei-bi-notes/notes/2.html
-- Markdown: https://foodprintcms.github.io/fei-bi-notes/notes/2.md
-- 來源: https://www.youtube.com/live/62aZMrF_pi8?is=KsL0zRCZdte9ZvoT
-
-香港花生《大君伐》周四版第 3 節，用大半節傾 Meta 旗下 Muse AI 點解突然洗版 Threads、IG 同連登，再用一個將家務變成 GTA 任務嘅 App 收尾。主持嘅結論唔係「唔好用」，而係：佢真係幫到手，但代價係你嘅資料、習慣，同埋慢慢唔再自己諗。
 
 ## 唔好再叫 Claude 摘要一封信：工程主管 Felix Rieseberg 講點樣交出真正目標
 

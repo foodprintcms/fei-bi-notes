@@ -6,7 +6,7 @@
 
 - 編號: #3
 - 日期: 2026-12-16
-- Labels: AI Agent, Software Factory, 軟件工程, 研發團隊
+- Labels: AI agent, Software Factory, 軟件工程, 研發團隊
 - HTML: https://foodprintcms.github.io/fei-bi-notes/notes/3.html
 - Markdown: https://foodprintcms.github.io/fei-bi-notes/notes/3.md
 - 來源: https://youtu.be/1eIWOiI2JzY?is=rlAL7FpYekq-X4mE

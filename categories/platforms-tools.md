@@ -1,6 +1,6 @@
 # 飛比 Notes 分類：平台與工具
 
-呢個分類有 14 篇。主索引：https://foodprintcms.github.io/fei-bi-notes/index.md
+呢個分類有 13 篇。主索引：https://foodprintcms.github.io/fei-bi-notes/index.md
 
 ## 唔好浪費時間寫 spec：問唔清嘅問題，用 throwaway prototype 答
 
@@ -72,7 +72,7 @@ AI Engineer 一場英文對談入面，Anthropic 嘅 Cat Wu 同 Thariq Shihipar 
 
 - 編號: #10
 - 日期: 2026-12-16
-- Labels: Lauren Tan, GrokBot, AI coworker, bot 身份, 權限與信任
+- Labels: Lauren Tan, GrokBot, AI coworker, bot 身份, Grok Bot, 權限與信任
 - HTML: https://foodprintcms.github.io/fei-bi-notes/notes/10.html
 - Markdown: https://foodprintcms.github.io/fei-bi-notes/notes/10.md
 - 來源: https://www.youtube.com/watch?v=y1-9yeYLJUo
@@ -83,7 +83,7 @@ AI Engineer 一場英文對談入面，Anthropic 嘅 Cat Wu 同 Thariq Shihipar 
 
 - 編號: #9
 - 日期: 2026-12-16
-- Labels: Lauren Tan, AI Agent, GrokBot, 直播實作
+- Labels: Lauren Tan, AI agent, GrokBot, AI Agent, 直播實作
 - HTML: https://foodprintcms.github.io/fei-bi-notes/notes/9.html
 - Markdown: https://foodprintcms.github.io/fei-bi-notes/notes/9.md
 - 來源: https://www.youtube.com/watch?v=YW8qGOnlEBs
@@ -94,7 +94,7 @@ AI Engineer 一場英文對談入面，Anthropic 嘅 Cat Wu 同 Thariq Shihipar 
 
 - 編號: #7
 - 日期: 2026-12-16
-- Labels: Lauren Tan, pstack, GrokBot, AI Agent, 軟件工程
+- Labels: Lauren Tan, pstack, GrokBot, AI agents, Grok Bot, 軟件工程
 - HTML: https://foodprintcms.github.io/fei-bi-notes/notes/7.html
 - Markdown: https://foodprintcms.github.io/fei-bi-notes/notes/7.md
 - 來源: https://www.youtube.com/watch?v=yw_QhowlZ2g
@@ -105,7 +105,7 @@ AI Engineer 一場英文對談入面，Anthropic 嘅 Cat Wu 同 Thariq Shihipar 
 
 - 編號: #6
 - 日期: 2026-12-16
-- Labels: Lauren Tan, AI Agent, GrokBot, verification, pstack, 軟件工程
+- Labels: Lauren Tan, AI agent, GrokBot, verification, pstack, 軟件工程
 - HTML: https://foodprintcms.github.io/fei-bi-notes/notes/6.html
 - Markdown: https://foodprintcms.github.io/fei-bi-notes/notes/6.md
 - 來源: https://www.youtube.com/watch?v=PcO998TSzIs
@@ -116,7 +116,7 @@ AI Engineer 一場英文對談入面，Anthropic 嘅 Cat Wu 同 Thariq Shihipar 
 
 - 編號: #5
 - 日期: 2026-12-16
-- Labels: Lauren Tan, AI Agent, GrokBot, pstack, 軟件工程, 驗證
+- Labels: Lauren Tan, AI agent, GrokBot, AI Agents, pstack, 軟件工程, 驗證
 - HTML: https://foodprintcms.github.io/fei-bi-notes/notes/5.html
 - Markdown: https://foodprintcms.github.io/fei-bi-notes/notes/5.md
 - 來源: https://www.youtube.com/watch?v=6hxp0SpGxz8
@@ -127,23 +127,12 @@ AI Engineer 一場英文對談入面，Anthropic 嘅 Cat Wu 同 Thariq Shihipar 
 
 - 編號: #4
 - 日期: 2026-12-16
-- Labels: Lauren Tan, AI Agent, GrokBot, AI coding agent, pstack, 軟件工程
+- Labels: Lauren Tan, AI agent, GrokBot, AI coding agent, PStack, 軟件工程
 - HTML: https://foodprintcms.github.io/fei-bi-notes/notes/4.html
 - Markdown: https://foodprintcms.github.io/fei-bi-notes/notes/4.md
 - 來源: https://www.youtube.com/watch?v=I_oMJk6barY
 
 呢條約 55 分鐘嘅講座唔係教 prompt 技巧，而係講點樣一步步建立對 coding agent 嘅信任：先俾 agent 自己跑起個 app 驗證、再用 feature map 教佢去邊度搵功能、將失敗變成 skills 同 evals，最後用架構同 CI 硬約束兜底，先至放大到 cloud agents 同 auto-merge。Lauren Tan 自述上個月 land 咗約 1,000 個 PR，但佢同時講明自己喺 token 近乎無限嘅環境工作，數字同做法唔可以照抄。
-
-## Muse AI 熱潮同 GTA 家務 App：方便到令人驚，定係懶到冇晒自己？
-
-- 編號: #2
-- 日期: 2026-12-16
-- Labels: Muse AI, AI Agent, 香港花生, GTA
-- HTML: https://foodprintcms.github.io/fei-bi-notes/notes/2.html
-- Markdown: https://foodprintcms.github.io/fei-bi-notes/notes/2.md
-- 來源: https://www.youtube.com/live/62aZMrF_pi8?is=KsL0zRCZdte9ZvoT
-
-香港花生《大君伐》周四版第 3 節，用大半節傾 Meta 旗下 Muse AI 點解突然洗版 Threads、IG 同連登，再用一個將家務變成 GTA 任務嘅 App 收尾。主持嘅結論唔係「唔好用」，而係：佢真係幫到手，但代價係你嘅資料、習慣，同埋慢慢唔再自己諗。
 
 ## 唔好再叫 Claude 摘要一封信：工程主管 Felix Rieseberg 講點樣交出真正目標
 

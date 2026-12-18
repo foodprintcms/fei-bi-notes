@@ -6,7 +6,7 @@
 
 - 編號: #4
 - 日期: 2026-12-16
-- Labels: Lauren Tan, AI Agent, GrokBot, AI coding agent, pstack, 軟件工程
+- Labels: Lauren Tan, AI agent, GrokBot, AI coding agent, PStack, 軟件工程
 - HTML: https://foodprintcms.github.io/fei-bi-notes/notes/4.html
 - Markdown: https://foodprintcms.github.io/fei-bi-notes/notes/4.md
 - 來源: https://www.youtube.com/watch?v=I_oMJk6barY

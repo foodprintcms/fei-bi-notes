@@ -17,7 +17,7 @@ Matt Pocock 訪問 pstack 作者 Lauren Tan（poteto）約 65 分鐘，核心唔
 
 - 編號: #6
 - 日期: 2026-12-16
-- Labels: Lauren Tan, AI Agent, GrokBot, verification, pstack, 軟件工程
+- Labels: Lauren Tan, AI agent, GrokBot, verification, pstack, 軟件工程
 - HTML: https://foodprintcms.github.io/fei-bi-notes/notes/6.html
 - Markdown: https://foodprintcms.github.io/fei-bi-notes/notes/6.md
 - 來源: https://www.youtube.com/watch?v=PcO998TSzIs
