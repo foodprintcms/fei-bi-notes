@@ -61,7 +61,7 @@ AI Engineer 一場英文對談入面，Anthropic 嘅 Cat Wu 同 Thariq Shihipar 
 
 - 編號: #10
 - 日期: 2026-12-16
-- Labels: Lauren Tan, GrokBot, AI coworker, bot 身份, 權限與信任
+- Labels: Lauren Tan, GrokBot, AI coworker, bot 身份, Grok Bot, 權限與信任
 - HTML: https://foodprintcms.github.io/fei-bi-notes/notes/10.html
 - Markdown: https://foodprintcms.github.io/fei-bi-notes/notes/10.md
 - 來源: https://www.youtube.com/watch?v=y1-9yeYLJUo
@@ -72,7 +72,7 @@ AI Engineer 一場英文對談入面，Anthropic 嘅 Cat Wu 同 Thariq Shihipar 
 
 - 編號: #6
 - 日期: 2026-12-16
-- Labels: Lauren Tan, AI Agent, GrokBot, verification, pstack, 軟件工程
+- Labels: Lauren Tan, AI agent, GrokBot, verification, pstack, 軟件工程
 - HTML: https://foodprintcms.github.io/fei-bi-notes/notes/6.html
 - Markdown: https://foodprintcms.github.io/fei-bi-notes/notes/6.md
 - 來源: https://www.youtube.com/watch?v=PcO998TSzIs
@@ -83,7 +83,7 @@ AI Engineer 一場英文對談入面，Anthropic 嘅 Cat Wu 同 Thariq Shihipar 
 
 - 編號: #5
 - 日期: 2026-12-16
-- Labels: Lauren Tan, AI Agent, GrokBot, pstack, 軟件工程, 驗證
+- Labels: Lauren Tan, AI agent, GrokBot, AI Agents, pstack, 軟件工程, 驗證
 - HTML: https://foodprintcms.github.io/fei-bi-notes/notes/5.html
 - Markdown: https://foodprintcms.github.io/fei-bi-notes/notes/5.md
 - 來源: https://www.youtube.com/watch?v=6hxp0SpGxz8

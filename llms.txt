@@ -9,13 +9,13 @@ Agent-readable public mirror. 先揀分類索引，再讀文章 HTML 或 Markdow
 
 - 信任、驗證與權限（8 篇）: https://foodprintcms.github.io/fei-bi-notes/categories/trust-verification.md
 - 方法論與工作流（11 篇）: https://foodprintcms.github.io/fei-bi-notes/categories/methodology-workflow.md
-- 平台與工具（14 篇）: https://foodprintcms.github.io/fei-bi-notes/categories/platforms-tools.md
+- 平台與工具（13 篇）: https://foodprintcms.github.io/fei-bi-notes/categories/platforms-tools.md
 - 深入教學與實作（4 篇）: https://foodprintcms.github.io/fei-bi-notes/categories/deep-teaching.md
-- 人物與案例（10 篇）: https://foodprintcms.github.io/fei-bi-notes/categories/people-cases.md
+- 人物與案例（9 篇）: https://foodprintcms.github.io/fei-bi-notes/categories/people-cases.md
 
 ## Label 索引
 
-- AI Agent（9 篇）: https://foodprintcms.github.io/fei-bi-notes/labels/ai-agent.md
+- AI Agent（8 篇）: https://foodprintcms.github.io/fei-bi-notes/labels/ai-agent.md
 - Lauren Tan（7 篇）: https://foodprintcms.github.io/fei-bi-notes/labels/lauren-tan.md
 - GrokBot（6 篇）: https://foodprintcms.github.io/fei-bi-notes/labels/grokbot.md
 - 軟件工程（6 篇）: https://foodprintcms.github.io/fei-bi-notes/labels/software-engineering.md
@@ -48,14 +48,12 @@ Agent-readable public mirror. 先揀分類索引，再讀文章 HTML 或 Markdow
 - evals（1 篇）: https://foodprintcms.github.io/fei-bi-notes/labels/evals.md
 - Factory Workstreams（1 篇）: https://foodprintcms.github.io/fei-bi-notes/labels/factory-workstreams.md
 - Google Antigravity（1 篇）: https://foodprintcms.github.io/fei-bi-notes/labels/google-antigravity.md
-- GTA（1 篇）: https://foodprintcms.github.io/fei-bi-notes/labels/gta.md
 - least privilege（1 篇）: https://foodprintcms.github.io/fei-bi-notes/labels/least-privilege.md
 - LLM Judge（1 篇）: https://foodprintcms.github.io/fei-bi-notes/labels/llm-judge.md
 - Matt Pocock（1 篇）: https://foodprintcms.github.io/fei-bi-notes/labels/matt-pocock.md
 - MCP（1 篇）: https://foodprintcms.github.io/fei-bi-notes/labels/mcp.md
 - Meta Muse（1 篇）: https://foodprintcms.github.io/fei-bi-notes/labels/meta-muse.md
 - Muse（1 篇）: https://foodprintcms.github.io/fei-bi-notes/labels/muse.md
-- Muse AI（1 篇）: https://foodprintcms.github.io/fei-bi-notes/labels/muse-ai.md
 - Prompt 技巧（1 篇）: https://foodprintcms.github.io/fei-bi-notes/labels/prompt-tips.md
 - prototyping（1 篇）: https://foodprintcms.github.io/fei-bi-notes/labels/prototyping.md
 - Software Factory（1 篇）: https://foodprintcms.github.io/fei-bi-notes/labels/software-factory.md
@@ -70,56 +68,52 @@ Agent-readable public mirror. 先揀分類索引，再讀文章 HTML 或 Markdow
 - 直播實作（1 篇）: https://foodprintcms.github.io/fei-bi-notes/labels/live-build.md
 - 研發團隊（1 篇）: https://foodprintcms.github.io/fei-bi-notes/labels/engineering-teams.md
 - 質素量度（1 篇）: https://foodprintcms.github.io/fei-bi-notes/labels/quality-measurement.md
-- 香港花生（1 篇）: https://foodprintcms.github.io/fei-bi-notes/labels/hong-kong-buzz.md
 - 驗證（1 篇）: https://foodprintcms.github.io/fei-bi-notes/labels/verification-zh.md
 
 ## 文章
 
-- #17 唔好浪費時間寫 spec：問唔清嘅問題，用 throwaway prototype 答
+- 唔好浪費時間寫 spec：問唔清嘅問題，用 throwaway prototype 答
   - HTML: https://foodprintcms.github.io/fei-bi-notes/notes/17.html
   - Markdown: https://foodprintcms.github.io/fei-bi-notes/notes/17.md
-- #16 生產級 Agent Evals 點做：先 vibe、再睇 trace，唔好齋睇分數
+- 生產級 Agent Evals 點做：先 vibe、再睇 trace，唔好齋睇分數
   - HTML: https://foodprintcms.github.io/fei-bi-notes/notes/16.html
   - Markdown: https://foodprintcms.github.io/fei-bi-notes/notes/16.md
-- #15 自主權要逐級賺：Factory 點用 checkpoint 同可量度質素放手俾 agent
+- 自主權要逐級賺：Factory 點用 checkpoint 同可量度質素放手俾 agent
   - HTML: https://foodprintcms.github.io/fei-bi-notes/notes/15.html
   - Markdown: https://foodprintcms.github.io/fei-bi-notes/notes/15.md
-- #14 Google Antigravity 90 分鐘完整教學：由 Rules、Agent Manager 到 MCP 同 Skills 嘅深入跟做教材
+- Google Antigravity 90 分鐘完整教學：由 Rules、Agent Manager 到 MCP 同 Skills 嘅深入跟做教材
   - HTML: https://foodprintcms.github.io/fei-bi-notes/notes/14.html
   - Markdown: https://foodprintcms.github.io/fei-bi-notes/notes/14.md
-- #13 由 micromanage 一個 agent 到瞓覺都 merge：Lauren Tan（poteto）嘅 trust ladder、verification skill 同 full autopilot 深入教學
+- 由 micromanage 一個 agent 到瞓覺都 merge：Lauren Tan（poteto）嘅 trust ladder、verification skill 同 full autopilot 深入教學
   - HTML: https://foodprintcms.github.io/fei-bi-notes/notes/13.html
   - Markdown: https://foodprintcms.github.io/fei-bi-notes/notes/13.md
-- #12 Agent 可以改自己嘅工具，但唔可以自己擴大權力：第三方拆解 Meta Muse 權限架構
+- Agent 可以改自己嘅工具，但唔可以自己擴大權力：第三方拆解 Meta Muse 權限架構
   - HTML: https://foodprintcms.github.io/fei-bi-notes/notes/12.html
   - Markdown: https://foodprintcms.github.io/fei-bi-notes/notes/12.md
-- #11 信任唔係靠感覺：Anthropic 點樣逐步放手俾 Claude 做團隊 agent
+- 信任唔係靠感覺：Anthropic 點樣逐步放手俾 Claude 做團隊 agent
   - HTML: https://foodprintcms.github.io/fei-bi-notes/notes/11.html
   - Markdown: https://foodprintcms.github.io/fei-bi-notes/notes/11.md
-- #10 Bot 有自己 login、入 Slack、慢慢賺權限：Grok Bot 團隊講 AI coworker 點入公司
+- Bot 有自己 login、入 Slack、慢慢賺權限：Grok Bot 團隊講 AI coworker 點入公司
   - HTML: https://foodprintcms.github.io/fei-bi-notes/notes/10.html
   - Markdown: https://foodprintcms.github.io/fei-bi-notes/notes/10.md
-- #9 Lauren Tan 用 GrokBot 起 pop-up 店：34 分鐘直播實作，同標題講嘅「24/7 Agent Graph」唔同
+- Lauren Tan 用 GrokBot 起 pop-up 店：34 分鐘直播實作，同標題講嘅「24/7 Agent Graph」唔同
   - HTML: https://foodprintcms.github.io/fei-bi-notes/notes/9.html
   - Markdown: https://foodprintcms.github.io/fei-bi-notes/notes/9.md
-- #7 Lauren Tan 點樣由唔信 agent，走到俾 agent 自動 merge PR：pstack、verification 同硬約束
+- Lauren Tan 點樣由唔信 agent，走到俾 agent 自動 merge PR：pstack、verification 同硬約束
   - HTML: https://foodprintcms.github.io/fei-bi-notes/notes/7.html
   - Markdown: https://foodprintcms.github.io/fei-bi-notes/notes/7.md
-- #6 由唔信 agent 到瞓醒有 20 個 PR 已 merge：Lauren Tan 講 verification、pstack 同點樣先好 scale
+- 由唔信 agent 到瞓醒有 20 個 PR 已 merge：Lauren Tan 講 verification、pstack 同點樣先好 scale
   - HTML: https://foodprintcms.github.io/fei-bi-notes/notes/6.html
   - Markdown: https://foodprintcms.github.io/fei-bi-notes/notes/6.md
-- #5 Lauren Tan 點樣由微管理一個 Agent，去到瞓醒有 PR 已 Merge：關鍵唔係開多啲，而係驗證同環境
+- Lauren Tan 點樣由微管理一個 Agent，去到瞓醒有 PR 已 Merge：關鍵唔係開多啲，而係驗證同環境
   - HTML: https://foodprintcms.github.io/fei-bi-notes/notes/5.html
   - Markdown: https://foodprintcms.github.io/fei-bi-notes/notes/5.md
-- #4 Lauren Tan 點樣由盯實一個 agent，去到俾 agent 自己 merge PR：信任曲線、驗證同硬約束
+- Lauren Tan 點樣由盯實一個 agent，去到俾 agent 自己 merge PR：信任曲線、驗證同硬約束
   - HTML: https://foodprintcms.github.io/fei-bi-notes/notes/4.html
   - Markdown: https://foodprintcms.github.io/fei-bi-notes/notes/4.md
-- #3 先唔好起工廠：AI agent 時代，工程師嘅槓桿去咗邊？
+- 先唔好起工廠：AI agent 時代，工程師嘅槓桿去咗邊？
   - HTML: https://foodprintcms.github.io/fei-bi-notes/notes/3.html
   - Markdown: https://foodprintcms.github.io/fei-bi-notes/notes/3.md
-- #2 Muse AI 熱潮同 GTA 家務 App：方便到令人驚，定係懶到冇晒自己？
-  - HTML: https://foodprintcms.github.io/fei-bi-notes/notes/2.html
-  - Markdown: https://foodprintcms.github.io/fei-bi-notes/notes/2.md
-- #1 唔好再叫 Claude 摘要一封信：工程主管 Felix Rieseberg 講點樣交出真正目標
+- 唔好再叫 Claude 摘要一封信：工程主管 Felix Rieseberg 講點樣交出真正目標
   - HTML: https://foodprintcms.github.io/fei-bi-notes/notes/1.html
   - Markdown: https://foodprintcms.github.io/fei-bi-notes/notes/1.md

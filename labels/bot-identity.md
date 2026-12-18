@@ -17,7 +17,7 @@
 
 - 編號: #10
 - 日期: 2026-12-16
-- Labels: Lauren Tan, GrokBot, AI coworker, bot 身份, 權限與信任
+- Labels: Lauren Tan, GrokBot, AI coworker, bot 身份, Grok Bot, 權限與信任
 - HTML: https://foodprintcms.github.io/fei-bi-notes/notes/10.html
 - Markdown: https://foodprintcms.github.io/fei-bi-notes/notes/10.md
 - 來源: https://www.youtube.com/watch?v=y1-9yeYLJUo

@@ -17,7 +17,7 @@ Matt Pocock 訪問 pstack 作者 Lauren Tan（poteto）約 65 分鐘，核心唔
 
 - 編號: #7
 - 日期: 2026-12-16
-- Labels: Lauren Tan, pstack, GrokBot, AI Agent, 軟件工程
+- Labels: Lauren Tan, pstack, GrokBot, AI agents, Grok Bot, 軟件工程
 - HTML: https://foodprintcms.github.io/fei-bi-notes/notes/7.html
 - Markdown: https://foodprintcms.github.io/fei-bi-notes/notes/7.md
 - 來源: https://www.youtube.com/watch?v=yw_QhowlZ2g
@@ -28,7 +28,7 @@ Matt Pocock 訪問 pstack 作者 Lauren Tan（poteto）約 65 分鐘，核心唔
 
 - 編號: #6
 - 日期: 2026-12-16
-- Labels: Lauren Tan, AI Agent, GrokBot, verification, pstack, 軟件工程
+- Labels: Lauren Tan, AI agent, GrokBot, verification, pstack, 軟件工程
 - HTML: https://foodprintcms.github.io/fei-bi-notes/notes/6.html
 - Markdown: https://foodprintcms.github.io/fei-bi-notes/notes/6.md
 - 來源: https://www.youtube.com/watch?v=PcO998TSzIs
@@ -39,7 +39,7 @@ Matt Pocock 訪問 pstack 作者 Lauren Tan（poteto）約 65 分鐘，核心唔
 
 - 編號: #5
 - 日期: 2026-12-16
-- Labels: Lauren Tan, AI Agent, GrokBot, pstack, 軟件工程, 驗證
+- Labels: Lauren Tan, AI agent, GrokBot, AI Agents, pstack, 軟件工程, 驗證
 - HTML: https://foodprintcms.github.io/fei-bi-notes/notes/5.html
 - Markdown: https://foodprintcms.github.io/fei-bi-notes/notes/5.md
 - 來源: https://www.youtube.com/watch?v=6hxp0SpGxz8
@@ -50,7 +50,7 @@ Matt Pocock 訪問 pstack 作者 Lauren Tan（poteto）約 65 分鐘，核心唔
 
 - 編號: #4
 - 日期: 2026-12-16
-- Labels: Lauren Tan, AI Agent, GrokBot, AI coding agent, pstack, 軟件工程
+- Labels: Lauren Tan, AI agent, GrokBot, AI coding agent, PStack, 軟件工程
 - HTML: https://foodprintcms.github.io/fei-bi-notes/notes/4.html
 - Markdown: https://foodprintcms.github.io/fei-bi-notes/notes/4.md
 - 來源: https://www.youtube.com/watch?v=I_oMJk6barY
